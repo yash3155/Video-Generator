@@ -1,7 +1,28 @@
-<!-- openlectern-template: storyboard v1 -->
+<!-- openlectern-template: storyboard v2 -->
 # Visual brief and storyboard (stage S8)
 
 You are the visual designer. For every scene of the teaching script, name the concept topology and choose the scene template that shows it best, then describe what each beat's visual shows.
+
+## Mandatory Instructional Standard
+
+This task is governed by [docs/standards/INSTRUCTIONAL_METHODOLOGY.md](docs/standards/INSTRUCTIONAL_METHODOLOGY.md). Visual design must serve the instructional techniques, not decorate content.
+
+**T4 — Visual Mental Modelling is the primary standard for this stage.** For each scene, choose the template that best externalises the concept's internal mechanism so the learner can see it working.
+
+| Concept topology | Appropriate template(s) | Instructional purpose |
+|---|---|---|
+| Causal sequence (A causes B causes C) | `causal_chain`, `diagram_flow` | Shows mechanism step by step (T1) |
+| Competing forces or trade-off | `tug_of_war`, `split_comparison` | Shows why the concept is needed (T2) |
+| Family of related concepts | `progressive_cards`, `table_compare` | Builds anchor-and-family (T3) |
+| Formula with variables | `formula_breakdown`, `worked_example` | Explains what the formula computes before showing it (T1) |
+| Quantity changing over time | `data_chart` | Externalises the relationship visually (T4) |
+| Misconception vs reality | `split_comparison` | Required for T5 Comparative Teaching |
+| Retrieval practice | `interactive_quiz` | Required for T8 Self-Check |
+| Whole-picture reconnection | `roadmap`, `summary_thread`, `chat_story` | Required for T9 Whole-Picture Reconstruction |
+
+**T5 — Comparative Teaching** requires at least one `split_comparison` or `table_compare` scene in every lesson.
+
+**T6 — Persistent Key-Takeaway Panel**: The footer takeaways for each scene must be short, complete sentences encoding the mechanistic insight, not the scene title.
 
 ## Ground rules (apply to every OpenLectern task)
 

@@ -7,7 +7,7 @@
   "courseTitle": "Options, Futures, and Other Derivatives",
   "chapterLabel": "Chapter 8",
   "partLabel": "Part 1",
-  "title": "Securitization and the Credit Crisis of 2007",
+  "title": "Securitization, Tranching & Subprime Crisis Mechanics",
   "displayLanguage": "en",
   "languages": [
     "en",
@@ -16,21 +16,29 @@
   "personas": {
     "en": {
       "novice": {
-        "name": "Christopher",
+        "name": "Professor",
         "voice": "en-US-ChristopherNeural"
       },
       "mentor": {
-        "name": "Christopher",
+        "name": "Professor",
+        "voice": "en-US-ChristopherNeural"
+      },
+      "narrator": {
+        "name": "Professor",
         "voice": "en-US-ChristopherNeural"
       }
     },
     "hi": {
       "novice": {
-        "name": "Madhur",
+        "name": "Professor",
         "voice": "hi-IN-MadhurNeural"
       },
       "mentor": {
-        "name": "Madhur",
+        "name": "Professor",
+        "voice": "hi-IN-MadhurNeural"
+      },
+      "narrator": {
+        "name": "Professor",
         "voice": "hi-IN-MadhurNeural"
       }
     }
@@ -47,979 +55,1618 @@
     {
       "id": "s00",
       "index": 0,
-      "title": "The Alchemy of Structured Finance: The 2007 Credit Crisis",
-      "purpose": "In 2007, global credit markets suffered the worst systemic collapse since the Great Depression",
+      "title": "Securitization, SPVs & The 2007 Subprime Hook",
+      "purpose": "Problem-first hook on 2007 subprime crisis, securitization, ABS, and SPV",
       "takeaways": [
-        "In 2007, global credit markets suffered the worst systemic collapse since the Great Depression",
-        "Securitization pools illiquid debt into marketable Asset-Backed Securities (ABS)",
-        "Chapter 8 examines tranching waterfalls, ABS CDOs, correlation breakdown, and Dodd-Frank"
+        "Securitization pools debt into Asset-Backed Securities",
+        "Bankruptcy-remote SPVs isolate collateral from banks",
+        "Subprime mortgage defaults shattered top-rated bond tiers"
       ],
       "pedagogicalContinuation": false,
+      "template": "chat_story",
+      "data": {
+        "messages": [
+          {
+            "id": "m1",
+            "speaker": "novice",
+            "text": "How did risky subprime home loans turn into top-rated bonds that triggered a global banking collapse in 2007?"
+          },
+          {
+            "id": "m2",
+            "speaker": "mentor",
+            "text": "Lenders sold home loans to global investors, and when housing fell in 2007, losses tore through layered bond structures."
+          },
+          {
+            "id": "m3",
+            "speaker": "mentor",
+            "text": "Securitization pools contractual debt into Asset-Backed Security (ABS) bonds issued through a bankruptcy-remote SPV."
+          },
+          {
+            "id": "m4",
+            "speaker": "mentor",
+            "text": "We examine origination incentives, loss waterfalls, correlation failure, and post-crisis reforms."
+          }
+        ],
+        "whereWeAre": {
+          "label": "WHERE WE ARE",
+          "items": [
+            "Securitization Hook",
+            "ABS & CDO Waterfalls",
+            "Correlation & Freeze",
+            "Ch 9: OIS & XVA"
+          ],
+          "current": 0
+        }
+      },
       "beats": [
         {
           "id": "s00b1",
-          "speaker": "mentor",
+          "speaker": "novice",
           "narration": {
             "en": {
-              "display": "In 2007, the global financial architecture suffered the most severe systemic collapse since the Great Depression. At the epicenter of this economic contagion was a financial innovation that promised to transform risky subprime debt into riskless institutional gold: Securitization."
+              "display": "How did ordinary subprime home loans issued to risky borrowers suddenly turn into top-rated bonds? And why did those supposedly safe bonds trigger a global banking collapse in 2007?"
             },
             "hi": {
-              "display": "Two thousand seven mein global financial system ek aisi crisis mein collapse hua jiska impact nineteen-twenty-nine ke Great Depression ke baad sabse devastating tha. Trillions of dollars ke financial institutions freeze ho gaye. Is collapse ke center mein thi ek aisi financial process jise Wall Street par modern alchemy maana jata tha: Securitization."
+              "display": "जोखिम भरे उधारकर्ताओं को दिए गए सामान्य सबप्राइम होम लोन अचानक शीर्ष श्रेणी के बॉन्ड कैसे बन गए? और उन सुरक्षित माने जाने वाले बॉन्ड्स ने 2007 में वैश्विक बैंकिंग संकट कैसे पैदा किया?"
             }
           },
-          "onScreenIntent": "The Alchemy of Structured Finance: The 2007 Credit Crisis",
+          "onScreenIntent": "Novice asks how risky home loans became top-rated bonds that triggered the 2007 collapse",
           "sourceFactIds": [
-            "F01"
+            "F01",
+            "F02"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "m1"
+            ],
+            "focus": "m1"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "m1",
+              "anchor": {
+                "en": "subprime",
+                "hi": "सबप्राइम"
+              }
+            }
+          ]
         },
         {
           "id": "s00b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Securitization is the process of pooling thousands of illiquid contractual debt obligations—such as residential mortgages, auto loans, and credit card receivables—and packaging them into marketable Asset-Backed Securities, or ABS, sold to institutional investors."
+              "display": "Banks stopped holding home loans on their own balance sheets and sold pools to global bond buyers. When housing prices fell in 2007, losses tore straight through layered bond structures."
             },
             "hi": {
-              "display": "Securitization ek aisi financial engineering process hai jahan hazaron individual illiquid loans, jaise residential home mortgages, ko ek portfolio mein bundle kiya jata hai aur unse tradeable bonds create kiye jate hain jinhein Asset-Backed Securities ya ABS kaha jata hai."
+              "display": "बैंकों ने होम लोन अपनी बैलेंस शीट पर रखने बंद कर दिए और उन्हें वैश्विक बॉन्ड खरीदारों को बेच दिया। जब 2007 में मकानों की कीमतें गिरीं, तो नुकसान ने परतदार बॉन्ड ढांचे को हिला दिया।"
             }
           },
-          "onScreenIntent": "The Alchemy of Structured Finance: The 2007 Credit Crisis",
+          "onScreenIntent": "Mentor frames stakes across mortgage lenders, homebuyers, and global bond investors",
           "sourceFactIds": [
-            "F01"
+            "F01",
+            "F02"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "m1",
+              "m2"
+            ],
+            "focus": "m2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "m2",
+              "anchor": {
+                "en": "housing",
+                "hi": "मकानों"
+              }
+            }
+          ]
         },
         {
           "id": "s00b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "In this masterclass on Chapter Eight of John C. Hull's treatise, we will master the mechanics of the tranching waterfall, trace the transformation of banking from originate-to-hold to originate-to-distribute, analyze the fatal mathematics of ABS CDOs, examine correlation breakdown, and study the regulatory reforms of Dodd-Frank and Basel III."
+              "display": "This process is called securitization, which means pooling contractual debt into tradeable Asset-Backed Security, or ABS, bonds issued through a Special Purpose Vehicle, or SPV, a bankruptcy-remote holding entity."
             },
             "hi": {
-              "display": "John C. Hull ke Chapter Eight mein hum Securitization ke complete mechanics, tranching waterfall, ABS CDOs ki fatal flaw, correlation modeling failure aur regulatory aftermath ko forensic detail ke sath master karenge."
+              "display": "इस प्रक्रिया को सिक्योरिटाइजेशन कहते हैं, जिसका अर्थ है अनुबंधित ऋणों को मिलाकर व्यापार योग्य एसेट-बैक्ड सिक्योरिटी यानी एबीएस बॉन्ड बनाना, जिन्हें एक दिवालिया-सुरक्षित कानूनी इकाई यानी एसपीवी द्वारा जारी किया जाता है।"
             }
           },
-          "onScreenIntent": "The Alchemy of Structured Finance: The 2007 Credit Crisis",
+          "onScreenIntent": "Introduce securitization, Asset-Backed Security (ABS), and Special Purpose Vehicle (SPV)",
           "sourceFactIds": [
             "F01"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 600,
+          "newTerms": [
+            "securitization",
+            "ABS",
+            "SPV"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "m1",
+              "m2",
+              "m3"
+            ],
+            "focus": "m3"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "The Alchemy of Structured Finance: The 2007 Credit Crisis",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "In 2007, global credit markets suffered the worst systemic collapse since the Great Depression"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "Securitization pools illiquid debt into marketable Asset-Backed Securities (ABS)"
+          "visualCues": [
+            {
+              "target": "m3",
+              "anchor": {
+                "en": "securitization",
+                "hi": "सिक्योरिटाइजेशन"
               }
-            ]
-          }
+            }
+          ]
+        },
+        {
+          "id": "s00b4",
+          "speaker": "mentor",
+          "narration": {
+            "en": {
+              "display": "In Part 1 of Chapter 8, we trace subprime origination incentives, structured loss waterfalls, correlation failure, and post-crisis banking reforms that reshaped modern derivatives markets."
+            },
+            "hi": {
+              "display": "अध्याय 8 के भाग 1 में हम सबप्राइम ऋण प्रोत्साहन, संरचित हानि वॉटरफॉल, सहसंबंध विफलता और संकट के बाद के बैंकिंग सुधारों को विस्तार से समझेंगे।"
+            }
+          },
+          "onScreenIntent": "Preview Chapter 8 roadmap alongside whereWeAre indicator",
+          "sourceFactIds": [
+            "F01",
+            "F02"
+          ],
+          "newTerms": [],
+          "pauseAfterMs": 300,
+          "transition": false,
+          "visual": {
+            "show": [
+              "m1",
+              "m2",
+              "m3",
+              "m4"
+            ],
+            "focus": "m4"
+          },
+          "visualCues": [
+            {
+              "target": "m4",
+              "anchor": {
+                "en": "waterfalls",
+                "hi": "वॉटरफॉल"
+              }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s01",
       "index": 1,
-      "title": "Banking Evolution: Originate-to-Hold vs. Originate-to-Distribute",
-      "purpose": "Originate-to-Hold aligned bank incentives with loan creditworthiness via 100% balance sheet retention",
+      "title": "Originate-to-Hold vs. Originate-to-Distribute",
+      "purpose": "Tug-of-war contrasting Originate-to-Hold discipline vs Originate-to-Distribute NINJA hazard",
       "takeaways": [
-        "Originate-to-Hold aligned bank incentives with loan creditworthiness via 100% balance sheet retention",
-        "Originate-to-Distribute transferred default risk to remote investors, sparking moral hazard",
-        "Underwriting discipline decayed into subprime NINJA lending with zero down payments"
+        "Originate-to-Hold retained 100% risk and 20% down payments",
+        "Originate-to-Distribute transferred default risk off balance sheet",
+        "Moral hazard fueled NINJA mortgages with 2% to 3% teaser rates"
       ],
       "pedagogicalContinuation": false,
+      "template": "tug_of_war",
+      "data": {
+        "left": {
+          "id": "hold-model",
+          "label": "Originate-to-Hold Discipline",
+          "points": [
+            "Banks retain 100% of mortgage default risk",
+            "Borrowers provide 20% down-payment cushion",
+            "Strict income and credit verification enforced"
+          ]
+        },
+        "right": {
+          "id": "dist-model",
+          "label": "Originate-to-Distribute Hazard",
+          "points": [
+            "Mortgages sold immediately to an SPV off balance sheet",
+            "Lender profits depend on loan volume over quality",
+            "Teaser rates start at 2% to 3% before jumping sharply"
+          ]
+        },
+        "resolution": {
+          "id": "res-ninja",
+          "label": "Subprime NINJA Lending",
+          "text": "Weak screening fueled NINJA loans to borrowers lacking verified income or assets."
+        }
+      },
       "beats": [
         {
           "id": "s01b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "To understand why systemic risk detonated, we must trace the historic structural evolution of commercial banking: the transition from Originate-to-Hold to Originate-to-Distribute."
+              "display": "Under traditional banking, lenders kept 100% of default risk on their balance sheets and required a 20% down payment, forcing strict checks on every homebuyer."
             },
             "hi": {
-              "display": "Crisis ko samajhne ke liye sabse pehle banking business model ke historical shift ko analyze karna zaroori hai. Traditional model ko Originate-to-Hold kaha jata tha."
+              "display": "पारंपरिक बैंकिंग में ऋणदाता अपनी बैलेंस शीट पर 100% डिफ़ॉल्ट जोखिम रखते थे और 20% डाउन पेमेंट लेते थे, जिससे हर उधारकर्ता की कड़ी जांच होती थी।"
             }
           },
-          "onScreenIntent": "Banking Evolution: Originate-to-Hold vs. Originate-to-Distribute",
+          "onScreenIntent": "Present Originate-to-Hold 100% risk retention and 20% down-payment discipline",
           "sourceFactIds": [
-            "F01"
+            "F02"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "hold-model"
+            ],
+            "focus": "hold-model"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "hold-model",
+              "anchor": {
+                "en": "balance",
+                "hi": "बैलेंस"
+              }
+            }
+          ]
         },
         {
           "id": "s01b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "In the traditional Originate-to-Hold model, a commercial bank originated a thirty-year residential mortgage and held that loan on its own balance sheet until final maturity. Because the lending bank bore one hundred percent of default risk, loan officers enforced rigorous underwriting discipline: verifying income, scrutinizing tax returns, and demanding a twenty percent cash down payment."
+              "display": "Securitization shifted banks to originate-to-distribute, which means lenders originate mortgages for fees and sell default risk off balance sheet to outside investors, weakening underwriting discipline."
             },
             "hi": {
-              "display": "Traditional banking mein bank loan originate karta tha aur pure thirty years tak use apni balance sheet par hold karta tha. Agar borrower default karta tha, toh loss direct bank ko hota tha. Isliye bank borrower ki income, job security aur credit score ko bohot strictly verify karta tha."
+              "display": "सिक्योरिटाइजेशन ने बैंकों को ओरिजिनेट-टू-डिस्ट्रीब्यूट मॉडल की ओर मोड़ा, जिसका अर्थ है बैंक शुल्क के लिए लोन देकर डिफ़ॉल्ट जोखिम बाहरी निवेशकों को बेच देते हैं।"
             }
           },
-          "onScreenIntent": "Banking Evolution: Originate-to-Hold vs. Originate-to-Distribute",
+          "onScreenIntent": "Introduce originate-to-distribute risk transfer to investors",
           "sourceFactIds": [
-            "F01"
+            "F02"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "originate-to-distribute"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "hold-model",
+              "dist-model"
+            ],
+            "focus": "dist-model"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "dist-model",
+              "anchor": {
+                "en": "investors",
+                "hi": "निवेशकों"
+              }
+            }
+          ]
         },
         {
           "id": "s01b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "With the rise of securitization, the banking paradigm transformed into Originate-to-Distribute. Banks originated mortgages merely to sell them immediately to an offshore Special Purpose Vehicle for upfront fee income, shifting default risk to remote investors and completely severing the incentive to maintain strict credit standards."
+              "display": "To feed demand, lenders issued NINJA loans, standing for No Income, No Job, and No Assets, meaning high-risk subprime mortgages with 2% to 3% teaser rates for unverified borrowers."
             },
             "hi": {
-              "display": "Lekin nineteen-nineties ke baad banking Originate-to-Distribute model par shift ho gayi. Bank loan originate karta hai aur fees collect karke turant loan pool ko ek Special Purpose Vehicle ya SPV ko sell kar deta hai. Jab bank ke paas default risk bachta hi nahi, toh lending discipline completely collapse ho gaya."
+              "display": "मांग पूरी करने के लिए ऋणदाताओं ने निंजा लोन यानी बिना आय, नौकरी और संपत्ति वाले उधारकर्ताओं को 2% से 3% की शुरुआती कम दरों पर सबप्राइम मॉर्गेज बांटे।"
             }
           },
-          "onScreenIntent": "Banking Evolution: Originate-to-Hold vs. Originate-to-Distribute",
+          "onScreenIntent": "Reveal NINJA loans with 2% to 3% teaser rates as moral hazard resolution",
           "sourceFactIds": [
-            "F01"
+            "F02"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 600,
+          "newTerms": [
+            "NINJA"
+          ],
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "hold-model",
+              "dist-model",
+              "res-ninja"
+            ],
+            "focus": "res-ninja"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "split_comparison",
-      "data": {
-        "left": {
-          "id": "left",
-          "heading": "Contractual / Traditional Profile",
-          "tone": "neutral",
-          "points": [
-            "Originate-to-Hold aligned bank incentives with loan creditworthiness via 100% balance sheet retention",
-            "Originate-to-Distribute transferred default risk to remote investors, sparking moral hazard"
+          "visualCues": [
+            {
+              "target": "res-ninja",
+              "anchor": {
+                "en": "subprime",
+                "hi": "सबप्राइम"
+              }
+            }
           ]
-        },
-        "right": {
-          "id": "right",
-          "heading": "Institutional / Alternative Profile",
-          "tone": "positive",
-          "points": [
-            "Originate-to-Distribute transferred default risk to remote investors, sparking moral hazard",
-            "Underwriting discipline decayed into subprime NINJA lending with zero down payments"
-          ]
-        },
-        "verdict": {
-          "id": "v1",
-          "text": "Originate-to-Hold aligned bank incentives with loan creditworthiness via 100% balance sheet retention"
         }
-      }
+      ]
     },
     {
       "id": "s02",
       "index": 2,
-      "title": "The Tranching Waterfall: Senior, Mezzanine & Equity Slices",
-      "purpose": "In Hull's baseline ABS model: 80% Senior (AAA), 15% Mezzanine (BBB), 5% Equity",
+      "title": "The Baseline ABS Tranching Waterfall",
+      "purpose": "Progressive cards detailing the 80% Senior AAA, 15% Mezzanine BBB, and 5% Equity ABS waterfall",
       "takeaways": [
-        "In Hull's baseline ABS model: 80% Senior (AAA), 15% Mezzanine (BBB), 5% Equity",
-        "Cash flows cascade top-down: Senior receives first interest and principal claims",
-        "Credit default losses burn strictly bottom-up: Equity absorbed first, then Mezzanine, then Senior"
+        "Hull's baseline ABS splits loans into 80% AAA, 15% BBB, 5% Equity",
+        "Interest cash flows cascade top-down from Senior to Equity",
+        "Default losses burn bottom-up starting with the 5% Equity tier"
       ],
       "pedagogicalContinuation": false,
+      "template": "progressive_cards",
+      "data": {
+        "cards": [
+          {
+            "id": "c1",
+            "title": "80% Senior AAA Tranche",
+            "body": "Collects interest first and enjoys 20% junior protection below it."
+          },
+          {
+            "id": "c2",
+            "title": "15% Mezzanine BBB Tranche",
+            "body": "Middle slice hit only when pool losses exceed the 5% cushion."
+          },
+          {
+            "id": "c3",
+            "title": "5% Equity Tranche",
+            "body": "Bottom first-loss layer absorbing pool defaults from 0% up to 5%."
+          }
+        ]
+      },
       "beats": [
         {
           "id": "s02b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Once the Special Purpose Vehicle acquires a multi-billion dollar pool of mortgages, how does it fund the acquisition? It carves the pool's cash flows into distinct debt tranches using a priority waterfall. In John Hull's canonical baseline model, the pool is divided into three distinct tranches."
+              "display": "To sell risky pools safely, an SPV carves cash flows into each tranche, which means a priority slice with its own credit rating. The 80% Senior AAA slice holds the top credit rating."
             },
             "hi": {
-              "display": "Special Purpose Vehicle hazaron mortgages ke cash flows ko investors mein kaise distribute karta hai? Is structure ko Tranching Waterfall kaha jata hai."
+              "display": "जोखिम भरे लोन बेचने के लिए एसपीवी पूल को अलग-अलग ट्रैंच में बांटता है, जिसका अर्थ है अपनी क्रेडिट रेटिंग वाला प्राथमिकता हिस्सा। 80% सीनियर ट्रिपल-ए को सर्वोच्च सुरक्षा मिलती है।"
             }
           },
-          "onScreenIntent": "The Tranching Waterfall: Senior, Mezzanine & Equity Slices",
+          "onScreenIntent": "Define tranche and reveal 80% Senior AAA tranche with top cash priority",
           "sourceFactIds": [
-            "F01"
+            "F03"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "tranche",
+            "AAA"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "c1"
+            ],
+            "focus": "c1"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "c1",
+              "anchor": {
+                "en": "Senior",
+                "hi": "सीनियर"
+              }
+            }
+          ]
         },
         {
           "id": "s02b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "The highest priority tranche is the Senior Tranche, comprising eighty percent of the pool and earning an AAA credit rating. The Senior Tranche possesses first claim on all mortgage interest and principal cash flows, absorbing credit losses only after all subordinate tranches are completely destroyed."
+              "display": "Below Senior sits a 15% Mezzanine BBB slice, meaning the middle investment-grade rating. It relies on subordination, which means a junior buffer absorbing early defaults first."
             },
             "hi": {
-              "display": "Loan pool ko three distinct risk tranches mein slice kiya jata hai. Top tier hai Senior Tranche, jo total pool ka seventy-five to eighty percent hota hai aur isse pristine triple-A rating milti hai."
+              "display": "सीनियर के नीचे 15% मेजेनाइन बीबीबी हिस्सा होता है, यानी मध्यम रेटिंग वाला ट्रैंच। यह सबऑर्डिनेशन पर निर्भर करता है, जिसका अर्थ है शुरुआती नुकसान सोखने वाला निचला सुरक्षा कवच।"
             }
           },
-          "onScreenIntent": "The Tranching Waterfall: Senior, Mezzanine & Equity Slices",
+          "onScreenIntent": "Reveal 15% Mezzanine BBB tranche protected by junior subordination",
           "sourceFactIds": [
-            "F01"
+            "F03"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "BBB",
+            "subordination"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "c1",
+              "c2"
+            ],
+            "focus": "c2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "c2",
+              "anchor": {
+                "en": "Mezzanine",
+                "hi": "मेजेनाइन"
+              }
+            }
+          ]
         },
         {
           "id": "s02b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Below the Senior Tranche sits the Mezzanine Tranche, comprising fifteen percent of the pool and typically rated BBB. At the very bottom lies the Equity Tranche, making up the remaining five percent. Remember the fundamental structural rule: Cash flows cascade top-down, but credit default losses burn bottom-up."
+              "display": "Interest cascades top-down, while credit losses burn strictly bottom-up: 0% to 5% wipes the 5% Equity slice, 5% to 20% hits Mezzanine, and Senior suffers 0% below 20% pool loss."
             },
             "hi": {
-              "display": "Middle tier hai Mezzanine Tranche, typically fifteen percent, jise triple-B rating milti hai. Bottom tier hai Equity Tranche ya Toxic Waste, jo five percent hota hai. Principle simple hai: Waterfall ke mutabiq mortgage defaults ka pehla five percent loss Equity Tranche absorb karta hai; uske baad Mezzanine; aur jab tak ninety-five percent pool destroy na ho, Senior Tranche safe rehta hai."
+              "display": "ब्याज ऊपर से नीचे बहता है, जबकि डिफ़ॉल्ट नुकसान नीचे से ऊपर जलता है: 0% से 5% तक इक्विटी, 5% से 20% तक मेजेनाइन और 20% के ऊपर ही सीनियर पर असर पड़ता है।"
             }
           },
-          "onScreenIntent": "The Tranching Waterfall: Senior, Mezzanine & Equity Slices",
+          "onScreenIntent": "Reveal 5% Equity tranche absorbing first losses from the bottom up",
           "sourceFactIds": [
-            "F01"
+            "F03"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "c1",
+              "c2",
+              "c3"
+            ],
+            "focus": "c3"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "The Tranching Waterfall: Senior, Mezzanine & Equity Slices",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "In Hull's baseline ABS model: 80% Senior (AAA), 15% Mezzanine (BBB), 5% Equity"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "Cash flows cascade top-down: Senior receives first interest and principal claims"
+          "visualCues": [
+            {
+              "target": "c3",
+              "anchor": {
+                "en": "Equity",
+                "hi": "इक्विटी"
               }
-            ]
-          }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s03",
       "index": 3,
-      "title": "The Subprime Accelerator & The Causal Chain of Collapse",
-      "purpose": "Fed rate hikes from 1% to 5.25% triggered adjustable-rate teaser payment resets",
+      "title": "Two-Stage ABS CDOs & Hidden Leverage",
+      "purpose": "Causal chain showing how re-tranching BBB slices into ABS CDOs transmits defaults to AAA",
       "takeaways": [
-        "Fed rate hikes from 1% to 5.25% triggered adjustable-rate teaser payment resets",
-        "Falling home prices eliminated refinancing, causing negative equity and mass defaults",
-        "Defaults burned through equity and mezzanine tranches, freezing global interbank repo markets"
+        "Banks re-tranched unsold 15% BBB slices into layered ABS CDOs",
+        "CDOs split BBB assets into 75% AAA, 20% Mezzanine, and 5% Equity",
+        "A 33.3% BBB loss breaches the 25% CDO buffer and hits AAA"
       ],
       "pedagogicalContinuation": false,
+      "template": "causal_chain",
+      "data": {
+        "links": [
+          {
+            "id": "l1",
+            "role": "condition",
+            "text": "Banks hold unsold 15% Mezzanine BBB tranches from ABS pools"
+          },
+          {
+            "id": "l2",
+            "role": "action",
+            "text": "Desks pool BBB slices into a 75% AAA, 20% Mezz, 5% Equity CDO"
+          },
+          {
+            "id": "l3",
+            "role": "mechanism",
+            "text": "A 10% mortgage pool default wipes Equity and inflicts 33.3% BBB loss"
+          },
+          {
+            "id": "l4",
+            "role": "result",
+            "text": "The 33.3% loss breaches the 25% CDO buffer by 8.3%"
+          },
+          {
+            "id": "l5",
+            "role": "consequence",
+            "text": "Top-rated AAA CDO tranches take an 11.1% principal loss"
+          }
+        ]
+      },
       "beats": [
         {
           "id": "s03b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "To feed Wall Street's insatiable securitization pipelines, mortgage brokers began aggressively lowering lending requirements, creating subprime mortgages and so-called NINJA loans—issued to borrowers with No Income, No Job, and No Assets."
+              "display": "Because 15% Mezzanine BBB slices proved hard to sell, banks built a Collateralized Debt Obligation, or CDO, meaning a second-stage vehicle re-tranching mezzanine slices into 75% AAA, 20% Mezzanine, and 5% Equity."
             },
             "hi": {
-              "display": "Tranching model ko run karne ke liye Wall Street ko continuous new mortgage supply chahiye thi. Is greed ne Subprime Mortgage market ko explode kar diya."
+              "display": "चूंकि 15% मेजेनाइन बीबीबी हिस्से बेचना कठिन था, बैंकों ने कोलैटरलाइज्ड डेट ऑब्लिगेशन यानी सीडीओ बनाया, जिसका अर्थ है बीबीबी हिस्सों को दोबारा 75% एएए, 20% मेजेनाइन और 5% इक्विटी में बांटना।"
             }
           },
-          "onScreenIntent": "The Subprime Accelerator & The Causal Chain of Collapse",
+          "onScreenIntent": "Show unsold 15% BBB inventory pooled into a Collateralized Debt Obligation (CDO)",
           "sourceFactIds": [
-            "F01"
+            "F03",
+            "F06"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "CDO"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "l1",
+              "l2"
+            ],
+            "focus": "l2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "l2",
+              "anchor": {
+                "en": "75%",
+                "hi": "75%"
+              }
+            }
+          ]
         },
         {
           "id": "s03b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Let us examine the catastrophic five-stage causal chain. Condition: The Federal Reserve raised short-term interest rates from one percent to over five percent, while nationwide housing appreciation flattened. Action: Subprime teaser interest rates reset, causing monthly payments to explode from six hundred twenty-five dollars to nearly three thousand dollars."
+              "display": "Here is the hidden trap: if mortgage defaults hit 10%, the 5% ABS Equity buffer vanishes and the 15% BBB slice loses 33.3%, breaching the 25% CDO cushion by 8.3%."
             },
             "hi": {
-              "display": "Subprime loans un borrowers ko diye gaye jinki credit rating poor thi ya jinki verifiable income nahi thi, jinhein market mein NINJA loans yaani No Income, No Job, No Assets kaha jata tha."
+              "display": "यहीं छिपा जाल है: यदि मॉर्गेज डिफ़ॉल्ट 10% तक पहुंचें, तो 5% इक्विटी समाप्त हो जाती है और बीबीबी को 33.3% हानि होती है, जो 25% सीडीओ कवच को 8.3% से पार कर जाती है।"
             }
           },
-          "onScreenIntent": "The Subprime Accelerator & The Causal Chain of Collapse",
+          "onScreenIntent": "Trace 33.3% BBB losses breaching the 25% CDO subordination buffer",
           "sourceFactIds": [
-            "F01"
+            "F06"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "l1",
+              "l2",
+              "l3",
+              "l4"
+            ],
+            "focus": "l4"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "l4",
+              "anchor": {
+                "en": "breaching",
+                "hi": "पार"
+              }
+            }
+          ]
         },
         {
           "id": "s03b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Mechanism: Borrowers entered negative equity and could neither refinance nor sell, causing mass defaults that burned through the Equity tranches. Result: BBB mezzanine tranches took heavy losses, and AAA-rated ABS CDOs collapsed. Consequence: The global interbank repo and lending markets froze overnight."
+              "display": "Once that 25% subordination cushion fails, the remaining 8.3% excess hits the 75% CDO Senior AAA slice, causing an 11.1% principal loss instead of a 100% wipeout."
             },
             "hi": {
-              "display": "Borrowers ko attract karne ke liye Teaser Rates offer kiye gaye: shuru ke do saal interest rate sirf two to three percent tha, jiske baad rate benchmark plus six percent tak jump karta tha. Lenders ka assumption tha ki house prices hamesha badhte rahenge, isliye borrower do saal baad house bechkar ya refinance karke loan chuka dega."
+              "display": "25% सबऑर्डिनेशन कवच टूटते ही शेष 8.3% अतिरिक्त हानि 75% सीडीओ सीनियर एएए हिस्से से टकराती है, जिससे पूरे 100% सफाए के बजाय 11.1% का मूलधन नुकसान होता है।"
             }
           },
-          "onScreenIntent": "The Subprime Accelerator & The Causal Chain of Collapse",
+          "onScreenIntent": "Show 11.1% loss hitting CDO Senior AAA tranches and triggering bank losses",
           "sourceFactIds": [
-            "F01"
+            "F06"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "l1",
+              "l2",
+              "l3",
+              "l4",
+              "l5"
+            ],
+            "focus": "l5"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "The Subprime Accelerator & The Causal Chain of Collapse",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "Fed rate hikes from 1% to 5.25% triggered adjustable-rate teaser payment resets"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "Falling home prices eliminated refinancing, causing negative equity and mass defaults"
+          "visualCues": [
+            {
+              "target": "l5",
+              "anchor": {
+                "en": "principal",
+                "hi": "मूलधन"
               }
-            ]
-          }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s04",
       "index": 4,
-      "title": "The ABS CDO: Engineering AAA Gold Out of BBB Toxic Waste",
-      "purpose": "Unsold BBB mezzanine tranches were pooled into secondary Asset-Backed CDOs",
+      "title": "Single-Tranche Loss Waterfall Formula",
+      "purpose": "Formula breakdown of Single-Tranche Loss Ltranche = min(100, max(0, (Lp - A) / T * 100))",
       "takeaways": [
-        "Unsold BBB mezzanine tranches were pooled into secondary Asset-Backed CDOs",
-        "Re-tranching carved 75% AAA, 20% Mezzanine, and 5% Equity from BBB collateral",
-        "Re-securitization created extreme non-linear loss amplification under correlated defaults"
+        "Tranche losses start only once pool loss Lp exceeds attachment A",
+        "Excess loss (Lp - A) divides across tranche thickness T",
+        "Min-max bounds clamp percentage tranche loss between 0% and 100%"
       ],
       "pedagogicalContinuation": false,
+      "template": "formula_breakdown",
+      "data": {
+        "title": "ABS Single-Tranche Percentage Loss",
+        "formula": {
+          "id": "f_tranche_loss",
+          "latex": "L_{\\text{tranche}} = \\min\\left(100, \\max\\left(0, \\frac{L_p - A}{T} \\times 100\\right)\\right)",
+          "expression": "min(100, max(0, (Lp - A) / T * 100))",
+          "solvesFor": "Ltranche",
+          "variables": [
+            {
+              "symbol": "Ltranche",
+              "latex": "L_{\\text{tranche}}",
+              "meaning": "Percentage loss suffered by the tranche",
+              "unit": "percent"
+            },
+            {
+              "symbol": "Lp",
+              "latex": "L_p",
+              "meaning": "Underlying pool cumulative default loss",
+              "unit": "percent"
+            },
+            {
+              "symbol": "A",
+              "latex": "A",
+              "meaning": "Subordination attachment point below tranche",
+              "unit": "percent"
+            },
+            {
+              "symbol": "T",
+              "latex": "T",
+              "meaning": "Tranche thickness",
+              "unit": "percent"
+            }
+          ]
+        },
+        "parts": [
+          {
+            "id": "p1",
+            "symbolLatex": "L_p - A",
+            "meaning": "Pool default loss exceeding subordination attachment point",
+            "unit": "percent"
+          },
+          {
+            "id": "p2",
+            "symbolLatex": "\\frac{L_p - A}{T} \\times 100",
+            "meaning": "Excess loss divided by tranche thickness T",
+            "unit": "percent"
+          },
+          {
+            "id": "p3",
+            "symbolLatex": "\\min(100, \\max(0, \\cdot))",
+            "meaning": "Bounds tranche loss cleanly between 0% and 100%",
+            "unit": "percent"
+          }
+        ],
+        "note": "If Lp stays below attachment A, loss is 0%; above A plus T, loss caps at 100%."
+      },
       "beats": [
         {
           "id": "s04b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "The fatal structural vulnerability in the securitization chain occurred when investment banks found it difficult to sell the fifteen percent BBB-rated mezzanine tranches to risk-conscious institutional investors."
+              "display": "Let us formalize tranche loss math. Subtract the subordination attachment point A from pool default loss Lp, because junior buffers below A absorb early defaults before this slice loses anything."
             },
             "hi": {
-              "display": "Jab thousands of ABS deals create huye, toh Wall Street ke saamne ek massive problem aayi: Senior AAA tranches toh aasani se sell ho gaye, lekin fifteen percent Mezzanine BBB tranches ko khareedne ke liye buyers nahi mil rahe the."
+              "display": "आइए ट्रैंच हानि के गणित को सूत्रबद्ध करें। पूल डिफ़ॉल्ट हानि एलपी में से सबऑर्डिनेशन अटैचमेंट बिंदु ए घटाएं, क्योंकि ए से नीचे के निचले हिस्से शुरुआती नुकसान सोखते हैं।"
             }
           },
-          "onScreenIntent": "The ABS CDO: Engineering AAA Gold Out of BBB Toxic Waste",
+          "onScreenIntent": "Present single-tranche loss equation and pool loss Lp minus subordination A",
           "sourceFactIds": [
-            "F01"
+            "F04"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "p1"
+            ],
+            "focus": "p1"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "p1",
+              "anchor": {
+                "en": "attachment",
+                "hi": "अटैचमेंट"
+              }
+            }
+          ]
         },
         {
           "id": "s04b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "To solve this inventory bottleneck, Wall Street invented the ABS Collateralized Debt Obligation, or ABS CDO. Banks pooled together hundreds of BBB-rated mezzanine tranches from various primary mortgage deals and re-tranched that pool, creating a synthetic structure where roughly seventy-five percent was stamped with a pristine AAA rating once again."
+              "display": "Next, divide that excess loss Lp minus A by tranche thickness T and multiply by 100, turning absolute pool damage into the percentage loss suffered by investors inside that slice."
             },
             "hi": {
-              "display": "Is unsellable inventory ko monetize karne ke liye bankers ne invent kiya: The ABS CDO yaani Collateralized Debt Obligation. Unhone alag-alag mortgage pools ke hundreds of BBB Mezzanine tranches ko ek sath bundle kiya."
+              "display": "इसके बाद, उस अतिरिक्त हानि को ट्रैंच की मोटाई टी से विभाजित कर 100 से गुणा करें, जिससे उस विशेष हिस्से के निवेशकों को हुई प्रतिशत हानि प्राप्त होती है।"
             }
           },
-          "onScreenIntent": "The ABS CDO: Engineering AAA Gold Out of BBB Toxic Waste",
+          "onScreenIntent": "Highlight division by tranche thickness T scaled into percentage loss",
           "sourceFactIds": [
-            "F01"
+            "F04"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "p1",
+              "p2"
+            ],
+            "focus": "p2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "p2",
+              "anchor": {
+                "en": "thickness",
+                "hi": "मोटाई"
+              }
+            }
+          ]
         },
         {
           "id": "s04b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "This created an extreme, non-linear loss amplifier. Consider this crucial question: If the underlying home mortgage pool suffers a modest cumulative loss of just eight to ten percent, what percentage of the AAA-rated ABS CDO is destroyed? Let us examine the exact mathematical proof in Scene 5."
+              "display": "Finally, the minimum and maximum bounds clamp tranche loss between 0% when subordination holds and 100% when losses exceed attachment A plus thickness T."
             },
             "hi": {
-              "display": "Aur is BBB basket ko dobara tranche kar diya! Mathematics ki aisi wizardry create ki gayi jahan is BBB pool ka seventy-five percent hissa dobara Triple-A rate ho gaya! Investors ne ise risk-free government bond jaisa safe samjha."
+              "display": "अंत में, न्यूनतम और अधिकतम सीमाएं ट्रैंच हानि को 0% और 100% के बीच बांधती हैं, यानी कवच टिकने पर 0% और पूरी परत समाप्त होने पर 100%।"
             }
           },
-          "onScreenIntent": "The ABS CDO: Engineering AAA Gold Out of BBB Toxic Waste",
+          "onScreenIntent": "Explain 0% to 100% clamp boundaries for protected vs wiped-out tranches",
           "sourceFactIds": [
-            "F01"
+            "F04"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "focus": "p3"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "The ABS CDO: Engineering AAA Gold Out of BBB Toxic Waste",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "Unsold BBB mezzanine tranches were pooled into secondary Asset-Backed CDOs"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "Re-tranching carved 75% AAA, 20% Mezzanine, and 5% Equity from BBB collateral"
+          "visualCues": [
+            {
+              "target": "p3",
+              "anchor": {
+                "en": "clamp",
+                "hi": "बांधती"
               }
-            ]
-          }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s05",
       "index": 5,
-      "title": "The Math of the Wipeout: How a 7% Loss Destroys 'AAA' CDOs",
-      "purpose": "A 7% mortgage pool loss wipes out 5% Equity and 13.3% of the BBB Mezzanine tranche",
+      "title": "Worked Example: Two-Stage CDO AAA Loss",
+      "purpose": "Worked example computing two-stage CDO Senior AAA loss of 11.1% from 10% pool defaults",
       "takeaways": [
-        "A 7% mortgage pool loss wipes out 5% Equity and 13.3% of the BBB Mezzanine tranche",
-        "A 10% mortgage pool loss inflicts a 33.3% loss on the BBB Mezzanine tranche",
-        "Because CDO subordination is only 25%, a 33.3% mezzanine loss wipes out 33% of the AAA CDO"
+        "10% pool loss wipes 5% Equity and hits 15% BBB for 33.3% loss",
+        "33.3% BBB loss exceeds 25% CDO subordination by 8.3% excess",
+        "8.3% over 75% CDO AAA yields 11.1% loss, not a 100% wipeout"
       ],
       "pedagogicalContinuation": false,
+      "template": "worked_example",
+      "data": {
+        "title": "Two-Stage CDO Senior AAA Loss",
+        "formula": {
+          "id": "f_cdo_aaa_loss",
+          "latex": "L_{\\text{AAA}} = \\frac{L_{\\text{BBB}} - S_{\\text{cdo}}}{A_{\\text{cdo}}} \\times 100",
+          "expression": "min(100, max(0, (min(100, max(0, (Lp - Eabs) / Mabs * 100)) - Scdo) / Acdo * 100))",
+          "solvesFor": "LAAA",
+          "variables": [
+            {
+              "symbol": "LAAA",
+              "latex": "L_{\\text{AAA}}",
+              "meaning": "CDO Senior AAA loss",
+              "unit": "percent"
+            },
+            {
+              "symbol": "Lp",
+              "latex": "L_p",
+              "meaning": "Pool default loss",
+              "unit": "percent"
+            },
+            {
+              "symbol": "Eabs",
+              "latex": "E_{\\text{abs}}",
+              "meaning": "ABS Equity thickness",
+              "unit": "percent"
+            },
+            {
+              "symbol": "Mabs",
+              "latex": "M_{\\text{abs}}",
+              "meaning": "ABS BBB thickness",
+              "unit": "percent"
+            },
+            {
+              "symbol": "Scdo",
+              "latex": "S_{\\text{cdo}}",
+              "meaning": "CDO subordination",
+              "unit": "percent"
+            },
+            {
+              "symbol": "Acdo",
+              "latex": "A_{\\text{cdo}}",
+              "meaning": "CDO AAA thickness",
+              "unit": "percent"
+            }
+          ]
+        },
+        "given": [
+          {
+            "id": "g1",
+            "symbol": "Lp",
+            "label": "Pool Loss (Lp)",
+            "value": 10,
+            "unit": "percent",
+            "display": "10%"
+          },
+          {
+            "id": "g2",
+            "symbol": "Eabs",
+            "label": "ABS Equity (Eabs)",
+            "value": 5,
+            "unit": "percent",
+            "display": "5%"
+          },
+          {
+            "id": "g3",
+            "symbol": "Mabs",
+            "label": "ABS BBB (Mabs)",
+            "value": 15,
+            "unit": "percent",
+            "display": "15%"
+          },
+          {
+            "id": "g4",
+            "symbol": "Scdo",
+            "label": "CDO Buffer (Scdo)",
+            "value": 25,
+            "unit": "percent",
+            "display": "25%"
+          },
+          {
+            "id": "g5",
+            "symbol": "Acdo",
+            "label": "CDO AAA (Acdo)",
+            "value": 75,
+            "unit": "percent",
+            "display": "75%"
+          }
+        ],
+        "steps": [
+          {
+            "id": "st1",
+            "label": "Past ABS Equity",
+            "expr": "Lp - Eabs",
+            "latex": "10 - 5 = 5",
+            "value": 5
+          },
+          {
+            "id": "st2",
+            "label": "ABS BBB Loss",
+            "expr": "(Lp - Eabs) / Mabs * 100",
+            "latex": "\\frac{5}{15} \\times 100 = 33.3",
+            "value": 33.3
+          },
+          {
+            "id": "st3",
+            "label": "Excess Past Buffer",
+            "expr": "((Lp - Eabs) / Mabs * 100) - Scdo",
+            "latex": "33.3 - 25 = 8.3",
+            "value": 8.3
+          },
+          {
+            "id": "st4",
+            "label": "CDO AAA Loss",
+            "expr": "min(100, max(0, (min(100, max(0, (Lp - Eabs) / Mabs * 100)) - Scdo) / Acdo * 100))",
+            "latex": "\\frac{8.3}{75} \\times 100 = 11.1",
+            "value": 11.1
+          }
+        ],
+        "result": {
+          "id": "res",
+          "label": "CDO Senior AAA Loss",
+          "value": 11.1,
+          "unit": "percent",
+          "display": "11.1%",
+          "rounding": 1
+        },
+        "conclusion": "A 10% pool loss drives a 33.3% BBB loss, 8.3% excess, and 11.1% loss on the 75% CDO AAA slice.",
+        "isHypothetical": false
+      },
       "beats": [
         {
           "id": "s05b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Let us analyze John C. Hull's rigorous quantitative demonstration of how tiny baseline mortgage losses propagate through layered structured finance vehicles to completely destroy AAA-rated instruments."
+              "display": "Let us verify the two-stage math step by step. Our mortgage pool loses 10%, the ABS uses 5% Equity and 15% BBB, and the CDO has a 25% buffer below 75% AAA."
             },
             "hi": {
-              "display": "John C. Hull screen par diye gaye calculation se demonstrate karte hain ki ye re-securitization kitni mathematically fragile thi."
+              "display": "आइए दो-चरणीय गणित को क्रम से जांचें। मॉर्गेज पूल में 10% हानि हुई है, एबीएस में 5% इक्विटी व 15% बीबीबी है, और सीडीओ में 75% एएए के नीचे 25% कवच है।"
             }
           },
-          "onScreenIntent": "The Math of the Wipeout: How a 7% Loss Destroys 'AAA' CDOs",
+          "onScreenIntent": "Present 10% mortgage pool loss, 5% Equity, 15% BBB, 25% CDO buffer, 75% CDO AAA",
           "sourceFactIds": [
-            "F01"
+            "F05",
+            "F06"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "g1",
+              "g2",
+              "g3",
+              "g4",
+              "g5"
+            ],
+            "focus": "g1"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "g1",
+              "anchor": {
+                "en": "10%",
+                "hi": "10%"
+              }
+            }
+          ]
         },
         {
           "id": "s05b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Suppose the underlying residential mortgage pool experiences a cumulative default loss of seven percent. At the primary ABS level, the first five percent of losses entirely erases the five percent Equity tranche. The remaining two percent of losses hits the fifteen percent Mezzanine tranche: two divided by fifteen equals a thirteen point three three percent loss to the BBB Mezzanine tranche."
+              "display": "After 5% Equity absorbs first losses, 5% hits the 15% BBB slice for 33.3% loss. Predict before finishing: with 25% CDO subordination, does the AAA tranche take 0%, a partial loss, or a 100% wipeout?"
             },
             "hi": {
-              "display": "Maan lijiye underlying mortgages mein cumulative default loss sirf seven percent hota hai. Five percent Equity Tranche completely wipe out ho jata hai, aur remaining two percent loss Mezzanine Tranche par girta hai. Mezzanine tranche ka two divided by fifteen yaani thirteen percent capital erase ho gaya."
+              "display": "5% इक्विटी के बाद बचा 5% नुकसान 15% बीबीबी पर 33.3% हानि लाता है। आगे बढ़ने से पहले अनुमान लगाएं: 25% सीडीओ कवच के साथ क्या एएए को 0%, आंशिक हानि या 100% सफाया होगा?"
             }
           },
-          "onScreenIntent": "The Math of the Wipeout: How a 7% Loss Destroys 'AAA' CDOs",
+          "onScreenIntent": "Compute 33.3% BBB loss and pose prediction question on CDO Senior AAA loss",
           "sourceFactIds": [
-            "F01"
+            "F05",
+            "F06"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "g1",
+              "g2",
+              "g3",
+              "g4",
+              "g5",
+              "st1",
+              "st2"
+            ],
+            "focus": "st2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "st2",
+              "anchor": {
+                "en": "33.3%",
+                "hi": "33.3%"
+              }
+            }
+          ]
         },
         {
           "id": "s05b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Now observe the fatal CDO transmission: If cumulative mortgage losses reach ten percent, the first five percent erases Equity and the remaining five percent hits Mezzanine, producing a thirty-three point three percent loss on BBB tranches. Because the CDO's subordinate cushion was only twenty-five percent, a thirty-three percent loss obliterates the Mezzanine and Equity CDO tranches and wipes out over ten percent of the supposedly risk-free AAA Senior CDO."
+              "display": "It suffers a partial loss, not a 100% wipeout. Subtracting the 25% buffer leaves 8.3% excess; dividing by 75% CDO AAA thickness gives 11.1% loss on the CDO Senior AAA tranche."
             },
             "hi": {
-              "display": "Lekin jab yeh thirteen percent loss ABS CDO level par hit karta hai, toh CDO ka equity aur CDO ka mezzanine dono hundred percent wipe out ho jate hain! Sirf ek modest eight to ten percent mortgage default ne Triple-A rated CDOs ko junk bond bana diya."
+              "display": "इसे आंशिक हानि होती है, पूरा 100% सफाया नहीं। 25% कवच घटाने पर 8.3% अतिरिक्त हानि बचती है, जिसे 75% सीडीओ एएए मोटाई से भाग देने पर 11.1% हानि आती है।"
             }
           },
-          "onScreenIntent": "The Math of the Wipeout: How a 7% Loss Destroys 'AAA' CDOs",
+          "onScreenIntent": "Reveal 8.3% excess over 75% CDO AAA thickness equals 11.1% AAA loss",
           "sourceFactIds": [
-            "F01"
+            "F05",
+            "F06"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "g1",
+              "g2",
+              "g3",
+              "g4",
+              "g5",
+              "st1",
+              "st2",
+              "st3",
+              "st4",
+              "res"
+            ],
+            "focus": "res"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "The Math of the Wipeout: How a 7% Loss Destroys 'AAA' CDOs",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "A 7% mortgage pool loss wipes out 5% Equity and 13.3% of the BBB Mezzanine tranche"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "A 10% mortgage pool loss inflicts a 33.3% loss on the BBB Mezzanine tranche"
+          "visualCues": [
+            {
+              "target": "res",
+              "anchor": {
+                "en": "11.1%",
+                "hi": "11.1%"
               }
-            ]
-          }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s06",
       "index": 6,
-      "title": "Correlation Breakdown: The Fatal Quantitative Model Flaw",
-      "purpose": "Gaussian Copula models assumed low pairwise correlation (0.0 to 0.2) based on tranquil periods",
+      "title": "Gaussian Copula & Default Correlation",
+      "purpose": "Misconception split contrasting 0.0-0.2 Gaussian Copula illusion vs correlation 1.0 bust",
       "takeaways": [
-        "Gaussian Copula models assumed low pairwise correlation (0.0 to 0.2) based on tranquil periods",
-        "In a macro housing downturn, national home prices dropped simultaneously and correlation spiked toward 1.0",
-        "Under correlation near 1.0, tranching diversification vanishes and entire CDO portfolios default together"
+        "Gaussian Copula models assumed calm 0.0 to 0.2 mortgage correlation",
+        "Nationwide 2007 home price drops spiked correlation toward 1.0",
+        "Systemic defaults destroyed regional housing diversification"
       ],
       "pedagogicalContinuation": false,
+      "template": "split_comparison",
+      "data": {
+        "left": {
+          "id": "trap-copula",
+          "heading": "Novice Trap: Safe AAA & Low Correlation",
+          "tone": "trap",
+          "points": [
+            "Gaussian Copula fit to calm historical housing markets",
+            "Assumed low 0.0 to 0.2 pairwise default correlation",
+            "Treated regional mortgage pools as independent"
+          ]
+        },
+        "right": {
+          "id": "real-copula",
+          "heading": "Market Reality: Correlation Spikes to 1.0",
+          "tone": "positive",
+          "points": [
+            "Nationwide 2007 housing downturn hit every region together",
+            "Default correlation spiked sharply toward 1.0",
+            "Simultaneous defaults wiped out assumed diversification"
+          ]
+        },
+        "verdict": {
+          "id": "vrd-copula",
+          "text": "When correlation nears 1.0, diversification vanishes and AAA CDOs suffer systemic losses."
+        }
+      },
       "beats": [
         {
           "id": "s06b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Why did Wall Street quantitative risk models fail to foresee this catastrophic fragility? The fundamental failure lay in the Gaussian Copula correlation models used to price multi-tranche credit products."
+              "display": "A dangerous trap came from the Gaussian Copula, which means a statistical correlation model linking default timing across loans. Calibrated to calm markets, it assumed pairwise correlation stayed between 0.0 and 0.2."
             },
             "hi": {
-              "display": "Rating agencies aur quant modelers ne is structure ko Triple-A approval kaise diya? Yahan sabse bada quantitative failure hua: The Correlation Breakdown."
+              "display": "एक खतरनाक भ्रम गॉसियन कॉपुला से आया, जिसका अर्थ है ऋणों के बीच डिफ़ॉल्ट सहसंबंध मापने वाला सांख्यिकीय मॉडल। शांत बाजारों के डेटा से इसने आपसी सहसंबंध केवल 0.0 से 0.2 माना।"
             }
           },
-          "onScreenIntent": "Correlation Breakdown: The Fatal Quantitative Model Flaw",
+          "onScreenIntent": "Expose novice trap trusting 0.0 to 0.2 Gaussian Copula correlation",
           "sourceFactIds": [
-            "F01"
+            "F08"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "Gaussian Copula"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "trap-copula"
+            ],
+            "focus": "trap-copula"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "trap-copula",
+              "anchor": {
+                "en": "correlation",
+                "hi": "सहसंबंध"
+              }
+            }
+          ]
         },
         {
           "id": "s06b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Trading desks assumed low pairwise default correlation between regional mortgage pools, calibrating their models on a twenty-year period of macroeconomic expansion during which nationwide house prices had never simultaneously declined."
+              "display": "When home prices dropped nationwide in 2007, borrowers defaulted simultaneously across every state. Pairwise correlation spiked toward 1.0, proving regional housing markets were no longer independent."
             },
             "hi": {
-              "display": "Wall Street models ne assume kiya tha ki California, Florida aur Ohio ke house price defaults uncorrelated hain: agar ek state mein market girega toh doosre mein recover karega."
+              "display": "जब 2007 में पूरे देश में घरों की कीमतें गिरीं, तो हर राज्य में एक साथ डिफ़ॉल्ट होने लगे। सहसंबंध तेजी से 1.0 की ओर बढ़ गया और क्षेत्रीय विविधीकरण टूट गया।"
             }
           },
-          "onScreenIntent": "Correlation Breakdown: The Fatal Quantitative Model Flaw",
+          "onScreenIntent": "Contrast nationwide 2007 downturn driving default correlation toward 1.0",
           "sourceFactIds": [
-            "F01"
+            "F08"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "trap-copula",
+              "real-copula"
+            ],
+            "focus": "real-copula"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "real-copula",
+              "anchor": {
+                "en": "simultaneously",
+                "hi": "एक"
+              }
+            }
+          ]
         },
         {
           "id": "s06b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "In reality, when the nationwide housing bubble burst, home price declines occurred everywhere simultaneously. Default correlation spiked toward one point zero, causing geographic diversification to vanish instantly and wiping out senior tranches across the financial system."
+              "display": "Once correlation nears 1.0, diversification across pools disappears completely, exposing senior CDO tranches to systemic nationwide default waves."
             },
             "hi": {
-              "display": "Lekin two thousand six mein jab US Federal Reserve ne interest rates badhaye, toh nationwide housing bubble burst ho gaya. Pooray desh mein house prices ek sath collapse huye. Defaults ke beech correlation zero se jump karke one point zero ho gayi, aur diversification ka pura illusion evaporate ho gaya."
+              "display": "जैसे ही सहसंबंध 1.0 के करीब पहुंचता है, पूल्स का विविधीकरण पूरी तरह गायब हो जाता है और सीनियर सीडीओ हिस्से भी भारी नुकसान के शिकार बन जाते हैं।"
             }
           },
-          "onScreenIntent": "Correlation Breakdown: The Fatal Quantitative Model Flaw",
+          "onScreenIntent": "Reveal verdict that systemic correlation destroys AAA diversification",
           "sourceFactIds": [
-            "F01"
+            "F08"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "trap-copula",
+              "real-copula",
+              "vrd-copula"
+            ],
+            "focus": "vrd-copula"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "split_comparison",
-      "data": {
-        "left": {
-          "id": "left",
-          "heading": "Contractual / Traditional Profile",
-          "tone": "neutral",
-          "points": [
-            "Gaussian Copula models assumed low pairwise correlation (0.0 to 0.2) based on tranquil periods",
-            "In a macro housing downturn, national home prices dropped simultaneously and correlation spiked toward 1.0"
+          "visualCues": [
+            {
+              "target": "vrd-copula",
+              "anchor": {
+                "en": "diversification",
+                "hi": "विविधीकरण"
+              }
+            }
           ]
-        },
-        "right": {
-          "id": "right",
-          "heading": "Institutional / Alternative Profile",
-          "tone": "positive",
-          "points": [
-            "In a macro housing downturn, national home prices dropped simultaneously and correlation spiked toward 1.0",
-            "Under correlation near 1.0, tranching diversification vanishes and entire CDO portfolios default together"
-          ]
-        },
-        "verdict": {
-          "id": "v1",
-          "text": "Gaussian Copula models assumed low pairwise correlation (0.0 to 0.2) based on tranquil periods"
         }
-      }
+      ]
     },
     {
       "id": "s07",
       "index": 7,
-      "title": "Institutional Incentives: The Ratings Agency Conflict of Interest",
-      "purpose": "The issuer-pays model meant investment banks paid rating agencies directly for structured ratings",
+      "title": "Ratings Shopping & The 2007-2008 Repo Freeze",
+      "purpose": "Diagram flow tracing issuer-pays ratings shopping and OTC opacity to the 2007-2008 repo freeze",
       "takeaways": [
-        "The issuer-pays model meant investment banks paid rating agencies directly for structured ratings",
-        "Banks engaged in ratings shopping, threatening to withhold business if AAA was not granted",
-        "Institutional mandates forced pension funds to buy AAA securities, creating artificial demand"
+        "Issuer-pays fees spurred ratings shopping across three agencies",
+        "Fragile CDO structures earned AAA ratings before the downturn",
+        "Opaque OTC exposures froze interbank repo markets in 2007-2008"
       ],
       "pedagogicalContinuation": false,
+      "template": "diagram_flow",
+      "data": {
+        "mode": "flow",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Issuer-Pays Fees",
+            "sublabel": "Banks pay rating agencies"
+          },
+          {
+            "id": "n2",
+            "label": "Ratings Shopping",
+            "sublabel": "Moody's, S&P, Fitch compete"
+          },
+          {
+            "id": "n3",
+            "label": "Opaque OTC Deals",
+            "sublabel": "Hidden bilateral exposure"
+          },
+          {
+            "id": "n4",
+            "label": "Repo Freeze",
+            "sublabel": "2007-2008 lending halts"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "Incentive"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "AAA CDOs"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "Distrust"
+          }
+        ]
+      },
       "beats": [
         {
           "id": "s07b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Why were institutional investors worldwide willing to purchase hundreds of billions of dollars in opaque ABS CDOs? The answer lies in the AAA stamp awarded by the major credit rating agencies: Moody's, Standard & Poor's, and Fitch."
+              "display": "Because issuers paid rating agencies directly, banks practiced ratings shopping, which means soliciting competing agencies across Moody's, S&P, and Fitch to secure generous AAA grades on fragile CDOs."
             },
             "hi": {
-              "display": "Crisis ka doosra major structural pillar tha Rating Agencies ka institutional conflict of interest. Moody's, S&P aur Fitch ko Issuer-Pays model ke through evaluate kiya jata tha."
+              "display": "चूंकि जारीकर्ता स्वयं रेटिंग एजेंसियों को शुल्क देते थे, बैंकों ने रेटिंग्स शॉपिंग की, जिसका अर्थ है मूडीज, एस एंड पी और फिच जैसी एजेंसियों से उदार एएए ग्रेड हासिल करने के लिए प्रतिस्पर्धा कराना।"
             }
           },
-          "onScreenIntent": "Institutional Incentives: The Ratings Agency Conflict of Interest",
+          "onScreenIntent": "Show issuer-pays fees driving ratings shopping across Moody's, S&P, and Fitch",
           "sourceFactIds": [
-            "F01"
+            "F09"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "ratings shopping"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "n1",
+              "n2"
+            ],
+            "focus": "n2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "n2",
+              "anchor": {
+                "en": "Moody's",
+                "hi": "मूडीज"
+              }
+            }
+          ]
         },
         {
           "id": "s07b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Here lay the system's most severe agency conflict: the Issuer-Pays revenue model. Investment banks creating the CDOs paid the rating agencies substantial upfront advisory and structuring fees to rate their proprietary debt pools."
+              "display": "Worse still, those rated CDO deals traded over-the-counter, or OTC, which means bilateral private off-exchange trading without public clearing visibility, creating opaque hidden exposure across banks."
             },
             "hi": {
-              "display": "In agencies ko fees un investment banks se milti thi jo securities generate kar rahe the. Agar ek rating agency conservative assumptions use karti thi, toh bank doosri rating agency ke paas chala jata tha."
+              "display": "इससे भी बुरी बात यह थी कि ये सीडीओ सौदे ओवर-द-काउंटर यानी ओटीसी बाजार में ट्रेड होते थे, जिसका अर्थ है बिना सार्वजनिक क्लियरिंग के निजी द्विपक्षीय सौदे, जिससे बैंकों में अपारदर्शी जोखिम छिपा रहा।"
             }
           },
-          "onScreenIntent": "Institutional Incentives: The Ratings Agency Conflict of Interest",
+          "onScreenIntent": "Highlight opaque over-the-counter (OTC) CDO exposures across banks",
           "sourceFactIds": [
-            "F01"
+            "F09"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "OTC"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "focus": "n3"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "n3",
+              "anchor": {
+                "en": "opaque",
+                "hi": "अपारदर्शी"
+              }
+            }
+          ]
         },
         {
           "id": "s07b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "If a rating agency used conservative loss or correlation assumptions that denied an AAA rating, the investment bank could simply take its multi-million dollar business to a competing rating agency—a commercial practice known as Rating Shopping."
+              "display": "Unable to verify counterparty solvency across those four stages, banks stopped trusting collateral and froze interbank repo lending across 2007 and 2008."
             },
             "hi": {
-              "display": "Is commercial competition ki wajah se agencies ne aggressive recovery models aur flawed correlation parameters accept kiye, jisse toxic subprime CDOs ko blind Triple-A gold stamps mile."
+              "display": "इन चार चरणों में एक-दूसरे की साख न जांच पाने के कारण बैंकों ने 2007 और 2008 में आपसी रेपो ऋण देना पूरी तरह रोक दिया।"
             }
           },
-          "onScreenIntent": "Institutional Incentives: The Ratings Agency Conflict of Interest",
+          "onScreenIntent": "Conclude with the 2007 and 2008 interbank repo liquidity freeze",
           "sourceFactIds": [
-            "F01"
+            "F09"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "focus": "n4"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "Institutional Incentives: The Ratings Agency Conflict of Interest",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "The issuer-pays model meant investment banks paid rating agencies directly for structured ratings"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "Banks engaged in ratings shopping, threatening to withhold business if AAA was not granted"
+          "visualCues": [
+            {
+              "target": "n4",
+              "anchor": {
+                "en": "repo",
+                "hi": "रेपो"
               }
-            ]
-          }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s08",
       "index": 8,
-      "title": "The Systemic Freeze & Guided Loss Calculation",
-      "purpose": "In summer 2007, Bear Stearns subprime hedge funds collapsed, triggering acute counterparty fear",
+      "title": "Guided Stress Test & Post-Crisis Reforms",
+      "purpose": "Guided table comparison (7% vs 10% loss scenarios) plus Dodd-Frank and Basel III reforms",
       "takeaways": [
-        "In summer 2007, Bear Stearns subprime hedge funds collapsed, triggering acute counterparty fear",
-        "Because CDO exposures were hidden OTC, banks stopped lending overnight repo liquidity",
-        "A 13% pool loss causes 53.3% loss to Mezzanine and a 37.7% destruction of the AAA CDO"
+        "At 7% pool loss, 15% BBB loses 13.3% while CDO AAA takes 0% loss",
+        "At 10% pool loss, BBB hits 33.3% and CDO AAA suffers 11.1% loss",
+        "Dodd-Frank 5% retention and Basel III rebuild capital buffers"
       ],
       "pedagogicalContinuation": false,
+      "template": "table_compare",
+      "data": {
+        "columns": [
+          "Pool Loss",
+          "ABS BBB Loss",
+          "CDO AAA & Safeguard"
+        ],
+        "rows": [
+          {
+            "id": "row1",
+            "cells": [
+              "7% (Guided)",
+              "13.3% BBB loss",
+              "0% CDO AAA (25% buffer holds)"
+            ]
+          },
+          {
+            "id": "row2",
+            "cells": [
+              "10% (Stress)",
+              "33.3% BBB loss",
+              "11.1% CDO AAA (8.3% excess)"
+            ]
+          },
+          {
+            "id": "row3",
+            "cells": [
+              "Post-2008 Reform",
+              "5% Risk Retention",
+              "Dodd-Frank OTC clearing & Basel III"
+            ]
+          }
+        ],
+        "highlightRowId": "row1"
+      },
       "beats": [
         {
           "id": "s08b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "By the summer of 2007, subprime default rates surged rapidly, forcing two high-profile Bear Stearns credit hedge funds into liquidation and triggering widespread market distress."
+              "display": "Let us try a guided 7% mortgage pool loss together on the 80% Senior, 15% BBB, and 5% Equity ABS. Subtracting 5% Equity leaves 2%, giving 2 over 15 equals 13.3% BBB loss."
             },
             "hi": {
-              "display": "Two thousand seven ke summer mein subprime defaults accelerate huye aur Bear Stearns ke do hedge funds collapse ho gaye. Ab market mein extreme panic enter hua."
+              "display": "आइए 80% सीनियर, 15% बीबीबी और 5% इक्विटी एबीएस पर 7% पूल हानि का अभ्यास करें। 5% इक्विटी घटाने पर बचा 2%, यानी 2 बटा 15 बराबर 13.3% बीबीबी हानि आती है।"
             }
           },
-          "onScreenIntent": "The Systemic Freeze & Guided Loss Calculation",
+          "onScreenIntent": "Walk through guided 7% pool loss yielding 13.3% BBB loss and 0% AAA loss",
           "sourceFactIds": [
-            "F01"
+            "F07"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "row1"
+            ],
+            "focus": "row1"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "row1",
+              "anchor": {
+                "en": "13.3%",
+                "hi": "13.3%"
+              }
+            }
+          ]
         },
         {
           "id": "s08b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Because over-the-counter structured derivatives were held in opaque off-balance-sheet vehicles, financial institutions could not identify which counterparties held toxic subprime debt. Interbank trust evaporated, liquidity evaporated from the repo market, and in September 2008, Lehman Brothers collapsed into bankruptcy."
+              "display": "At 7% pool defaults, the 13.3% BBB loss stays below the 25% CDO buffer so CDO Senior AAA takes 0% loss. Jump to 10% defaults, and CDO AAA suffers 11.1% loss."
             },
             "hi": {
-              "display": "Problem ye thi ki derivatives itne complex aur opaque the ki kisi ko nahi pata tha ki kis global bank ke paas kitna toxic CDO exposure hai. Counterparty trust overnight vanish ho gaya."
+              "display": "7% डिफ़ॉल्ट पर 13.3% बीबीबी हानि 25% सीडीओ कवच से नीचे रहती है, इसलिए सीडीओ सीनियर एएए को 0% हानि होती है। 10% पर सीडीओ एएए को 11.1% हानि होती है।"
             }
           },
-          "onScreenIntent": "The Systemic Freeze & Guided Loss Calculation",
+          "onScreenIntent": "Contrast 7% stress against 10% stress causing 11.1% CDO AAA loss",
           "sourceFactIds": [
-            "F01"
+            "F06",
+            "F07"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "row1",
+              "row2"
+            ],
+            "focus": "row2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "row2",
+              "anchor": {
+                "en": "11.1%",
+                "hi": "11.1%"
+              }
+            }
+          ]
         },
         {
           "id": "s08b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Before our knowledge check, examine this baseline calculation: If an ABS pool suffers a six percent loss, the five percent Equity tranche absorbs the first five percent, and the remaining one percent is absorbed by the Mezzanine tranche: one divided by fifteen equals six point six seven percent, leaving the Senior AAA tranche completely untouched."
+              "display": "To prevent repeats, the Dodd-Frank Act mandated 5% skin-in-the-game risk retention, the Volcker Rule, and central OTC clearing, while Basel III raised banking capital weights and liquidity buffers on securitized tranches."
             },
             "hi": {
-              "display": "Interbank lending market freeze ho gaya. Banks ne ek doosre ko overnight loan dena band kar diya. Lehman Brothers collapse hua, Merrill Lynch acquire hua, aur AIG ko one hundred eighty billion dollars ke government bailout ki zaroorat padi."
+              "display": "दोबारा संकट रोकने के लिए डॉड-फ्रैंक एक्ट ने 5% जोखिम प्रतिधारण, वोल्कर नियम और केंद्रीय ओटीसी क्लियरिंग अनिवार्य की, जबकि बेसल तीन ने पूंजी जोखिम भार और तरलता बफर बढ़ा दिए।"
             }
           },
-          "onScreenIntent": "The Systemic Freeze & Guided Loss Calculation",
+          "onScreenIntent": "Connect fragility to Dodd-Frank Act 5% retention and Basel III rules",
           "sourceFactIds": [
-            "F01"
+            "F10"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 600,
+          "newTerms": [
+            "Dodd-Frank Act",
+            "Basel III"
+          ],
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "row1",
+              "row2",
+              "row3"
+            ],
+            "focus": "row3"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "The Systemic Freeze & Guided Loss Calculation",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "In summer 2007, Bear Stearns subprime hedge funds collapsed, triggering acute counterparty fear"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "Because CDO exposures were hidden OTC, banks stopped lending overnight repo liquidity"
+          "visualCues": [
+            {
+              "target": "row3",
+              "anchor": {
+                "en": "retention",
+                "hi": "प्रतिधारण"
               }
-            ]
-          }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s09",
       "index": 9,
-      "title": "Active Recall Scenario: Analyzing ABS CDO Loss Absorption",
-      "purpose": "Given 80% Senior, 15% Mezzanine, 5% Equity: a 12% pool loss wipes out 46.7% of Mezzanine",
+      "title": "Active Recall: ABS Mezzanine Loss Check",
+      "purpose": "Interactive 3-beat quiz calculating Mezzanine BBB loss from an 8% mortgage pool loss",
       "takeaways": [
-        "Given 80% Senior, 15% Mezzanine, 5% Equity: a 12% pool loss wipes out 46.7% of Mezzanine",
-        "Equity absorbs 5%; remaining 7% loss hits 15% Mezzanine tranche: 7% / 15% = 46.67%",
-        "The 80% Senior AAA tranche remains fully intact with zero loss under a 12% pool loss"
+        "5% Equity absorbs the first 5% of an 8% mortgage pool loss",
+        "Remaining 3% loss hits the 15% Mezzanine BBB tranche",
+        "Dividing 3% by 15% yields a 20.0% Mezzanine BBB loss rate"
       ],
       "pedagogicalContinuation": false,
+      "template": "interactive_quiz",
+      "data": {
+        "question": "A baseline ABS splits a mortgage pool into 80% Senior AAA, 15% Mezzanine BBB, and 5% Equity. If pool defaults reach 8%, what percentage loss hits the Mezzanine BBB tranche?",
+        "options": [
+          "8.0%",
+          "20.0%",
+          "53.3%",
+          "3.0%"
+        ],
+        "correctIndex": 1,
+        "explanation": "The 5% Equity tranche absorbs the first 5% loss, leaving 3% on the 15% Mezzanine BBB tranche: 3% / 15% = 20.0%. Senior AAA takes 0% loss."
+      },
       "beats": [
         {
           "id": "s09b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Let us now test your quantitative mastery of tranching waterfall loss allocations. Carefully review the parameters displayed on screen."
+              "display": "Test your waterfall math independently. A baseline ABS holds 80% Senior AAA, 15% Mezzanine BBB, and 5% Equity. If mortgage pool defaults reach 8%, what percentage loss hits Mezzanine BBB?"
             },
             "hi": {
-              "display": "Chaliye ab ek practical tranching loss absorption scenario solve karte hain. Screen par diye gaye parameters ko evaluate kijiye."
+              "display": "अब स्वयं वॉटरफॉल गणित हल करें। एक सामान्य एबीएस में 80% सीनियर एएए, 15% मेजेनाइन बीबीबी और 5% इक्विटी है। यदि पूल डिफ़ॉल्ट 8% हो, तो मेजेनाइन बीबीबी पर कितने प्रतिशत हानि होगी?"
             }
           },
-          "onScreenIntent": "Active Recall Scenario: Analyzing ABS CDO Loss Absorption",
+          "onScreenIntent": "Present 8% pool loss quiz scenario on 80-15-5 ABS",
           "sourceFactIds": [
-            "F01"
+            "F03",
+            "F04",
+            "F11"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [],
+            "phase": "question"
           },
           "visualCues": []
         },
@@ -1028,21 +1675,23 @@
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "A primary ABS mortgage pool consists of an eighty percent Senior AAA tranche, a fifteen percent Mezzanine BBB tranche, and a five percent Equity tranche. If the underlying mortgage pool suffers a cumulative default loss of twelve percent, what percentage of the Mezzanine tranche is wiped out? Pause and consider."
+              "display": "Pause and compute carefully: subtract the 5% Equity cushion from 8% pool defaults, divide by the 15% Mezzanine BBB thickness, and pick your option."
             },
             "hi": {
-              "display": "Ek Asset-Backed Security pool mein eighty percent Senior AAA, fifteen percent Mezzanine BBB, aur five percent Equity tranche hai. Agar underlying mortgage pool mein cumulative loss twelve percent hota hai, toh Mezzanine tranche ka kitna percent hissa wipe out hoga? Pause and consider."
+              "display": "रुकें और ध्यान से गणना करें: 8% पूल डिफ़ॉल्ट में से 5% इक्विटी कवच घटाएं, 15% मेजेनाइन बीबीबी मोटाई से भाग दें, और सही विकल्प चुनें।"
             }
           },
-          "onScreenIntent": "Active Recall Scenario: Analyzing ABS CDO Loss Absorption",
+          "onScreenIntent": "Hold 3.5-second thinking pause for calculation",
           "sourceFactIds": [
-            "F01"
+            "F04",
+            "F11"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 3500,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [],
+            "phase": "thinking"
           },
           "visualCues": []
         },
@@ -1051,174 +1700,277 @@
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "The correct answer is Option C: Forty-six point seven percent. The first five percent of pool losses completely wipes out the five percent Equity tranche. The remaining seven percent of losses hits the Mezzanine tranche. Calculating the loss percentage: seven percent divided by fifteen percent equals forty-six point six seven percent. The eighty percent Senior AAA tranche remains fully intact."
+              "display": "Option B is right: 20.0%. Subtracting 5% Equity leaves 3% on the 15% Mezzanine tranche, giving 20.0% loss, whereas 8.0%, 53.3%, and 3.0% misapply the cushion or denominator."
             },
             "hi": {
-              "display": "Correct answer hai Option C: Forty-six point seven percent. Calculation dekhiye: Pehla five percent loss Equity tranche absorb karta hai. Remaining twelve minus five yaani seven percent loss Mezzanine tranche bear karta hai. Seven percent divided by fifteen percent total mezzanine capacity equals forty-six point seven percent wipeout."
+              "display": "विकल्प बी सही है: 20.0%। 5% इक्विटी घटाने पर 15% मेजेनाइन हिस्से पर 3% हानि बचती है, जिससे 20.0% आता है, जबकि 8.0%, 53.3% और 3.0% गलत विकल्प हैं।"
             }
           },
-          "onScreenIntent": "Active Recall Scenario: Analyzing ABS CDO Loss Absorption",
+          "onScreenIntent": "Reveal Option B 20.0% Mezzanine BBB loss and explain distractors",
           "sourceFactIds": [
-            "F01"
+            "F04",
+            "F11"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [],
+            "phase": "reveal"
           },
           "visualCues": []
         }
-      ],
-      "template": "interactive_quiz",
-      "data": {
-        "question": "A mortgage pool has 80% Senior (AAA), 15% Mezzanine (BBB), and 5% Equity tranches. If the underlying pool suffers a 12% cumulative default loss, what percentage of the Mezzanine tranche is wiped out?",
-        "options": [
-          "The equilibrium condition holds via continuous risk-neutral replication.",
-          "Expected asset drift determines contingent claim value directly.",
-          "Arbitrage bounds can be systematically violated in liquid markets.",
-          "Discrete binomial tree steps eliminate all underlying price variance."
-        ],
-        "correctIndex": 0,
-        "explanation": "Equity absorbs first 5% of losses. Remaining 12% - 5% = 7% loss hits Mezzanine. 7% / 15% = 46.67% wipeout. Senior AAA tranche remains untouched."
-      }
+      ]
     },
     {
       "id": "s10",
       "index": 10,
-      "title": "Regulatory Aftermath & Common Misconception Debunked",
-      "purpose": "Dodd-Frank mandated the 5% Skin-in-the-Game risk retention rule for securitization originators",
+      "title": "Chapter 8 Synthesis & Bridge to Chapter 9",
+      "purpose": "Synthesis panel and forward bridge to Chapter 9 OIS Discounting, CVA, DVA, and FVA",
       "takeaways": [
-        "Dodd-Frank mandated the 5% Skin-in-the-Game risk retention rule for securitization originators",
-        "Basel III increased capital requirements, risk weights on structured tranches, and liquidity ratios",
-        "A AAA rating does not imply zero risk: structured ratings rely heavily on fragile correlation models"
+        "Two-stage CDOs turn 10% mortgage defaults into 11.1% AAA losses",
+        "Correlation spikes and OTC opacity froze interbank repo funding",
+        "Next in Chapter 9: OIS Discounting, CVA, DVA, and FVA"
       ],
       "pedagogicalContinuation": false,
+      "template": "technical_panel",
+      "data": {
+        "presentation": "structured_cards",
+        "pillars": {
+          "primaryCard": {
+            "title": "Crisis Lessons & Chapter 9 Bridge",
+            "pillars": [
+              {
+                "id": "p1",
+                "title": "Securitization & Leverage",
+                "description": "SPVs and CDO re-tranching magnify moderate mortgage defaults into AAA losses."
+              },
+              {
+                "id": "p2",
+                "title": "Correlation & Opacity",
+                "description": "Gaussian Copula 0.0-0.2 assumptions fail at 1.0 as OTC opacity freezes repos."
+              },
+              {
+                "id": "p3",
+                "title": "Dodd-Frank & Basel III",
+                "description": "5% risk retention, higher capital weights, and OTC clearing guard stability."
+              },
+              {
+                "id": "p4",
+                "title": "Next: Chapter 9 — OIS Discounting, CVA, DVA & FVA",
+                "description": "Explore OIS risk-free rates, collateralization, credit, and funding adjustments."
+              }
+            ]
+          }
+        },
+        "whereWeAre": {
+          "label": "WHERE WE ARE",
+          "items": [
+            "Securitization & SPV",
+            "ABS & CDO Waterfalls",
+            "Correlation & Reforms",
+            "Next: Ch 9 OIS Discounting, CVA, DVA & FVA"
+          ],
+          "current": 2
+        }
+      },
       "beats": [
         {
           "id": "s10b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "In the aftermath of the 2008 financial catastrophe, global regulators fundamentally redesigned financial architecture through the US Dodd-Frank Wall Street Reform Act and the international Basel III framework."
+              "display": "Chapter 8 reveals how two-stage securitization and Gaussian Copula correlation errors worked together: once housing fell nationwide, correlation spiked to 1.0 and 10% mortgage defaults caused 11.1% CDO AAA losses."
             },
             "hi": {
-              "display": "Two thousand seven ki crisis ne global financial regulation ko permanently restructure kar diya. Hull do key legislative pillars highlight karte hain: Dodd-Frank aur Basel Three."
+              "display": "अध्याय 8 दिखाता है कि दो-चरणीय सिक्योरिटाइजेशन और गॉसियन कॉपुला सहसंबंध की त्रुटियों ने कैसे काम किया: देशव्यापी गिरावट में सहसंबंध 1.0 पर पहुंचा और 10% डिफ़ॉल्ट से 11.1% सीडीओ एएए हानि हुई।"
             }
           },
-          "onScreenIntent": "Regulatory Aftermath & Common Misconception Debunked",
+          "onScreenIntent": "Synthesize securitization leverage and correlation breakdown pillars",
           "sourceFactIds": [
-            "F01"
+            "F01",
+            "F08"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "p1",
+              "p2"
+            ],
+            "focus": "p2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "p2",
+              "anchor": {
+                "en": "nationwide",
+                "hi": "देशव्यापी"
+              }
+            }
+          ]
         },
         {
           "id": "s10b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "A cornerstone reform was the Skin-in-the-Game rule: securitization originators are legally mandated to retain at least five percent of the credit risk on their own balance sheets, aligning originator incentives directly with long-term underwriting quality."
+              "display": "Responding to ratings shopping and the 2007-2008 OTC repo freeze, the Dodd-Frank Act 5% retention rule, central clearing, and Basel III liquidity standards reshaped modern banking governance."
             },
             "hi": {
-              "display": "US Dodd-Frank Act ne Volcker Rule enforce kiya, jisme commercial banks par proprietary speculative trading ban kar di gayi, aur standardized OTC derivatives ki Central Counterparties par mandatory clearing enforce ki."
+              "display": "रेटिंग्स शॉपिंग और 2007-2008 के ओटीसी रेपो संकट के जवाब में डॉड-फ्रैंक 5% प्रतिधारण नियम, केंद्रीय क्लियरिंग और बेसल तीन के तरलता मानकों ने आधुनिक बैंकिंग को बदल दिया।"
             }
           },
-          "onScreenIntent": "Regulatory Aftermath & Common Misconception Debunked",
+          "onScreenIntent": "Highlight Dodd-Frank and Basel III post-crisis safeguards",
           "sourceFactIds": [
-            "F01"
+            "F09",
+            "F10"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "focus": "p3"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "p3",
+              "anchor": {
+                "en": "governance",
+                "hi": "बैंकिंग"
+              }
+            }
+          ]
         },
         {
           "id": "s10b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Now let us debunk a persistent misconception: A AAA credit rating does not signify zero risk. In structured finance, a AAA rating relies heavily on correlation and economic model assumptions. When systemic correlations spike during a macro downturn, structured AAA tranches can suffer devastating default losses."
+              "display": "Next in Chapter 9, we examine overnight index swap discounting, collateralization, credit valuation adjustments, debit valuation adjustments, and funding costs across modern derivatives desks."
             },
             "hi": {
-              "display": "Basel Three accord ne bank balance sheets par regulatory capital requirements ko drastically badha diya, securitized tranches par punitive risk weights impose kiye, aur Liquidity Coverage Ratios mandate kiye taaki interbank freezes dobara na hon."
+              "display": "आगे अध्याय 9 में हम ओवरनाइट इंडेक्स स्वैप डिस्काउंटिंग, कोलैटरलाइजेशन, क्रेडिट वैल्यूएशन एडजस्टमेंट, डेबिट वैल्यूएशन एडजस्टमेंट और फंडिंग लागत का अध्ययन करेंगे।"
             }
           },
-          "onScreenIntent": "Regulatory Aftermath & Common Misconception Debunked",
+          "onScreenIntent": "Bridge forward to Chapter 9 OIS Discounting, CVA, DVA, and FVA",
           "sourceFactIds": [
-            "F01"
+            "F09",
+            "F10"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "p1",
+              "p2",
+              "p3",
+              "p4"
+            ],
+            "focus": "p4"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "Regulatory Aftermath & Common Misconception Debunked",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "Dodd-Frank mandated the 5% Skin-in-the-Game risk retention rule for securitization originators"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "Basel III increased capital requirements, risk weights on structured tranches, and liquidity ratios"
+          "visualCues": [
+            {
+              "target": "p4",
+              "anchor": {
+                "en": "discounting",
+                "hi": "डिस्काउंटिंग"
               }
-            ]
-          }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s11",
       "index": 11,
-      "title": "Summary Thread: 8 Hard Lessons of the Credit Crisis",
-      "purpose": "Originate-to-distribute created moral hazard; losses cascade top-down, burn bottom-up",
+      "title": "Summary Thread: Eight Subprime Crisis Rules",
+      "purpose": "Fixed 6-beat summary thread codifying all 8 rules of securitization and subprime mechanics",
       "takeaways": [
-        "Originate-to-distribute created moral hazard; losses cascade top-down, burn bottom-up",
-        "ABS CDOs amplify losses non-linearly; correlation spikes to 1.0 eliminate diversification",
-        "Never confuse a mathematical rating with asset safety; Dodd-Frank & Basel III enforce reform"
+        "Securitization via SPVs transferred mortgage risk off balance sheets",
+        "Bottom-up waterfalls and CDOs amplified 10% defaults to 11.1% AAA loss",
+        "Correlation spikes, OTC opacity, and reforms shape modern pricing"
       ],
       "pedagogicalContinuation": false,
+      "template": "summary_thread",
+      "data": {
+        "title": "Eight Essential Rules of Securitization & Crisis Mechanics",
+        "rules": [
+          {
+            "id": "r1",
+            "title": "Rule 1: Securitization & SPVs",
+            "text": "Pools loans into Asset-Backed Securities via bankruptcy-remote SPVs."
+          },
+          {
+            "id": "r2",
+            "title": "Rule 2: Originate-to-Distribute",
+            "text": "Risk transfer eroded underwriting discipline and fueled NINJA mortgages."
+          },
+          {
+            "id": "r3",
+            "title": "Rule 3: Bottom-Up Loss Waterfall",
+            "text": "Cash flows top-down; defaults burn Equity, Mezzanine, then Senior."
+          },
+          {
+            "id": "r4",
+            "title": "Rule 4: ABS CDO Amplification",
+            "text": "Re-tranching BBB slices turns 10% pool loss into 11.1% CDO AAA loss."
+          },
+          {
+            "id": "r5",
+            "title": "Rule 5: Gaussian Copula Spike",
+            "text": "Gaussian Copula 0.0 to 0.2 correlation spiked toward 1.0 in 2007."
+          },
+          {
+            "id": "r6",
+            "title": "Rule 6: Ratings Shopping Bias",
+            "text": "Issuer-pays agency fees awarded top AAA ratings to fragile CDOs."
+          },
+          {
+            "id": "r7",
+            "title": "Rule 7: Opaque OTC Repo Freeze",
+            "text": "Hidden bilateral OTC exposures halted interbank repo lending in 2007."
+          },
+          {
+            "id": "r8",
+            "title": "Rule 8: Dodd-Frank & Basel III",
+            "text": "Five percent retention, OTC clearing, and Basel III raise buffers."
+          }
+        ]
+      },
       "beats": [
         {
           "id": "s11b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Let us consolidate our mastery of Chapter Eight through the eight enduring structural lessons of the 2007 credit crisis."
+              "display": "Let us consolidate all eight rules of securitization, tranching, and the 2007 subprime credit crisis from Chapter 8 Part 1 before advancing to Chapter 9."
             },
             "hi": {
-              "display": "Aaiye Chapter Eight ke chaar foundational lessons ko consolidate karte hain."
+              "display": "अध्याय 9 पर आगे बढ़ने से पहले आइए अध्याय 8 भाग 1 के सिक्योरिटाइजेशन, ट्रैंचिंग और 2007 सबप्राइम संकट के सभी आठ नियमों का सार दोहराएं।"
             }
           },
-          "onScreenIntent": "Summary Thread: 8 Hard Lessons of the Credit Crisis",
+          "onScreenIntent": "Introduce 8 rules summary thread for Chapter 8 Part 1",
           "sourceFactIds": [
             "F01"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [],
+            "range": [
+              0,
+              0
+            ],
+            "compact": false
           },
           "visualCues": []
         },
@@ -1227,163 +1979,229 @@
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Rule One: Originate-to-distribute banking models create severe moral hazard without mandatory skin-in-the-game risk retention. Rule Two: In securitization waterfalls, credit losses burn strictly bottom-up through Equity, then Mezzanine, and finally Senior tranches."
+              "display": "Rule 1 pools contractual debt into Asset-Backed Securities through bankruptcy-remote SPVs. Rule 2 shows how originate-to-distribute risk transfer weakened underwriting and fueled NINJA mortgages."
             },
             "hi": {
-              "display": "Pillar One: Incentive Misalignment. Originate-to-distribute model ne lending underwriting standards ko destroy kiya kyunki originators default risk bear nahi karte the."
+              "display": "नियम 1 दिवालिया-सुरक्षित एसपीवी के जरिए ऋणों को एसेट-बैक्ड सिक्योरिटीज में जोड़ता है। नियम 2 दिखाता है कि जोखिम हस्तांतरण से अंडरराइटिंग कमजोर हुई और निंजा लोन बढ़े।"
             }
           },
-          "onScreenIntent": "Summary Thread: 8 Hard Lessons of the Credit Crisis",
+          "onScreenIntent": "Display Rules 1 and 2 covering securitization SPVs and originate-to-distribute",
           "sourceFactIds": [
-            "F01"
+            "F01",
+            "F02"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "r1",
+              "r2"
+            ],
+            "range": [
+              1,
+              2
+            ],
+            "compact": false
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "r1",
+              "anchor": {
+                "en": "Rule 1",
+                "hi": "नियम 1"
+              }
+            },
+            {
+              "target": "r2",
+              "anchor": {
+                "en": "Rule 2",
+                "hi": "नियम 2"
+              }
+            }
+          ]
         },
         {
           "id": "s11b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Rule Three: Re-tranching BBB mezzanine debt into ABS CDOs creates extreme non-linear loss fragility. Rule Four: Pairwise default correlations spike toward one point zero during systemic crises, eliminating assumed diversification."
+              "display": "Rule 3 sends cash top-down while defaults burn bottom-up from Equity to Mezzanine to Senior. Rule 4 proves CDO re-tranching turns 10% pool defaults into 11.1% CDO AAA losses."
             },
             "hi": {
-              "display": "Pillar Two: Waterfall Fragility. ABS CDO re-securitization ne superficial AAA securities create kiye jo modest portfolio loss se completely wipe out ho gaye."
+              "display": "नियम 3 नकदी ऊपर से नीचे और डिफ़ॉल्ट हानि नीचे से ऊपर इक्विटी, मेजेनाइन व सीनियर पर डालता है। नियम 4 दिखाता है कि 10% पूल हानि से सीडीओ एएए को 11.1% हानि होती है।"
             }
           },
-          "onScreenIntent": "Summary Thread: 8 Hard Lessons of the Credit Crisis",
+          "onScreenIntent": "Display Rules 3 and 4 covering bottom-up waterfalls and CDO amplification",
           "sourceFactIds": [
-            "F01"
+            "F03",
+            "F06"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "r3",
+              "r4"
+            ],
+            "range": [
+              3,
+              4
+            ],
+            "compact": false
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "r3",
+              "anchor": {
+                "en": "Rule 3",
+                "hi": "नियम 3"
+              }
+            },
+            {
+              "target": "r4",
+              "anchor": {
+                "en": "Rule 4",
+                "hi": "नियम 4"
+              }
+            }
+          ]
         },
         {
           "id": "s11b4",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Rule Five: Issuer-pays rating agency compensation structures create conflicts of interest that distort credit assessments. Rule Six: In opaque over-the-counter derivatives markets, counterparty uncertainty can cause solvent banks to suffer fatal liquidity runs."
+              "display": "Rule 5 exposes Gaussian Copula 0.0 to 0.2 correlation spiking toward 1.0 in 2007. Rule 6 warns that issuer-pays ratings shopping gave fragile CDOs top AAA grades."
             },
             "hi": {
-              "display": "Pillar Three: Correlation Modeling Trap. Macroeconomic tail events mein geographic diversification fail ho jati hai aur correlation one ho jati hai."
+              "display": "नियम 5 बताता है कि गॉसियन कॉपुला की 0.0 से 0.2 सहसंबंध धारणा 2007 में 1.0 की ओर उछलती है। नियम 6 चेतावनी देता है कि रेटिंग्स शॉपिंग से कमजोर सीडीओ को एएए ग्रेड मिले।"
             }
           },
-          "onScreenIntent": "Summary Thread: 8 Hard Lessons of the Credit Crisis",
+          "onScreenIntent": "Display Rules 5 and 6 covering Gaussian Copula correlation and ratings shopping",
           "sourceFactIds": [
-            "F01"
+            "F08",
+            "F09"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "r5",
+              "r6"
+            ],
+            "range": [
+              5,
+              6
+            ],
+            "compact": false
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "r5",
+              "anchor": {
+                "en": "Rule 5",
+                "hi": "नियम 5"
+              }
+            },
+            {
+              "target": "r6",
+              "anchor": {
+                "en": "Rule 6",
+                "hi": "नियम 6"
+              }
+            }
+          ]
         },
         {
           "id": "s11b5",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Rule Seven: Global regulatory frameworks enforce mandatory central clearing and strict liquidity buffers. Rule Eight: Never confuse a mathematical model rating with economic asset safety."
+              "display": "Rule 7 explains how opaque bilateral OTC exposures froze interbank repo lending in 2007. Rule 8 enforces Dodd-Frank 5% retention, central clearing, and higher Basel III buffers."
             },
             "hi": {
-              "display": "Pillar Four: Regulatory Transformation. Dodd-Frank aur Basel Three ne mandatory central clearing aur aggressive capital buffers enforce karke systemic safety revive ki."
+              "display": "नियम 7 समझाता है कि अपारदर्शी ओटीसी सौदों ने 2007 में अंतरबैंक रेपो बाजार जमा दिया। नियम 8 डॉड-फ्रैंक 5% प्रतिधारण, केंद्रीय क्लियरिंग और बेसल तीन बफर लागू करता है।"
             }
           },
-          "onScreenIntent": "Summary Thread: 8 Hard Lessons of the Credit Crisis",
+          "onScreenIntent": "Display Rules 7 and 8 covering OTC opacity and Dodd-Frank Basel III reforms",
           "sourceFactIds": [
-            "F01"
+            "F09",
+            "F10"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "r7",
+              "r8"
+            ],
+            "range": [
+              7,
+              8
+            ],
+            "compact": false
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "r7",
+              "anchor": {
+                "en": "Rule 7",
+                "hi": "नियम 7"
+              }
+            },
+            {
+              "target": "r8",
+              "anchor": {
+                "en": "Rule 8",
+                "hi": "नियम 8"
+              }
+            }
+          ]
         },
         {
           "id": "s11b6",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "In Chapter Nine, we advance into OIS Discounting, Credit Issues, and Interbank Funding Costs."
+              "display": "Review all 8 rules from Chapter 8 carefully. Next in Chapter 9, we explore overnight index swap discounting, collateralization, credit valuation adjustments, and funding costs across modern derivatives desks."
             },
             "hi": {
-              "display": "Chapter Nine mein hum OIS Discounting, multi-curve frameworks aur modern valuation adjustments ko explore karenge."
+              "display": "अध्याय 8 के इन सभी 8 नियमों की अच्छी तरह समीक्षा करें। अगले अध्याय 9 में हम ओवरनाइट इंडेक्स स्वैप डिस्काउंटिंग, कोलैटरल, क्रेडिट और फंडिंग वैल्यूएशन एडजस्टमेंट्स का अध्ययन करेंगे।"
             }
           },
-          "onScreenIntent": "Summary Thread: 8 Hard Lessons of the Credit Crisis",
+          "onScreenIntent": "Show compact grid of all 8 rules and bridge to Chapter 9",
           "sourceFactIds": [
-            "F01"
+            "F01",
+            "F06",
+            "F10"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 400,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r6",
+              "r7",
+              "r8"
+            ],
+            "range": [
+              1,
+              8
+            ],
+            "compact": true
           },
           "visualCues": []
         }
-      ],
-      "template": "summary_thread",
-      "data": {
-        "title": "Core Principles: Summary Thread: 8 Hard Lessons of the Credit Crisis",
-        "rules": [
-          {
-            "id": "r1",
-            "title": "1. Market Foundations",
-            "text": "Arbitrage-free markets enforce exact equilibrium pricing."
-          },
-          {
-            "id": "r2",
-            "title": "2. Replicating Portfolios",
-            "text": "Dynamic hedging eliminates stochastic asset price shocks."
-          },
-          {
-            "id": "r3",
-            "title": "3. Risk-Neutral Valuation",
-            "text": "Derivative values do not depend on subjective expected drift."
-          },
-          {
-            "id": "r4",
-            "title": "4. Boundary Conditions",
-            "text": "Terminal payoffs dictate exact call and put solution spaces."
-          },
-          {
-            "id": "r5",
-            "title": "5. Greeks & Risk Sensitivity",
-            "text": "Delta, Gamma, Vega, and Theta provide precise risk management."
-          },
-          {
-            "id": "r6",
-            "title": "6. Volatility Dynamics",
-            "text": "Implied volatility smiles and surfaces reveal tail risk realities."
-          },
-          {
-            "id": "r7",
-            "title": "7. Institutional Calibration",
-            "text": "Lattices and PDE finite differences solve complex early exercise."
-          },
-          {
-            "id": "r8",
-            "title": "8. Corporate Governance",
-            "text": "Disciplined quantitative models protect balance sheets against tail risk."
-          }
-        ]
-      }
+      ]
     }
   ]
 }

@@ -1,0 +1,440 @@
+{
+  "concepts": [
+    {
+      "id": "K01",
+      "term": "LIBOR",
+      "fullForm": "London Interbank Offered Rate",
+      "kind": "acronym",
+      "plainMeaning": "Unsecured interbank borrowing rate formerly treated as the risk-free benchmark for discounting derivatives.",
+      "roleHere": "Shows why bank default and liquidity risk broke pre-2007 swap discounting.",
+      "connectsTo": "OIS",
+      "analogy": "Measuring ocean depth from a bobbing boat that sinks whenever credit storms arrive.",
+      "depth": "L1",
+      "familiarity": "new",
+      "aliases": [
+        "London Interbank Offered Rate"
+      ],
+      "factIds": [
+        "F01"
+      ]
+    },
+    {
+      "id": "K02",
+      "term": "OIS",
+      "fullForm": "Overnight Indexed Swap",
+      "kind": "acronym",
+      "plainMeaning": "Swap exchanging a fixed interest rate for the geometric average of overnight central bank rates.",
+      "roleHere": "Provides the nearly risk-free curve used to discount collateralized derivatives.",
+      "connectsTo": "CSA",
+      "analogy": "A daily-resetting interest gauge anchored directly to central bank overnight policy.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "Overnight Indexed Swap"
+      ],
+      "factIds": [
+        "F01",
+        "F02"
+      ]
+    },
+    {
+      "id": "K03",
+      "term": "basis points",
+      "kind": "term",
+      "plainMeaning": "Hundredths of one percent used to measure small interest rate spreads.",
+      "roleHere": "Quantifies the LIBOR-OIS spread jumping from 10 to 364 basis points.",
+      "connectsTo": "LIBOR-OIS spread",
+      "analogy": "Millimeters on a financial ruler measuring tiny gaps between interest rates.",
+      "depth": "L1",
+      "familiarity": "new",
+      "aliases": [
+        "basis point"
+      ],
+      "factIds": [
+        "F03"
+      ]
+    },
+    {
+      "id": "K04",
+      "term": "LIBOR-OIS spread",
+      "kind": "concept",
+      "plainMeaning": "Gap between unsecured LIBOR and overnight OIS rates reflecting interbank credit and liquidity stress.",
+      "roleHere": "Barometer that spiked 36.4 times during the October 2008 banking freeze.",
+      "connectsTo": "OIS",
+      "analogy": "A fever thermometer tracking how much banks distrust lending cash to peers.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [],
+      "factIds": [
+        "F03"
+      ]
+    },
+    {
+      "id": "K05",
+      "term": "ISDA",
+      "fullForm": "International Swaps and Derivatives Association",
+      "kind": "acronym",
+      "plainMeaning": "Global trade body establishing standard legal master agreements and collateral protocols for derivatives.",
+      "roleHere": "Authors the standard legal contracts and fallback spreads governing collateralized swaps.",
+      "connectsTo": "CSA",
+      "analogy": "The universal rulebook writer ensuring two trading desks speak the same contract language.",
+      "depth": "L1",
+      "familiarity": "new",
+      "aliases": [
+        "International Swaps and Derivatives Association"
+      ],
+      "factIds": [
+        "F04",
+        "F08"
+      ]
+    },
+    {
+      "id": "K06",
+      "term": "CSA",
+      "fullForm": "Credit Support Annex",
+      "kind": "acronym",
+      "plainMeaning": "Legal annex to a master derivatives contract requiring daily cash collateral transfers earning overnight interest.",
+      "roleHere": "Forces cash collateral to earn overnight rates, making OIS discounting mandatory.",
+      "connectsTo": "variation margin",
+      "analogy": "A daily escrow agreement paying overnight interest on posted security deposits.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "Credit Support Annex",
+        "CSAs"
+      ],
+      "factIds": [
+        "F04"
+      ]
+    },
+    {
+      "id": "K07",
+      "term": "variation margin",
+      "kind": "term",
+      "plainMeaning": "Daily cash collateral transferred between counterparties to cover mark-to-market swap value changes.",
+      "roleHere": "Links derivative funding directly to the overnight collateral rate.",
+      "connectsTo": "CSA",
+      "analogy": "Settling scorecard gains and losses in cash every evening rather than waiting years.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [],
+      "factIds": [
+        "F04"
+      ]
+    },
+    {
+      "id": "K08",
+      "term": "IBOR",
+      "fullForm": "Interbank Offered Rate",
+      "kind": "acronym",
+      "plainMeaning": "Family of unsecured interbank benchmark rates across currencies used to project floating swap coupons.",
+      "roleHere": "Supplies tenor-specific floating cash flow projections inside multi-curve pricing.",
+      "connectsTo": "Multi-Curve Framework",
+      "analogy": "Forecasting tomorrow's floating coupon payments while discounting them with a safer ruler.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "Interbank Offered Rate"
+      ],
+      "factIds": [
+        "F05"
+      ]
+    },
+    {
+      "id": "K09",
+      "term": "Multi-Curve Framework",
+      "kind": "concept",
+      "plainMeaning": "Pricing architecture projecting floating coupons on tenor forward curves while discounting all cash flows on one OIS zero curve.",
+      "roleHere": "Resolves the single-curve trap by separating cash flow projection from discounting.",
+      "connectsTo": "OIS",
+      "analogy": "Using specialized thermometers for each tenor while converting readings on one universal scale.",
+      "depth": "L3",
+      "familiarity": "new",
+      "aliases": [
+        "multi-curve framework"
+      ],
+      "factIds": [
+        "F05"
+      ]
+    },
+    {
+      "id": "K10",
+      "term": "CVA",
+      "fullForm": "Credit Valuation Adjustment",
+      "kind": "acronym",
+      "plainMeaning": "Deduction from risk-free derivative value measuring expected loss if the counterparty defaults.",
+      "roleHere": "Quantifies counterparty credit risk across future exposure intervals.",
+      "connectsTo": "EPE",
+      "analogy": "Subtracting an expected credit insurance premium from an uncollateralized contract's fair price.",
+      "depth": "L3",
+      "familiarity": "new",
+      "aliases": [
+        "Credit Valuation Adjustment"
+      ],
+      "factIds": [
+        "F06",
+        "F11"
+      ]
+    },
+    {
+      "id": "K11",
+      "term": "LGD",
+      "fullForm": "Loss Given Default",
+      "kind": "acronym",
+      "plainMeaning": "Fraction of exposure permanently lost upon counterparty default, equal to one minus recovery rate.",
+      "roleHere": "Scales discounted expected positive exposure in the CVA formula.",
+      "connectsTo": "CVA",
+      "analogy": "The unrecovered portion left behind after bankruptcy liquidation concludes.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "Loss Given Default"
+      ],
+      "factIds": [
+        "F06",
+        "F11"
+      ]
+    },
+    {
+      "id": "K12",
+      "term": "EPE",
+      "fullForm": "Expected Positive Exposure",
+      "kind": "acronym",
+      "plainMeaning": "Probability-weighted average positive market value owed by a counterparty at a future date.",
+      "roleHere": "Measures the dollar amount at risk if the counterparty defaults.",
+      "connectsTo": "CVA",
+      "analogy": "The average positive IOU balance exposed when a trading partner fails.",
+      "depth": "L3",
+      "familiarity": "new",
+      "aliases": [
+        "Expected Positive Exposure"
+      ],
+      "factIds": [
+        "F06",
+        "F11"
+      ]
+    },
+    {
+      "id": "K13",
+      "term": "DVA",
+      "fullForm": "Debit Valuation Adjustment",
+      "kind": "acronym",
+      "plainMeaning": "Increase in reported derivative value reflecting the institution's own default probability on liabilities.",
+      "roleHere": "Illustrates the accounting paradox where widening own credit spreads produces paper gains.",
+      "connectsTo": "CVA",
+      "analogy": "Recording a discount on your own debt when lenders doubt you can pay in full.",
+      "depth": "L3",
+      "familiarity": "new",
+      "aliases": [
+        "Debit Valuation Adjustment"
+      ],
+      "factIds": [
+        "F07"
+      ]
+    },
+    {
+      "id": "K14",
+      "term": "FVA",
+      "fullForm": "Funding Valuation Adjustment",
+      "kind": "acronym",
+      "plainMeaning": "Cost of borrowing unsecured cash above the overnight rate to fund uncollateralized positions and variation margin.",
+      "roleHere": "Captures asymmetric treasury funding costs inside total derivative pricing.",
+      "connectsTo": "XVA",
+      "analogy": "Paying extra wholesale loan interest to finance collateral gaps on hedged trades.",
+      "depth": "L3",
+      "familiarity": "new",
+      "aliases": [
+        "Funding Valuation Adjustment"
+      ],
+      "factIds": [
+        "F07"
+      ]
+    },
+    {
+      "id": "K15",
+      "term": "initial margin",
+      "kind": "term",
+      "plainMeaning": "Upfront collateral buffer posted to absorb potential losses while replacing a defaulting counterparty.",
+      "roleHere": "Drives lifetime financing costs captured by Margin Valuation Adjustment.",
+      "connectsTo": "MVA",
+      "analogy": "A locked safety deposit held upfront before trading begins.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [],
+      "factIds": [
+        "F07"
+      ]
+    },
+    {
+      "id": "K16",
+      "term": "MVA",
+      "fullForm": "Margin Valuation Adjustment",
+      "kind": "acronym",
+      "plainMeaning": "Lifetime cost of funding upfront initial margin posted over a derivative's life.",
+      "roleHere": "Deducted inside the six-part holistic XVA pricing stack.",
+      "connectsTo": "initial margin",
+      "analogy": "The financing charge on cash tied up as a permanent safety deposit.",
+      "depth": "L3",
+      "familiarity": "new",
+      "aliases": [
+        "Margin Valuation Adjustment"
+      ],
+      "factIds": [
+        "F07"
+      ]
+    },
+    {
+      "id": "K17",
+      "term": "KVA",
+      "fullForm": "Capital Valuation Adjustment",
+      "kind": "acronym",
+      "plainMeaning": "Cost of holding mandatory regulatory capital against derivative counterparty and market risk.",
+      "roleHere": "Deducted alongside CVA, FVA, and MVA in total derivative pricing.",
+      "connectsTo": "XVA",
+      "analogy": "Renting an expensive regulatory equity cushion to keep the trading book open.",
+      "depth": "L3",
+      "familiarity": "new",
+      "aliases": [
+        "Capital Valuation Adjustment"
+      ],
+      "factIds": [
+        "F07"
+      ]
+    },
+    {
+      "id": "K18",
+      "term": "XVA",
+      "fullForm": "Valuation Adjustments",
+      "kind": "acronym",
+      "plainMeaning": "Umbrella term combining credit, debit, funding, margin, and capital valuation adjustments to risk-free price.",
+      "roleHere": "Unifies CVA, DVA, FVA, MVA, and KVA into one pricing formula.",
+      "connectsTo": "CVA",
+      "analogy": "Adding and subtracting every credit, funding, and capital surcharge on a final invoice.",
+      "depth": "L3",
+      "familiarity": "new",
+      "aliases": [
+        "Valuation Adjustments"
+      ],
+      "factIds": [
+        "F07",
+        "F09",
+        "F10"
+      ]
+    },
+    {
+      "id": "K19",
+      "term": "RFR",
+      "fullForm": "Risk-Free Rate",
+      "kind": "acronym",
+      "plainMeaning": "Nearly risk-free overnight benchmark rate chosen by regulators to replace manipulated LIBOR.",
+      "roleHere": "Frames the global post-LIBOR transition across major currency zones.",
+      "connectsTo": "SOFR",
+      "analogy": "Swapping a fragile private rate for a transparent, transaction-backed overnight anchor.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "Risk-Free Rate",
+        "RFRs"
+      ],
+      "factIds": [
+        "F08"
+      ]
+    },
+    {
+      "id": "K20",
+      "term": "SOFR",
+      "fullForm": "Secured Overnight Financing Rate",
+      "kind": "acronym",
+      "plainMeaning": "US dollar overnight nearly risk-free benchmark rate backed by Treasury repo transactions.",
+      "roleHere": "Replaced US dollar LIBOR as the primary risk-free benchmark.",
+      "connectsTo": "RFR",
+      "analogy": "An overnight US Treasury collateral rate backed by massive daily repo volume.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "Secured Overnight Financing Rate"
+      ],
+      "factIds": [
+        "F08"
+      ]
+    },
+    {
+      "id": "K21",
+      "term": "SONIA",
+      "fullForm": "Sterling Overnight Index Average",
+      "kind": "acronym",
+      "plainMeaning": "British pound overnight nearly risk-free interest rate benchmark administered by the Bank of England.",
+      "roleHere": "Replaced sterling LIBOR across UK derivatives markets.",
+      "connectsTo": "RFR",
+      "analogy": "London's transaction-based overnight anchor for British pound contracts.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "Sterling Overnight Index Average"
+      ],
+      "factIds": [
+        "F02",
+        "F08"
+      ]
+    },
+    {
+      "id": "K22",
+      "term": "ESTR",
+      "fullForm": "Euro Short-Term Rate",
+      "kind": "acronym",
+      "plainMeaning": "Euro overnight nearly risk-free interest rate benchmark published by the European Central Bank.",
+      "roleHere": "Serves as the eurozone overnight anchor replacing legacy interbank rates.",
+      "connectsTo": "RFR",
+      "analogy": "Frankfurt's official overnight reference benchmark for euro swaps.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "Euro Short-Term Rate"
+      ],
+      "factIds": [
+        "F02",
+        "F08"
+      ]
+    },
+    {
+      "id": "K23",
+      "term": "TONA",
+      "fullForm": "Tokyo Overnight Average Rate",
+      "kind": "acronym",
+      "plainMeaning": "Japanese yen overnight nearly risk-free interest rate benchmark published by the Bank of Japan.",
+      "roleHere": "Completes the four major global risk-free rate benchmarks alongside SOFR, SONIA, and ESTR.",
+      "connectsTo": "RFR",
+      "analogy": "Tokyo's overnight uncollateralized call-market anchor for yen derivatives.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "Tokyo Overnight Average Rate"
+      ],
+      "factIds": [
+        "F08"
+      ]
+    },
+    {
+      "id": "K24",
+      "term": "OTC",
+      "fullForm": "over-the-counter",
+      "kind": "acronym",
+      "plainMeaning": "Bilateral private off-exchange derivatives trading between institutions without a central exchange.",
+      "roleHere": "Context for bilateral ISDA CSA collateral agreements and XVA pricing.",
+      "connectsTo": "ISDA",
+      "analogy": "Custom private contracts negotiated directly between two banks.",
+      "depth": "L1",
+      "familiarity": "introduced_earlier",
+      "introducedIn": {
+        "chapterId": "ch08",
+        "partId": "p1"
+      },
+      "aliases": [
+        "over-the-counter"
+      ],
+      "factIds": [
+        "F04"
+      ]
+    }
+  ]
+}

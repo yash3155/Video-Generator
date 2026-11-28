@@ -7,7 +7,7 @@
   "courseTitle": "Options, Futures, and Other Derivatives",
   "chapterLabel": "Chapter 9",
   "partLabel": "Part 1",
-  "title": "OIS Discounting, Credit Issues, and Funding Costs",
+  "title": "OIS Discounting, CVA, DVA & FVA",
   "displayLanguage": "en",
   "languages": [
     "en",
@@ -16,21 +16,21 @@
   "personas": {
     "en": {
       "novice": {
-        "name": "Christopher",
+        "name": "Professor",
         "voice": "en-US-ChristopherNeural"
       },
       "mentor": {
-        "name": "Christopher",
+        "name": "Professor",
         "voice": "en-US-ChristopherNeural"
       }
     },
     "hi": {
       "novice": {
-        "name": "Madhur",
+        "name": "Professor",
         "voice": "hi-IN-MadhurNeural"
       },
       "mentor": {
-        "name": "Madhur",
+        "name": "Professor",
         "voice": "hi-IN-MadhurNeural"
       }
     }
@@ -47,979 +47,1627 @@
     {
       "id": "s00",
       "index": 0,
-      "title": "The Risk-Free Revolution: The Death of LIBOR Discounting",
-      "purpose": "Pre-2007 trading desks discounted all cash flows using unsecured LIBOR curves",
+      "title": "Why Banks Abandoned LIBOR Discounting",
+      "purpose": "Problem-first hook introducing pre-2007 LIBOR risk, OIS discounting, and the Chapter 9 roadmap",
       "takeaways": [
-        "Pre-2007 trading desks discounted all cash flows using unsecured LIBOR curves",
-        "LIBOR incorporates commercial bank credit and liquidity risk; it is not truly risk-free",
-        "Chapter 9 introduces OIS discounting, multi-curve frameworks, CVA, DVA, FVA, and SOFR"
+        "LIBOR embeds unsecured bank default and liquidity risk",
+        "OIS tracks central bank overnight rates with near-zero credit risk",
+        "Collateralized swaps and XVA adjustments rebuilt derivative pricing"
       ],
       "pedagogicalContinuation": false,
+      "template": "chat_story",
+      "data": {
+        "messages": [
+          {
+            "id": "m1",
+            "speaker": "novice",
+            "text": "Why did banks abandon their longtime interbank benchmark rate to discount derivatives after 2008?"
+          },
+          {
+            "id": "m2",
+            "speaker": "mentor",
+            "text": "LIBOR is an unsecured interbank borrowing rate carrying hidden bank default and liquidity risk."
+          },
+          {
+            "id": "m3",
+            "speaker": "mentor",
+            "text": "Desks switched to Overnight Indexed Swaps (OIS) referencing overnight central bank rates."
+          },
+          {
+            "id": "m4",
+            "speaker": "mentor",
+            "text": "Chapter 9 covers OIS discounting, multi-curve pricing, credit and funding valuation adjustments, and benchmark reform."
+          }
+        ],
+        "whereWeAre": {
+          "label": "WHERE WE ARE",
+          "items": [
+            "OIS & Spread Hook",
+            "CSA & Multi-Curve",
+            "CVA, DVA & XVA",
+            "Ch 10: Option Types"
+          ],
+          "current": 0
+        }
+      },
       "beats": [
         {
           "id": "s00b1",
-          "speaker": "mentor",
+          "speaker": "novice",
           "narration": {
             "en": {
-              "display": "Prior to the 2007 financial crisis, academic finance and investment banking operated under a universal consensus: the London Interbank Offered Rate, or LIBOR, was treated as the canonical risk-free rate for discounting derivative cash flows. The credit crisis permanently shattered that foundational assumption."
+              "display": "Why did global banks suddenly abandon their longtime interbank benchmark rate to discount derivatives after 2008? If that benchmark worked smoothly for decades, what broke inside swap valuation?"
             },
             "hi": {
-              "display": "Two thousand seven se pehle financial engineering mein ek universal consensus tha: Har derivative trader aur risk modeler LIBOR zero curve ko risk-free rate maankar future cash flows discount karta tha. Lekin credit crisis ne is assumption ki fundamental flaw ko expose kar diya."
+              "display": "2008 के बाद वैश्विक बैंकों ने डेरिवेटिव डिस्काउंटिंग के लिए अपनी पुरानी अंतरबैंक संदर्भ दर को अचानक क्यों छोड़ दिया? यदि वह दर दशकों तक ठीक काम करती रही, तो स्वैप मूल्यांकन में क्या गड़बड़ी आई?"
             }
           },
-          "onScreenIntent": "The Risk-Free Revolution: The Death of LIBOR Discounting",
+          "onScreenIntent": "Novice asks why derivatives desks abandoned their long-trusted benchmark rate after 2008",
           "sourceFactIds": [
             "F01"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "m1"
+            ],
+            "focus": "m1"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "m1",
+              "anchor": {
+                "en": "benchmark",
+                "hi": "संदर्भ"
+              }
+            }
+          ]
         },
         {
           "id": "s00b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "LIBOR is an unsecured borrowing rate reflecting commercial bank credit risk. When interbank counterparty trust vanished during the 2008 liquidity run, LIBOR yields spiked dramatically. In response, global trading desks completely rebuilt their quantitative pricing foundations around Overnight Indexed Swap, or OIS Discounting."
+              "display": "Before 2007, desks used the London Interbank Offered Rate, or LIBOR, to discount swaps. It is an unsecured bank borrowing rate carrying hidden default and liquidity risk."
             },
             "hi": {
-              "display": "LIBOR unsecured interbank borrowing rate hai, jisme AA-rated commercial banks ka credit risk shamil hota hai. Crisis mein jab banks ne ek doosre par trust khoya, toh LIBOR explode ho gaya. Is intellectual collapse ke baad Wall Street ne derivative pricing ko naye foundation par rebuild kiya: The OIS Discounting Framework."
+              "display": "2007 से पहले ट्रेडिंग डेस्क लंदन इंटरबैंक ऑफर्ड रेट यानी लिबोर से स्वैप डिस्काउंट करते थे, जिसका अर्थ है बिना जमानत अंतरबैंक उधार दर जिसमें छिपा बैंक डिफ़ॉल्ट और तरलता जोखिम शामिल था।"
             }
           },
-          "onScreenIntent": "The Risk-Free Revolution: The Death of LIBOR Discounting",
+          "onScreenIntent": "Mentor reveals LIBOR carried unsecured bank default and liquidity risk",
           "sourceFactIds": [
             "F01"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "LIBOR"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "m1",
+              "m2"
+            ],
+            "focus": "m2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "m2",
+              "anchor": {
+                "en": "unsecured",
+                "hi": "जमानत"
+              }
+            }
+          ]
         },
         {
           "id": "s00b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "In Chapter Nine of John C. Hull's treatise, we will master Overnight Indexed Swaps, understand why collateral agreements mathematically mandate OIS discounting, formulate the modern multi-curve architecture, and dissect the complete XVA valuation framework: CVA, DVA, and FVA."
+              "display": "When credit froze, desks shifted to an Overnight Indexed Swap, or OIS. It is a swap paying a fixed rate for the average of overnight central bank rates."
             },
             "hi": {
-              "display": "John C. Hull ke Chapter Nine mein hum Overnight Indexed Swaps, collateralized discounting, multi-curve architecture aur modern valuation adjustments jaise CVA, DVA aur FVA ko master karenge."
+              "display": "जब क्रेडिट बाजार थम गए, तब डेस्क ओवरनाइट इंडेक्स्ड स्वैप यानी ओआईएस पर आ गए, जिसका अर्थ है केंद्रीय बैंक की रातोंरात दरों के ज्यामितीय औसत के बदले निश्चित ब्याज दर का स्वैप।"
             }
           },
-          "onScreenIntent": "The Risk-Free Revolution: The Death of LIBOR Discounting",
+          "onScreenIntent": "Introduce Overnight Indexed Swap (OIS) as the overnight collateralized discount benchmark",
           "sourceFactIds": [
-            "F01"
+            "F01",
+            "F02"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 600,
+          "newTerms": [
+            "OIS"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "m1",
+              "m2",
+              "m3"
+            ],
+            "focus": "m3"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "The Risk-Free Revolution: The Death of LIBOR Discounting",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "Pre-2007 trading desks discounted all cash flows using unsecured LIBOR curves"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "LIBOR incorporates commercial bank credit and liquidity risk; it is not truly risk-free"
+          "visualCues": [
+            {
+              "target": "m3",
+              "anchor": {
+                "en": "Overnight",
+                "hi": "ओवरनाइट"
               }
-            ]
-          }
+            }
+          ]
+        },
+        {
+          "id": "s00b4",
+          "speaker": "mentor",
+          "narration": {
+            "en": {
+              "display": "In Chapter 9 Part 1, we trace collateral discounting and multi-curve swap pricing. We then cover credit and funding adjustments plus the global shift in benchmark rates."
+            },
+            "hi": {
+              "display": "अध्याय 9 के भाग 1 में हम कोलैटरल डिस्काउंटिंग, मल्टी-कर्व स्वैप मूल्य निर्धारण, काउंटरपार्टी क्रेडिट व फंडिंग समायोजन और वैश्विक संदर्भ दर बदलाव को विस्तार से समझेंगे।"
+            }
+          },
+          "onScreenIntent": "Preview Chapter 9 roadmap with whereWeAre indicator at current 0",
+          "sourceFactIds": [
+            "F01",
+            "F04"
+          ],
+          "newTerms": [],
+          "pauseAfterMs": 300,
+          "transition": false,
+          "visual": {
+            "show": [
+              "m1",
+              "m2",
+              "m3",
+              "m4"
+            ],
+            "focus": "m4"
+          },
+          "visualCues": [
+            {
+              "target": "m4",
+              "anchor": {
+                "en": "swap",
+                "hi": "मूल्यांकन"
+              }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s01",
       "index": 1,
-      "title": "The LIBOR-OIS Spread: The Heartbeat of Financial Contagion",
-      "purpose": "An OIS exchanges fixed rate for geometric average of daily overnight central bank rates",
+      "title": "The LIBOR-OIS Spread Shock of 2008",
+      "purpose": "Stat counter showing the LIBOR-OIS spread jumping from 10 bps to 364 bps (36.4x) in October 2008",
       "takeaways": [
-        "An OIS exchanges fixed rate for geometric average of daily overnight central bank rates",
-        "Because principal is never exchanged and overnight loans roll daily, OIS carries negligible credit risk",
-        "The LIBOR-OIS spread surged from 10 bps historically to 364 bps in October 2008"
+        "Calm LIBOR-OIS spreads stay near 10 to 15 basis points",
+        "October 2008 Lehman collapse drove the spread to 364 basis points",
+        "A 36.4x spread spike ended LIBOR's role as a risk-free rate"
       ],
       "pedagogicalContinuation": false,
+      "template": "stat_counter",
+      "data": {
+        "stats": [
+          {
+            "id": "st1",
+            "value": 10,
+            "decimals": 0,
+            "suffix": " bps",
+            "label": "Normal LIBOR-OIS Spread",
+            "sublabel": "Tranquil baseline 10 to 15 bps"
+          },
+          {
+            "id": "st2",
+            "value": 364,
+            "decimals": 0,
+            "suffix": " bps",
+            "label": "October 2008 Crisis Spread",
+            "sublabel": "Lehman collapse stress peak"
+          },
+          {
+            "id": "st3",
+            "value": 36.4,
+            "decimals": 1,
+            "suffix": "x",
+            "label": "Crisis Spread Multiple",
+            "sublabel": "364 divided by 10 bps"
+          }
+        ]
+      },
       "beats": [
         {
           "id": "s01b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "The most vital diagnostic barometer for measuring credit risk and systemic liquidity stress in the global banking system is the LIBOR-OIS Spread."
+              "display": "Market stress is measured in basis points, which means hundredths of one percent used for small interest rate spreads. In calm markets, the LIBOR-OIS spread, the gap between unsecured LIBOR and overnight OIS rates reflecting interbank credit stress, sits near 10 to 15 basis points."
             },
             "hi": {
-              "display": "Market systemic risk ko measure karne ke liye quantitative finance ka sabse crucial diagnostic tool hai: The LIBOR-OIS Spread."
+              "display": "बाजार तनाव को बेसिस पॉइंट्स में मापा जाता है, जिसका अर्थ है ब्याज दर अंतर मापने के लिए एक प्रतिशत का सौवां हिस्सा। शांत बाजार में लिबोर-ओआईएस स्प्रेड यानी अंतरबैंक क्रेडिट तनाव का अंतर केवल 10 से 15 बेसिस पॉइंट्स रहता है।"
             }
           },
-          "onScreenIntent": "The LIBOR-OIS Spread: The Heartbeat of Financial Contagion",
+          "onScreenIntent": "Introduce basis points and LIBOR-OIS spread with calm 10 bps baseline stat",
           "sourceFactIds": [
-            "F01"
+            "F02",
+            "F03"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "basis points",
+            "LIBOR-OIS spread"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "st1"
+            ],
+            "focus": "st1"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "st1",
+              "anchor": {
+                "en": "10",
+                "hi": "10"
+              }
+            }
+          ]
         },
         {
           "id": "s01b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "An Overnight Indexed Swap exchanges a predetermined fixed rate for the geometric compounded average of overnight central bank rates—such as the effective Federal Funds rate in the United States. Because overnight loans mature in twenty-four hours, interbank overnight lending carries virtually zero credit default risk."
+              "display": "During the October 2008 Lehman collapse, interbank trust evaporated overnight. That LIBOR-OIS spread exploded upward to 364 basis points, signaling acute bank default fear and severe wholesale funding illiquidity across global swap desks."
             },
             "hi": {
-              "display": "Overnight Indexed Swap ya OIS ek aisa derivative contract hai jahan ek fixed rate ke badle daily overnight central bank rates jaise Federal Funds rate ka geometric average pay kiya jata hai. Kyunki loans purely overnight hote hain, OIS mein credit risk virtually zero hota hai."
+              "display": "अक्टूबर 2008 में लेहमन पतन के दौरान बैंकों का आपसी भरोसा रातोंरात खत्म हो गया। यह लिबोर-ओआईएस स्प्रेड उछलकर 364 बेसिस पॉइंट्स पर पहुंच गया, जिसने भारी बैंक डिफ़ॉल्ट भय और तरलता संकट दिखाया।"
             }
           },
-          "onScreenIntent": "The LIBOR-OIS Spread: The Heartbeat of Financial Contagion",
+          "onScreenIntent": "Reveal October 2008 Lehman crisis spike to 364 basis points",
           "sourceFactIds": [
-            "F01"
+            "F03"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "st1",
+              "st2"
+            ],
+            "focus": "st2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "st2",
+              "anchor": {
+                "en": "364",
+                "hi": "364"
+              }
+            }
+          ]
         },
         {
           "id": "s01b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Historically, three-month LIBOR traded roughly ten basis points above the OIS rate. However, during the Lehman Brothers insolvency in October 2008, the spread exploded to an unprecedented three hundred sixty-four basis points. This historic divergence proved conclusively that three-month LIBOR reflects bank default risk and term funding premia rather than the pure time value of money."
+              "display": "Dividing 364 by the normal 10 basis point baseline yields a 36.4 times jump. That dramatic surge proved unsecured interbank borrowing rates could never again serve as risk-free discount benchmarks."
             },
             "hi": {
-              "display": "Normal financial conditions mein three-month LIBOR aur OIS ke beech spread sirf ten basis points hota tha. Lekin September two thousand eight mein Lehman Brothers collapse ke waqt yeh spread three hundred sixty-four basis points tak explode ho gaya! Is spread ne prove kar diya ki LIBOR risk-free nahi, balki systemic bank default risk carry karta hai."
+              "display": "364 को सामान्य 10 बेसिस पॉइंट स्तर से भाग देने पर 36.4 गुना उछाल मिलता है। इस भारी बढ़ोतरी ने साबित कर दिया कि असुरक्षित अंतरबैंक उधार दरें कभी जोखिम-मुक्त डिस्काउंट मानक नहीं बन सकतीं।"
             }
           },
-          "onScreenIntent": "The LIBOR-OIS Spread: The Heartbeat of Financial Contagion",
+          "onScreenIntent": "Highlight 36.4x spread explosion factor proving LIBOR lost risk-free status",
           "sourceFactIds": [
-            "F01"
+            "F03"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "st1",
+              "st2",
+              "st3"
+            ],
+            "focus": "st3"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "split_comparison",
-      "data": {
-        "left": {
-          "id": "left",
-          "heading": "Contractual / Traditional Profile",
-          "tone": "neutral",
-          "points": [
-            "An OIS exchanges fixed rate for geometric average of daily overnight central bank rates",
-            "Because principal is never exchanged and overnight loans roll daily, OIS carries negligible credit risk"
+          "visualCues": [
+            {
+              "target": "st3",
+              "anchor": {
+                "en": "36.4",
+                "hi": "36.4"
+              }
+            }
           ]
-        },
-        "right": {
-          "id": "right",
-          "heading": "Institutional / Alternative Profile",
-          "tone": "positive",
-          "points": [
-            "Because principal is never exchanged and overnight loans roll daily, OIS carries negligible credit risk",
-            "The LIBOR-OIS spread surged from 10 bps historically to 364 bps in October 2008"
-          ]
-        },
-        "verdict": {
-          "id": "v1",
-          "text": "An OIS exchanges fixed rate for geometric average of daily overnight central bank rates"
         }
-      }
+      ]
     },
     {
       "id": "s02",
       "index": 2,
-      "title": "Collateralized Pricing Mechanics: Why CSAs Demand OIS Discounting",
-      "purpose": "Under ISDA CSAs, daily cash variation margin is posted to eliminate counterparty credit risk",
+      "title": "Why ISDA CSAs Mandate OIS Discounting",
+      "purpose": "Causal chain proving why ISDA CSA daily variation margin makes OIS discounting mandatory",
       "takeaways": [
-        "Under ISDA CSAs, daily cash variation margin is posted to eliminate counterparty credit risk",
-        "The collateral receiver pays the collateral poster interest at the overnight rate (Fed Funds/ESTR)",
-        "No-arbitrage replication mandates discounting at the rate paid on posted collateral: OIS"
+        "ISDA CSAs require daily cash variation margin on OTC swaps",
+        "Posted cash collateral strictly earns the overnight policy rate",
+        "No-arbitrage funding makes OIS discounting mathematically mandatory"
       ],
       "pedagogicalContinuation": false,
+      "template": "causal_chain",
+      "data": {
+        "links": [
+          {
+            "id": "l1",
+            "role": "condition",
+            "text": "OTC swaps operate under a standard ISDA Credit Support Annex (CSA)"
+          },
+          {
+            "id": "l2",
+            "role": "action",
+            "text": "Counterparties post daily cash variation margin for market changes"
+          },
+          {
+            "id": "l3",
+            "role": "mechanism",
+            "text": "Posted cash collateral earns the overnight central bank rate"
+          },
+          {
+            "id": "l4",
+            "role": "result",
+            "text": "Derivative funding cost locks to the overnight rate, not LIBOR"
+          },
+          {
+            "id": "l5",
+            "role": "consequence",
+            "text": "OIS zero-curve discounting becomes mathematically mandatory"
+          }
+        ]
+      },
       "beats": [
         {
           "id": "s02b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "In modern derivative valuation theory, an essential pricing rule governs all contracts: Future cash flows must be discounted at the exact interest rate earned on the collateral supporting the position."
+              "display": "Most over-the-counter swaps sit under a standard International Swaps and Derivatives Association, or ISDA, agreement from the global derivatives trade body. Paired with it, a Credit Support Annex, or CSA, governs daily cash collateral transfers."
             },
             "hi": {
-              "display": "Financial theory mein ek fundamental rule hai: Kisi bhi financial contract ke cash flows ko us rate par discount kiya jana chahiye jo us contract ko support karne wale collateral par earn hota hai."
+              "display": "अधिकांश ओवर-द-काउंटर स्वैप इंटरनेशनल स्वैप्स एंड डेरिवेटिव्स एसोसिएशन यानी आइएसडीए मानक अनुबंध के तहत होते हैं, जिसे डेरिवेटिव नियम बनाने वाले वैश्विक संगठन ने तैयार किया है, और इसके साथ क्रेडिट सपोर्ट एनेक्स यानी सीएसए दैनिक नकद जमानत तय करता है।"
             }
           },
-          "onScreenIntent": "Collateralized Pricing Mechanics: Why CSAs Demand OIS Discounting",
+          "onScreenIntent": "Show ISDA Credit Support Annex (CSA) collateral condition and daily variation margin action",
           "sourceFactIds": [
-            "F01"
+            "F04"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "ISDA",
+            "CSA"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "l1",
+              "l2"
+            ],
+            "focus": "l1"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "l1",
+              "anchor": {
+                "en": "ISDA",
+                "hi": "आइएसडीए"
+              }
+            }
+          ]
         },
         {
           "id": "s02b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Virtually all interbank derivatives trade under bilateral Credit Support Annexes, or CSAs, where the party with negative mark-to-market value must post cash variation margin on a daily basis."
+              "display": "Under a CSA, counterparties exchange variation margin, which means daily cash collateral transferred to cover mark-to-market swap value changes. Because posted cash collateral strictly earns the overnight central bank rate, derivative funding ties directly to overnight rates."
             },
             "hi": {
-              "display": "Modern over-the-counter derivative market Credit Support Annex ya CSA contracts par operate karta hai, jahan losing party winning party ko daily cash collateral transfer karti hai."
+              "display": "सीएसए के तहत दोनों पक्ष वेरिएशन मार्जिन का आदान-प्रदान करते हैं, जिसका अर्थ है स्वैप के दैनिक बाजार मूल्य बदलाव को ढकने के लिए दी जाने वाली नकद जमानत। इस जमानत पर केवल रातोंरात केंद्रीय बैंक दर से ब्याज मिलता है।"
             }
           },
-          "onScreenIntent": "Collateralized Pricing Mechanics: Why CSAs Demand OIS Discounting",
+          "onScreenIntent": "Reveal overnight interest mechanism and no-arbitrage funding result",
           "sourceFactIds": [
-            "F01"
+            "F04"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "variation margin"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "l1",
+              "l2",
+              "l3",
+              "l4"
+            ],
+            "focus": "l3"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "l3",
+              "anchor": {
+                "en": "collateral",
+                "hi": "जमानत"
+              }
+            }
+          ]
         },
         {
           "id": "s02b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "The receiving counterparty is contractually required to pay interest on that cash collateral at the central bank overnight rate. Because the collateral earns the overnight rate, replicating and funding collateralized cash flows occurs at the overnight rate. Therefore, discounting collateralized derivative cash flows at the OIS zero curve is mathematically mandatory."
+              "display": "By arbitrage-free pricing, every cash flow funded by overnight-remunerated collateral must be discounted at that exact overnight rate. Consequently, OIS discounting becomes mathematically mandatory whenever daily cash variation margin governs a swap."
             },
             "hi": {
-              "display": "Law ke according cash collateral hold karne wali party ko us cash par overnight interest rate pay karna padta hai, jo exactly OIS rate hota hai. Isliye collateralized swaps ke cash flows ko present value par discount karne ke liye OIS zero curve ka istemaal karna mathematically mandatory ho gaya."
+              "display": "आर्बिट्रेज-मुक्त मूल्य निर्धारण के अनुसार, रातोंरात ब्याज पाने वाले कोलैटरल से जुड़े हर नकद प्रवाह को उसी रातोंरात दर से डिस्काउंट करना होता है। इसलिए सीएसए स्वैप में ओआईएस डिस्काउंटिंग गणितीय रूप से अनिवार्य हो जाती है।"
             }
           },
-          "onScreenIntent": "Collateralized Pricing Mechanics: Why CSAs Demand OIS Discounting",
+          "onScreenIntent": "Conclude with mandatory OIS zero-curve discounting consequence",
           "sourceFactIds": [
-            "F01"
+            "F04"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "l1",
+              "l2",
+              "l3",
+              "l4",
+              "l5"
+            ],
+            "focus": "l5"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "Collateralized Pricing Mechanics: Why CSAs Demand OIS Discounting",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "Under ISDA CSAs, daily cash variation margin is posted to eliminate counterparty credit risk"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "The collateral receiver pays the collateral poster interest at the overnight rate (Fed Funds/ESTR)"
+          "visualCues": [
+            {
+              "target": "l5",
+              "anchor": {
+                "en": "mandatory",
+                "hi": "अनिवार्य"
               }
-            ]
-          }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s03",
       "index": 3,
-      "title": "The Multi-Curve Paradigm: Decoupling Projections from Discounting",
-      "purpose": "Single-curve pricing assumed forward rates and discount rates came from the same curve",
+      "title": "Single-Curve Trap vs. Multi-Curve Reality",
+      "purpose": "Misconception split contrasting the single-curve LIBOR trap with the Multi-Curve Framework",
       "takeaways": [
-        "Single-curve pricing assumed forward rates and discount rates came from the same curve",
-        "Modern multi-curve framework builds separate projection curves for 1M, 3M, 6M tenors",
-        "Every projected cash flow regardless of tenor is discounted back using the continuous OIS curve"
+        "Single-curve LIBOR pricing ignores interbank credit spreads",
+        "Multi-Curve Framework projects coupons on tenor IBOR curves",
+        "One continuous OIS zero curve discounts every swap cash flow"
       ],
       "pedagogicalContinuation": false,
+      "template": "split_comparison",
+      "data": {
+        "left": {
+          "id": "trap-single",
+          "heading": "Novice Trap: Single-Curve LIBOR",
+          "tone": "trap",
+          "points": [
+            "Projects floating swap coupons on LIBOR",
+            "Discounts every cash flow on the same LIBOR curve",
+            "Misprices collateralized swaps during credit stress"
+          ]
+        },
+        "right": {
+          "id": "real-multi",
+          "heading": "Market Reality: Multi-Curve Framework",
+          "tone": "positive",
+          "points": [
+            "Projects coupons using tenor-specific IBOR forward curves",
+            "Discounts all cash flows on one continuous OIS zero curve",
+            "Captures tenor basis and overnight collateral funding"
+          ]
+        },
+        "verdict": {
+          "id": "vrd-multi",
+          "text": "Project floating cash flows on tenor curves, but discount every cash flow on the OIS zero curve."
+        }
+      },
       "beats": [
         {
           "id": "s03b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Before 2007, quantitative desks operated in a single-curve world, using the same swap curve both to project future floating cash flows and to discount them back to present value. Post-crisis, finance transitioned permanently to the decoupled Multi-Curve Architecture."
+              "display": "Before 2008, traders fell into a single-curve trap. They projected future floating swap coupons and discounted all resulting cash flows using one identical LIBOR curve, ignoring bank credit risk embedded inside interbank borrowing rates."
             },
             "hi": {
-              "display": "Pre-crisis single-curve model mein traders usi LIBOR curve se future floating payments project karte the aur usi curve se discount karte the. Post-crisis is model ko Multi-Curve Architecture ne replace kiya."
+              "display": "2008 से पहले कई ट्रेडर सिंगल-कर्व जाल में फंस गए। वे भविष्य के फ्लोटिंग स्वैप कूपन का अनुमान लगाने और सभी नकद प्रवाहों को डिस्काउंट करने के लिए एक ही लिबोर वक्र उपयोग करते थे, जिससे बैंक जोखिम अनदेखा रह जाता था।"
             }
           },
-          "onScreenIntent": "The Multi-Curve Paradigm: Decoupling Projections from Discounting",
+          "onScreenIntent": "Expose single-curve LIBOR novice trap projecting and discounting on one curve",
           "sourceFactIds": [
-            "F01"
+            "F01",
+            "F05"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "trap-single"
+            ],
+            "focus": "trap-single"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "trap-single",
+              "anchor": {
+                "en": "trap",
+                "hi": "जाल"
+              }
+            }
+          ]
         },
         {
           "id": "s03b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Under this modern paradigm, two distinct curve families operate concurrently. First, Tenor-Specific Forward Projection Curves—such as one-month, three-month, or six-month curves—are used exclusively to determine expected future floating index fixings, F_i."
+              "display": "Modern desks adopt the Multi-Curve Framework, which means projecting floating coupons on tenor forward curves while discounting all cash flows on one OIS zero curve. Tenor curves track each Interbank Offered Rate, or IBOR, an unsecured interbank benchmark rate across currencies."
             },
             "hi": {
-              "display": "Multi-curve framework mein do alag-alag curves operate karti hain. Pehli hai Forward Projection Curve: Tenor benchmark curves jaise one-month, three-month ya six-month forward rates calculate karne ke liye use hoti hain jo future floating cash flows F i determine karti hain."
+              "display": "आधुनिक डेस्क मल्टी-कर्व फ्रेमवर्क अपनाते हैं, जिसका अर्थ है अलग अवधि के फॉरवर्ड कर्व पर कूपन अनुमान लगाना और एकल ओआईएस जीरो कर्व पर डिस्काउंट करना। फॉरवर्ड कर्व इंटरबैंक ऑफर्ड रेट यानी आईबोर पर चलते हैं, जो मुद्राओं की असुरक्षित अंतरबैंक दरें हैं।"
             }
           },
-          "onScreenIntent": "The Multi-Curve Paradigm: Decoupling Projections from Discounting",
+          "onScreenIntent": "Present Multi-Curve Framework using tenor IBOR forward curves and OIS discounting",
           "sourceFactIds": [
-            "F01"
+            "F05"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "Multi-Curve Framework",
+            "IBOR"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "trap-single",
+              "real-multi"
+            ],
+            "focus": "real-multi"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "real-multi",
+              "anchor": {
+                "en": "Multi-Curve",
+                "hi": "मल्टी-कर्व"
+              }
+            }
+          ]
         },
         {
           "id": "s03b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Second, the OIS Discount Curve is used exclusively to discount those expected cash flows back to present value using exponential discount factors e^(-r_OIS * t). Forward rate forecasting and cash flow discounting are permanently separated."
+              "display": "Decoupling projection from discounting removes the single-curve bias cleanly. Tenor forward curves reflect floating coupon expectations accurately, while the continuous OIS zero curve values every cash flow consistently."
             },
             "hi": {
-              "display": "Doosri hai OIS Discount Curve: Future cash flows determine hone ke baad, unhein present value par discount karne ke liye purely OIS zero rates e to the power minus r OIS t ka use kiya jata hai. Projection aur discounting permanently decouple ho gaye."
+              "display": "कूपन अनुमान और डिस्काउंटिंग को अलग करने से सिंगल-कर्व त्रुटि समाप्त हो जाती है। अलग अवधि के फॉरवर्ड कर्व फ्लोटिंग भुगतान सही दिखाते हैं, जबकि सतत ओआईएस जीरो कर्व हर नकद प्रवाह का सही वर्तमान मूल्य निकालता है।"
             }
           },
-          "onScreenIntent": "The Multi-Curve Paradigm: Decoupling Projections from Discounting",
+          "onScreenIntent": "Display verdict confirming separate projection and discount curves eliminate mispricing",
           "sourceFactIds": [
-            "F01"
+            "F05"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "trap-single",
+              "real-multi",
+              "vrd-multi"
+            ],
+            "focus": "vrd-multi"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "The Multi-Curve Paradigm: Decoupling Projections from Discounting",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "Single-curve pricing assumed forward rates and discount rates came from the same curve"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "Modern multi-curve framework builds separate projection curves for 1M, 3M, 6M tenors"
+          "visualCues": [
+            {
+              "target": "vrd-multi",
+              "anchor": {
+                "en": "zero",
+                "hi": "जीरो"
               }
-            ]
-          }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s04",
       "index": 4,
-      "title": "Numerical Walkthrough: Pricing an Interest Rate Swap with OIS Discounting",
-      "purpose": "Forward floating cash flows are calculated using 3-month forward LIBOR/SOFR rates",
+      "title": "Deconstructing Credit Valuation Adjustment (CVA)",
+      "purpose": "Formula breakdown of CVA = (1 - R) sum v(ti) EPE(ti) qi with LGD, discount factor, and exposure",
       "takeaways": [
-        "Forward floating cash flows are calculated using 3-month forward LIBOR/SOFR rates",
-        "Discount factors are calculated using OIS continuous zero rates: v(t) = exp(-r_OIS * t)",
-        "The swap fixed rate S equals the sum of OIS-discounted floating flows divided by OIS annuity"
+        "CVA deducts expected counterparty default loss from risk-free value",
+        "One minus recovery rate gives Loss Given Default (LGD)",
+        "Discounted Expected Positive Exposure scales by default probability"
       ],
       "pedagogicalContinuation": false,
+      "template": "formula_breakdown",
+      "data": {
+        "title": "Credit Valuation Adjustment (CVA)",
+        "formula": {
+          "id": "f_cva",
+          "latex": "\\text{CVA} = (1 - R) \\sum_{i=1}^{N} v(t_i) \\cdot \\text{EPE}(t_i) \\cdot q_i",
+          "expression": "(1 - R) * v * EPE * q",
+          "solvesFor": "CVA",
+          "variables": [
+            {
+              "symbol": "CVA",
+              "latex": "\\text{CVA}",
+              "meaning": "Credit Valuation Adjustment deducted from risk-free value",
+              "unit": "dollars"
+            },
+            {
+              "symbol": "R",
+              "latex": "R",
+              "meaning": "Recovery rate on counterparty default",
+              "unit": "dimensionless"
+            },
+            {
+              "symbol": "v",
+              "latex": "v(t_i)",
+              "meaning": "OIS discount factor to time ti",
+              "unit": "dimensionless"
+            },
+            {
+              "symbol": "EPE",
+              "latex": "\\text{EPE}(t_i)",
+              "meaning": "Expected Positive Exposure at time ti",
+              "unit": "dollars"
+            },
+            {
+              "symbol": "q",
+              "latex": "q_i",
+              "meaning": "Marginal default probability in interval i",
+              "unit": "dimensionless"
+            }
+          ]
+        },
+        "parts": [
+          {
+            "id": "p1",
+            "symbolLatex": "1 - R",
+            "meaning": "Loss Given Default fraction from recovery rate R",
+            "unit": "dimensionless"
+          },
+          {
+            "id": "p2",
+            "symbolLatex": "v(t_i) \\cdot \\text{EPE}(t_i)",
+            "meaning": "OIS discount factor times Expected Positive Exposure",
+            "unit": "dollars"
+          },
+          {
+            "id": "p3",
+            "symbolLatex": "q_i",
+            "meaning": "Marginal counterparty default probability in interval i",
+            "unit": "dimensionless"
+          }
+        ],
+        "note": "Summed across N future time intervals; single-period CVA simplifies to (1 - R) * v * EPE * q."
+      },
       "beats": [
         {
           "id": "s04b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Let us examine John Hull's practical numerical walkthrough in Table 9.2, illustrating how a three-year interest rate swap is priced under the multi-curve framework."
+              "display": "Without collateral, counterparty default requires Credit Valuation Adjustment, or CVA, meaning a deduction from risk-free derivative value measuring expected loss if the counterparty defaults. One minus recovery rate gives Loss Given Default, or LGD, the fraction permanently lost upon default."
             },
             "hi": {
-              "display": "Aaiye screen par diye gaye Hull Table nine point two ke numerical model ko observe karte hain. Ek three-year interest rate swap ko multi-curve framework mein kaise price kiya jata hai?"
+              "display": "बिना जमानत वाले सौदों में काउंटरपार्टी डिफ़ॉल्ट जोखिम के लिए क्रेडिट वैल्यूएशन एडजस्टमेंट यानी सीवीए घटाया जाता है, जिसका अर्थ है डिफ़ॉल्ट से होने वाली संभावित हानि। एक में से रिकवरी दर घटाने पर लॉस गिवन डिफ़ॉल्ट यानी एलजीडी मिलता है।"
             }
           },
-          "onScreenIntent": "Numerical Walkthrough: Pricing an Interest Rate Swap with OIS Discounting",
+          "onScreenIntent": "Introduce CVA and Loss Given Default (1 - R) term on the formula breakdown",
           "sourceFactIds": [
-            "F01"
+            "F06"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "CVA",
+            "LGD"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "f_cva",
+              "p1"
+            ],
+            "focus": "p1"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "p1",
+              "anchor": {
+                "en": "recovery",
+                "hi": "रिकवरी"
+              }
+            }
+          ]
         },
         {
           "id": "s04b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "In Step One, quarterly forward interest rates F_i are extracted from the three-month forward projection curve to calculate expected floating cash flows for each quarterly settlement date."
+              "display": "Inside the summation, the OIS discount factor brings future losses back to today. Expected Positive Exposure, or EPE, means the probability-weighted average positive market value owed by a counterparty at a future date."
             },
             "hi": {
-              "display": "Step One: Three-month benchmark curve se har quarterly interval ke forward interest rates project kiye jate hain aur unse expected floating cash flows nikaale jate hain."
+              "display": "योग चिह्न के भीतर ओआईएस डिस्काउंट कारक भविष्य के नुकसान को आज के मूल्य पर लाता है। एक्सपेक्टेड पॉजिटिव एक्सपोजर यानी ईपीई का अर्थ है किसी भावी तिथि पर काउंटरपार्टी द्वारा देय औसत धनात्मक बाजार मूल्य।"
             }
           },
-          "onScreenIntent": "Numerical Walkthrough: Pricing an Interest Rate Swap with OIS Discounting",
+          "onScreenIntent": "Highlight OIS discount factor v and Expected Positive Exposure (EPE)",
           "sourceFactIds": [
-            "F01"
+            "F06"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "EPE"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "f_cva",
+              "p1",
+              "p2"
+            ],
+            "focus": "p2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "p2",
+              "anchor": {
+                "en": "Exposure",
+                "hi": "एक्सपोजर"
+              }
+            }
+          ]
         },
         {
           "id": "s04b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "In Step Two, each expected cash flow is multiplied by the corresponding OIS discount factor. Summing these discounted cash flows determines the unique par swap rate that equates the present value of the swap to zero. Because OIS rates trade lower than term borrowing rates, OIS discount factors are slightly higher, producing a modestly lower par swap rate."
+              "display": "Finally, marginal default probability weights each future interval so CVA sums expected losses across the contract's life. Over one period, multiplying Loss Given Default, OIS discount factor, EPE, and default probability yields CVA."
             },
             "hi": {
-              "display": "Step Two: Har cash flow ko OIS zero curve se calculate kiye gaye discount factor se multiply karke present value sum ki jati hai. Par swap rate wo fixed coupon nikalta hai jahan is multi-curve discounting par net value zero ho. OIS discounting ki wajah se par swap rate traditional single-curve rate se slightly lower nikalta hai."
+              "display": "अंत में, सीमांत डिफ़ॉल्ट संभावना हर समय अंतराल को भार देती है ताकि सीवीए पूरे अनुबंध की संभावित क्रेडिट हानि जोड़ सके। एक अवधि के लिए एलजीडी, डिस्काउंट कारक, ईपीई और डिफ़ॉल्ट संभावना का गुणनफल सीवीए देता है।"
             }
           },
-          "onScreenIntent": "Numerical Walkthrough: Pricing an Interest Rate Swap with OIS Discounting",
+          "onScreenIntent": "Explain marginal default probability q summed across future intervals",
           "sourceFactIds": [
-            "F01"
+            "F06"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "f_cva",
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "focus": "p3"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "Numerical Walkthrough: Pricing an Interest Rate Swap with OIS Discounting",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "Forward floating cash flows are calculated using 3-month forward LIBOR/SOFR rates"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "Discount factors are calculated using OIS continuous zero rates: v(t) = exp(-r_OIS * t)"
+          "visualCues": [
+            {
+              "target": "p3",
+              "anchor": {
+                "en": "probability",
+                "hi": "संभावना"
               }
-            ]
-          }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s05",
       "index": 5,
-      "title": "Credit Valuation Adjustment (CVA): Pricing Counterparty Default Risk",
-      "purpose": "CVA is the present value of expected future losses due to counterparty default",
+      "title": "Worked Example: Single-Period CVA Pricing",
+      "purpose": "Worked example computing $117,600 single-period CVA from $10,000,000 EPE with prediction prompt",
       "takeaways": [
-        "CVA is the present value of expected future losses due to counterparty default",
-        "Loss is incurred only when derivative mark-to-market is positive (Expected Positive Exposure)",
-        "CVA equals (1 - R) sum of OIS discount factors times EPE times marginal default probability"
+        "40% recovery yields a 0.60 Loss Given Default multiplier",
+        "0.98 OIS discount times $10,000,000 EPE and 0.02 probability equals $196,000",
+        "Multiplying 0.60 by $196,000 produces a $117,600 CVA deduction"
       ],
       "pedagogicalContinuation": false,
+      "template": "worked_example",
+      "data": {
+        "title": "Single-Period CVA Calculation",
+        "formula": {
+          "id": "f_cva",
+          "latex": "\\text{CVA} = (1 - R) \\cdot v \\cdot \\text{EPE} \\cdot q",
+          "expression": "(1 - R) * v * EPE * q",
+          "solvesFor": "CVA",
+          "variables": [
+            {
+              "symbol": "CVA",
+              "latex": "\\text{CVA}",
+              "meaning": "Credit Valuation Adjustment",
+              "unit": "dollars"
+            },
+            {
+              "symbol": "R",
+              "latex": "R",
+              "meaning": "Recovery rate on counterparty default",
+              "unit": "dimensionless"
+            },
+            {
+              "symbol": "v",
+              "latex": "v",
+              "meaning": "OIS discount factor",
+              "unit": "dimensionless"
+            },
+            {
+              "symbol": "EPE",
+              "latex": "\\text{EPE}",
+              "meaning": "Expected Positive Exposure",
+              "unit": "dollars"
+            },
+            {
+              "symbol": "q",
+              "latex": "q",
+              "meaning": "Marginal default probability",
+              "unit": "dimensionless"
+            }
+          ]
+        },
+        "given": [
+          {
+            "id": "g1",
+            "symbol": "EPE",
+            "label": "Expected Positive Exposure",
+            "value": 10000000,
+            "unit": "dollars",
+            "display": "$10,000,000"
+          },
+          {
+            "id": "g2",
+            "symbol": "R",
+            "label": "Recovery Rate",
+            "value": 0.4,
+            "unit": "dimensionless",
+            "display": "0.40 (40%)"
+          },
+          {
+            "id": "g3",
+            "symbol": "v",
+            "label": "OIS Discount Factor",
+            "value": 0.98,
+            "unit": "dimensionless",
+            "display": "0.98"
+          },
+          {
+            "id": "g4",
+            "symbol": "q",
+            "label": "Default Probability",
+            "value": 0.02,
+            "unit": "dimensionless",
+            "display": "0.02 (2.0%)"
+          }
+        ],
+        "steps": [
+          {
+            "id": "st1",
+            "label": "Loss Given Default (1 - R)",
+            "expr": "1 - R",
+            "latex": "1 - 0.40 = 0.60",
+            "value": 0.6
+          },
+          {
+            "id": "st2",
+            "label": "Discounted Expected Exposure",
+            "expr": "v * EPE * q",
+            "latex": "0.98 \\times 10{,}000{,}000 \\times 0.02 = 196{,}000",
+            "value": 196000
+          },
+          {
+            "id": "st3",
+            "label": "Credit Valuation Adjustment",
+            "expr": "(1 - R) * v * EPE * q",
+            "latex": "0.60 \\times 196{,}000 = 117{,}600",
+            "value": 117600
+          }
+        ],
+        "result": {
+          "id": "res",
+          "label": "Single-Period CVA",
+          "value": 117600,
+          "unit": "dollars",
+          "display": "$117,600",
+          "rounding": 0
+        },
+        "conclusion": "With $10,000,000 EPE, 0.40 recovery (0.60 LGD), 0.98 OIS discount, and 0.02 default probability, CVA equals $117,600.",
+        "isHypothetical": false
+      },
       "beats": [
         {
           "id": "s05b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "While collateralized interbank swaps are discounted using OIS, many corporate end-users negotiate uncollateralized swaps. For uncollateralized contracts, banks must price the possibility that the counterparty might default. This deduction is the Credit Valuation Adjustment, or CVA."
+              "display": "Let us apply the CVA formula to a concrete uncollateralized swap. Assume Expected Positive Exposure is $10,000,000, recovery rate is 40% (0.40), the 1-year OIS discount factor is 0.98, and marginal default probability is 2.0% (0.02)."
             },
             "hi": {
-              "display": "Collateralized swaps OIS par discount hote hain, lekin uncollateralized corporate swaps mein counterparty default risk kaise incorporate kiya jata hai? Is adjustment ko kehte hain CVA yaani Credit Valuation Adjustment."
+              "display": "आइए बिना जमानत वाले स्वैप पर सीवीए सूत्र लागू करें। मान लें एक्सपेक्टेड पॉजिटिव एक्सपोजर $10,000,000 है, रिकवरी दर 40% (0.40), 1-वर्षीय ओआईएस डिस्काउंट कारक 0.98 और सीमांत डिफ़ॉल्ट संभावना 2.0% (0.02) है।"
             }
           },
-          "onScreenIntent": "Credit Valuation Adjustment (CVA): Pricing Counterparty Default Risk",
+          "onScreenIntent": "Display four inputs: $10,000,000 EPE, 0.40 recovery, 0.98 OIS factor, 0.02 default probability",
           "sourceFactIds": [
-            "F01"
+            "F06",
+            "F11"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "f_cva",
+              "g1",
+              "g2",
+              "g3",
+              "g4"
+            ],
+            "focus": "g1"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "g1",
+              "anchor": {
+                "en": "$10,000,000",
+                "hi": "$10,000,000"
+              }
+            }
+          ]
         },
         {
           "id": "s05b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "CVA is defined as the expected present value of the dollar loss the bank would suffer if the counterparty defaults over the life of the transaction."
+              "display": "First, one minus 0.40 gives 0.60 LGD, and multiplying 0.98 by $10,000,000 and 0.02 gives $196,000 discounted exposure. Predict before finishing: when 0.60 scales $196,000, will final CVA land above half of $196,000 or below half?"
             },
             "hi": {
-              "display": "CVA wo dollar amount hai jo bank apne derivative portfolio value se deduct karta hai taaki counterparty ke future default risk ko account kiya ja sake."
+              "display": "पहले एक में से 0.40 घटाने पर 0.60 एलजीडी मिलता है, और 0.98 को $10,000,000 व 0.02 से गुणा करने पर $196,000 मिलता है। आगे बढ़ने से पहले अनुमान लगाएं: 0.60 से गुणा करने पर अंतिम सीवीए $196,000 के आधे से अधिक होगा या कम?"
             }
           },
-          "onScreenIntent": "Credit Valuation Adjustment (CVA): Pricing Counterparty Default Risk",
+          "onScreenIntent": "Compute 0.60 LGD and $196,000 discounted exposure, then pose prediction question",
           "sourceFactIds": [
-            "F01"
+            "F06",
+            "F11"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "f_cva",
+              "g1",
+              "g2",
+              "g3",
+              "g4",
+              "st1",
+              "st2"
+            ],
+            "focus": "st2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "st2",
+              "anchor": {
+                "en": "$196,000",
+                "hi": "$196,000"
+              }
+            }
+          ]
         },
         {
           "id": "s05b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Mathematically, CVA is calculated by integrating across all future time buckets: multiplying Expected Positive Exposure by the counterparty's marginal default probability and by the Loss Given Default—which equals one minus the recovery rate—discounted back to present value using the OIS zero rate."
+              "display": "Because 0.60 exceeds 0.50, CVA lands above half: multiplying 0.60 Loss Given Default by $196,000 discounted expected exposure produces exactly $117,600, which is deducted from the swap's risk-free value."
             },
             "hi": {
-              "display": "CVA calculate karne ke liye teen variables multiply kiye jate hain: Har time bucket par Expected Positive Exposure, us time interval mein counterparty ki Default Probability, aur Loss Given Default yaani one minus recovery rate. Formula dekhiye: CVA equals sum of discount factor times expected exposure times default probability times LGD."
+              "display": "चूंकि 0.60 आधे से बड़ा है, इसलिए सीवीए आधे से अधिक आता है: 0.60 एलजीडी को $196,000 से गुणा करने पर ठीक $117,600 सीवीए प्राप्त होता है, जिसे स्वैप के जोखिम-मुक्त मूल्य से घटाया जाता है।"
             }
           },
-          "onScreenIntent": "Credit Valuation Adjustment (CVA): Pricing Counterparty Default Risk",
+          "onScreenIntent": "Reveal final $117,600 CVA deduction and confirm conclusion",
           "sourceFactIds": [
-            "F01"
+            "F06",
+            "F11"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "f_cva",
+              "g1",
+              "g2",
+              "g3",
+              "g4",
+              "st1",
+              "st2",
+              "st3",
+              "res"
+            ],
+            "focus": "res"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "Credit Valuation Adjustment (CVA): Pricing Counterparty Default Risk",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "CVA is the present value of expected future losses due to counterparty default"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "Loss is incurred only when derivative mark-to-market is positive (Expected Positive Exposure)"
+          "visualCues": [
+            {
+              "target": "res",
+              "anchor": {
+                "en": "$117,600",
+                "hi": "$117,600"
               }
-            ]
-          }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s06",
       "index": 6,
-      "title": "Debit Valuation Adjustment (DVA): The Paradox of Own Credit Risk",
-      "purpose": "DVA represents the benefit to a bank from the possibility of its own default on negative MTM",
+      "title": "DVA Paradox, FVA & The Complete XVA Stack",
+      "purpose": "Progressive cards explaining DVA own-default paradox, FVA margin funding, and MVA, KVA, XVA",
       "takeaways": [
-        "DVA represents the benefit to a bank from the possibility of its own default on negative MTM",
-        "If a bank's own credit spreads widen (deteriorating credit), DVA rises, generating accounting profit",
-        "During crisis quarters, troubled banks reported substantial paper profits due solely to DVA gains"
+        "DVA adds own-default relief, creating gains when own spreads widen",
+        "FVA deducts unsecured borrowing costs for uncollateralized margin",
+        "MVA and KVA join CVA, DVA, and FVA in the holistic XVA stack"
       ],
       "pedagogicalContinuation": false,
+      "template": "progressive_cards",
+      "data": {
+        "cards": [
+          {
+            "id": "c1",
+            "title": "DVA: Own-Default Paradox",
+            "body": "Adds own-default relief (+DVA), booking paper gains when credit worsens."
+          },
+          {
+            "id": "c2",
+            "title": "FVA: Margin Funding Cost",
+            "body": "Deducts unsecured borrowing cost (-FVA) above OIS to fund variation margin."
+          },
+          {
+            "id": "c3",
+            "title": "MVA, KVA & Holistic XVA",
+            "body": "Adds initial margin (MVA) and capital (KVA) into V0 - CVA + DVA - FVA - MVA - KVA."
+          }
+        ]
+      },
       "beats": [
         {
           "id": "s06b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Because bilateral derivative contracts expose both parties to credit risk, accounting standards require banks to account for their own potential default. This counterpart adjustment is the Debit Valuation Adjustment, or DVA."
+              "display": "Counterparty risk runs both ways. Debit Valuation Adjustment, or DVA, means a value increase reflecting the institution's own default probability on its derivative liabilities. Paradoxically, when a bank's own credit worsens, accounting DVA books a paper gain."
             },
             "hi": {
-              "display": "Bilateral derivatives mein dono parties par default risk hota hai. Bank ke khud ke default risk ke adjustment ko Debit Valuation Adjustment ya DVA kaha jata hai."
+              "display": "काउंटरपार्टी जोखिम दोनों तरफ काम करता है। डेबिट वैल्यूएशन एडजस्टमेंट यानी डीवीए का अर्थ है संस्थान की अपनी डिफ़ॉल्ट संभावना के कारण देनदारियों के मूल्य में बढ़ोतरी। विडंबना यह है कि बैंक की अपनी साख गिरने पर डीवीए कागजी लाभ दिखाता है।"
             }
           },
-          "onScreenIntent": "Debit Valuation Adjustment (DVA): The Paradox of Own Credit Risk",
+          "onScreenIntent": "Reveal card 1: Debit Valuation Adjustment (DVA) and the own-credit paradox",
           "sourceFactIds": [
-            "F01"
+            "F07"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "DVA"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "c1"
+            ],
+            "focus": "c1"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "c1",
+              "anchor": {
+                "en": "Paradoxically",
+                "hi": "विडंबना"
+              }
+            }
+          ]
         },
         {
           "id": "s06b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Under fair value accounting standards such as IFRS 13, if a bank's own creditworthiness deteriorates and its credit default swap spread widens, the market value of its derivative liabilities decreases."
+              "display": "Next comes Funding Valuation Adjustment, or FVA, which is the cost of borrowing unsecured cash above the overnight rate to fund uncollateralized positions and variation margin. Unlike theoretical DVA gains, FVA represents real treasury funding expenses."
             },
             "hi": {
-              "display": "Accounting rules ke mutabiq, agar ek bank ki financial position kharab hoti hai aur uski credit spread widen hoti hai, toh uski negative derivative liabilities ki fair value market mein gir jati hai."
+              "display": "इसके बाद फंडिंग वैल्यूएशन एडजस्टमेंट यानी एफवीए आता है, जिसका अर्थ है बिना जमानत वाली पोजीशन और वेरिएशन मार्जिन को फंड करने के लिए ओवरनाइट दर से ऊपर उधार लेने की वास्तविक लागत।"
             }
           },
-          "onScreenIntent": "Debit Valuation Adjustment (DVA): The Paradox of Own Credit Risk",
+          "onScreenIntent": "Reveal card 2: Funding Valuation Adjustment (FVA) for uncollateralized margin",
           "sourceFactIds": [
-            "F01"
+            "F07"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "FVA"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "c1",
+              "c2"
+            ],
+            "focus": "c2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "c2",
+              "anchor": {
+                "en": "funding",
+                "hi": "फंड"
+              }
+            }
+          ]
         },
         {
           "id": "s06b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "This decline in liability value is booked on the bank's income statement as an accounting gain! This creates the famous DVA Paradox: A bank in financial distress records paper profits from its own declining creditworthiness. Regulators universally exclude DVA gains from regulatory capital calculations."
+              "display": "Upfront initial margin, which means an upfront collateral buffer posted to absorb losses while replacing a defaulting counterparty, drives Margin Valuation Adjustment, or MVA, its lifetime funding cost. Adding Capital Valuation Adjustment, or KVA, for regulatory capital completes Valuation Adjustments, or XVA."
             },
             "hi": {
-              "display": "Is liabilities ke fall ko bank income statement mein profit ke roop mein book karta hai! Ye finance ka ek bizarre paradox hai: Bank creditworthiness kharab hone par accounting profit report karta hai. Risk managers is DVA paper profit par heavily rely karne se caution karte hain."
+              "display": "शुरुआती सुरक्षा जमानत यानी इनिशियल मार्जिन को फंड करने की आजीवन लागत मार्जिन वैल्यूएशन एडजस्टमेंट यानी एमवीए कहलाती है। नियामक पूंजी लागत यानी केवीए घटाने पर संपूर्ण वैल्यूएशन एडजस्टमेंट्स यानी एक्सवीए ढांचा पूरा होता है।"
             }
           },
-          "onScreenIntent": "Debit Valuation Adjustment (DVA): The Paradox of Own Credit Risk",
+          "onScreenIntent": "Reveal card 3: MVA, KVA, and holistic XVA pricing equation",
           "sourceFactIds": [
-            "F01"
+            "F07"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 600,
+          "newTerms": [
+            "initial margin",
+            "MVA",
+            "KVA",
+            "XVA"
+          ],
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "c1",
+              "c2",
+              "c3"
+            ],
+            "focus": "c3"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "split_comparison",
-      "data": {
-        "left": {
-          "id": "left",
-          "heading": "Contractual / Traditional Profile",
-          "tone": "neutral",
-          "points": [
-            "DVA represents the benefit to a bank from the possibility of its own default on negative MTM",
-            "If a bank's own credit spreads widen (deteriorating credit), DVA rises, generating accounting profit"
+          "visualCues": [
+            {
+              "target": "c3",
+              "anchor": {
+                "en": "capital",
+                "hi": "पूंजी"
+              }
+            }
           ]
-        },
-        "right": {
-          "id": "right",
-          "heading": "Institutional / Alternative Profile",
-          "tone": "positive",
-          "points": [
-            "If a bank's own credit spreads widen (deteriorating credit), DVA rises, generating accounting profit",
-            "During crisis quarters, troubled banks reported substantial paper profits due solely to DVA gains"
-          ]
-        },
-        "verdict": {
-          "id": "v1",
-          "text": "DVA represents the benefit to a bank from the possibility of its own default on negative MTM"
         }
-      }
+      ]
     },
     {
       "id": "s07",
       "index": 7,
-      "title": "Funding Valuation Adjustment (FVA): The Cost of Margin Financing",
-      "purpose": "Banks face funding asymmetries: client trades uncollateralized, interbank hedge collateralized",
+      "title": "Post-LIBOR Transition to Global RFRs",
+      "purpose": "Diagram flow tracing LIBOR manipulation to global RFR transition (SOFR, SONIA, ESTR, TONA) and ISDA fallbacks",
       "takeaways": [
-        "Banks face funding asymmetries: client trades uncollateralized, interbank hedge collateralized",
-        "If bank hedge requires posting variation margin, bank must borrow at unsecured borrowing spread",
-        "FVA incorporates Funding Cost Adjustment (FCA) and Funding Benefit Adjustment (FBA)"
+        "LIBOR manipulation and illiquidity forced a global phase-out",
+        "ISDA fallback spreads bridged legacy contracts to overnight RFRs",
+        "SOFR, SONIA, ESTR, and TONA anchor major global swap markets"
       ],
       "pedagogicalContinuation": false,
+      "template": "diagram_flow",
+      "data": {
+        "mode": "flow",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "LIBOR Scandal",
+            "sublabel": "Survey rate manipulation"
+          },
+          {
+            "id": "n2",
+            "label": "Regulatory Mandate",
+            "sublabel": "Global RFR transition"
+          },
+          {
+            "id": "n3",
+            "label": "ISDA Fallbacks",
+            "sublabel": "Spread-adjusted legacy swaps"
+          },
+          {
+            "id": "n4",
+            "label": "SOFR, SONIA, ESTR, TONA",
+            "sublabel": "Overnight currency anchors"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "Reform"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "label": "Protocol"
+          },
+          {
+            "from": "n3",
+            "to": "n4",
+            "label": "Benchmarks"
+          }
+        ]
+      },
       "beats": [
         {
           "id": "s07b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "On modern institutional trading desks, the most commercially debated valuation metric is FVA: Funding Valuation Adjustment."
+              "display": "Beyond credit spreads, LIBOR collapsed after a manipulation scandal and market illiquidity. Global regulators concluded bank panel estimates were unreliable and mandated a permanent phase-out."
             },
             "hi": {
-              "display": "Modern trading desks par sabse hotly debated adjustment hai FVA: Funding Valuation Adjustment."
+              "display": "क्रेडिट स्प्रेड के अलावा, हेरफेर घोटाले और बाजार अतरलता ने साबित किया कि बैंकों के अनुमान पर आधारित लिबोर भरोसेमंद नहीं रहा, जिसके बाद वैश्विक नियामकों ने इसे स्थायी रूप से समाप्त करने का निर्देश दिया।"
             }
           },
-          "onScreenIntent": "Funding Valuation Adjustment (FVA): The Cost of Margin Financing",
+          "onScreenIntent": "Show LIBOR manipulation scandal leading to regulatory phase-out",
           "sourceFactIds": [
-            "F01"
+            "F08"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "n1"
+            ],
+            "focus": "n1"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "n1",
+              "anchor": {
+                "en": "scandal",
+                "hi": "घोटाले"
+              }
+            }
+          ]
         },
         {
           "id": "s07b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Consider an asymmetric liquidity reality: An investment bank executes an uncollateralized swap with a corporate client, but simultaneously hedges its market risk by entering an offsetting swap in the collateralized interbank market."
+              "display": "Regulators replaced LIBOR with nearly Risk-Free Rates, or RFRs, meaning overnight benchmarks backed by ISDA fallback spreads. For US dollars, the Secured Overnight Financing Rate, or SOFR, tracks overnight Treasury repo transactions."
             },
             "hi": {
-              "display": "Jab ek bank uncollateralized corporate client ke sath swap enter karta hai aur use exchange ya interbank market mein collateralized swap ke through hedge karta hai, toh ek liquidity mismatch create hota hai."
+              "display": "नियामकों ने लिबोर की जगह लगभग जोखिम-मुक्त दरें यानी आरएफआर लागू कीं और पुराने सौदों के लिए आइएसडीए फॉलबैक स्प्रेड जोड़े। अमेरिकी डॉलर के लिए सिक्योर्ड ओवरनाइट फाइनेंसिंग रेट यानी सोफर ट्रेजरी रेपो लेनदेन पर चलता है।"
             }
           },
-          "onScreenIntent": "Funding Valuation Adjustment (FVA): The Cost of Margin Financing",
+          "onScreenIntent": "Introduce Risk-Free Rates (RFR), SOFR, and ISDA fallback spreads",
           "sourceFactIds": [
-            "F01"
+            "F08"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 400,
+          "newTerms": [
+            "RFR",
+            "SOFR"
+          ],
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "focus": "n3"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "n2",
+              "anchor": {
+                "en": "Risk-Free",
+                "hi": "जोखिम-मुक्त"
+              }
+            },
+            {
+              "target": "n3",
+              "anchor": {
+                "en": "fallback",
+                "hi": "फॉलबैक"
+              }
+            }
+          ]
         },
         {
           "id": "s07b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "If the interbank hedge moves against the bank, the bank must post cash collateral to the clearinghouse. Because the client posts no collateral, the bank must borrow that cash in unsecured money markets at rates above OIS. The cumulative present value of this funding spread is FVA, which the bank charges to the client upfront."
+              "display": "Alongside SOFR, Sterling Overnight Index Average, or SONIA, serves British pounds as an overnight benchmark. Euro Short-Term Rate, or ESTR, serves euros, and Tokyo Overnight Average Rate, or TONA, anchors Japanese yen swaps."
             },
             "hi": {
-              "display": "Bank ko hedge par daily cash margin post karne ke liye unsecured borrowing karni padti hai, jiska interest rate OIS rate se higher hota hai. Is cash funding spread ki present value ko FVA kaha jata hai, jise client pricing mein upfront add kiya jata hai."
+              "display": "सोफर के साथ ब्रिटिश पाउंड के लिए स्टर्लिंग ओवरनाइट इंडेक्स एवरेज यानी सोनिया, यूरो के लिए यूरो शॉर्ट-टर्म रेट यानी एस्टर और जापानी येन के लिए टोक्यो ओवरनाइट एवरेज रेट यानी टोना प्रमुख वैश्विक मानक बन गए हैं।"
             }
           },
-          "onScreenIntent": "Funding Valuation Adjustment (FVA): The Cost of Margin Financing",
+          "onScreenIntent": "Complete global RFR flow with SONIA, ESTR, and TONA",
           "sourceFactIds": [
-            "F01"
+            "F02",
+            "F08"
           ],
-          "newTerms": [],
-          "pauseAfterMs": 600,
+          "newTerms": [
+            "SONIA",
+            "ESTR",
+            "TONA"
+          ],
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "focus": "n4"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "Funding Valuation Adjustment (FVA): The Cost of Margin Financing",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "Banks face funding asymmetries: client trades uncollateralized, interbank hedge collateralized"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "If bank hedge requires posting variation margin, bank must borrow at unsecured borrowing spread"
+          "visualCues": [
+            {
+              "target": "n4",
+              "anchor": {
+                "en": "TONA",
+                "hi": "टोना"
               }
-            ]
-          }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s08",
       "index": 8,
-      "title": "The Holistic XVA Architecture: Total Portfolio Valuation",
-      "purpose": "Holistic derivative price equals Risk-Free PV minus CVA plus DVA minus FVA minus MVA minus KVA",
+      "title": "Guided Walkthrough: The Six-Part XVA Stack",
+      "purpose": "Guided table walkthrough of holistic XVA pricing turning $12.5M risk-free value into $11.55M",
       "takeaways": [
-        "Holistic derivative price equals Risk-Free PV minus CVA plus DVA minus FVA minus MVA minus KVA",
-        "MVA prices the lifetime financing cost of posting Initial Margin under regulatory rules",
-        "KVA prices the opportunity cost of regulatory capital allocated under Basel III requirements"
+        "Start from $12.5M OIS risk-free value, subtract CVA, and add DVA",
+        "Deduct $0.2M FVA and $0.1M MVA to reach an $11.7M subtotal",
+        "Deducting $0.15M KVA yields $11.55M total derivative price"
       ],
       "pedagogicalContinuation": false,
+      "template": "table_compare",
+      "data": {
+        "columns": [
+          "Valuation Stage",
+          "Adjustment",
+          "Running Price"
+        ],
+        "rows": [
+          {
+            "id": "row1",
+            "cells": [
+              "Credit (V0 - CVA + DVA)",
+              "$12.5M - $0.8M + $0.3M",
+              "$12.0M"
+            ]
+          },
+          {
+            "id": "row2",
+            "cells": [
+              "Funding & Margin (- FVA - MVA)",
+              "$12.0M - $0.2M - $0.1M",
+              "$11.7M"
+            ]
+          },
+          {
+            "id": "row3",
+            "cells": [
+              "Capital Charge (- KVA)",
+              "$11.7M - $0.15M",
+              "$11.55M Total"
+            ]
+          }
+        ],
+        "highlightRowId": "row3"
+      },
       "beats": [
         {
           "id": "s08b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "On top-tier quantitative trading desks, derivative valuation is no longer an isolated Black-Scholes formula; it is governed by the holistic XVA architecture."
+              "display": "Let us walk through a guided 5-year swap XVA valuation together. Starting from a $12.5M risk-free OIS value, subtracting $0.8M CVA leaves $11.7M, and adding $0.3M DVA brings the credit-adjusted subtotal to $12.0M."
             },
             "hi": {
-              "display": "Modern quantitative trading desks par derivatives ki true fair value kisi single formula se nahi nikalti; ise comprehensive XVA framework govern karta hai."
+              "display": "आइए 5-वर्षीय स्वैप के लिए संपूर्ण एक्सवीए गणना का अभ्यास करें। $12.5M जोखिम-मुक्त ओआईएस मूल्य से $0.8M सीवीए घटाने पर $11.7M बचता है, और $0.3M डीवीए जोड़ने पर उप-योग $12.0M पहुंचता है।"
             }
           },
-          "onScreenIntent": "The Holistic XVA Architecture: Total Portfolio Valuation",
+          "onScreenIntent": "Show row 1: $12.5M risk-free swap minus $0.8M CVA plus $0.3M DVA equals $12.0M",
           "sourceFactIds": [
-            "F01"
+            "F07",
+            "F09"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "row1"
+            ],
+            "focus": "row1"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "row1",
+              "anchor": {
+                "en": "$12.0M",
+                "hi": "$12.0M"
+              }
+            }
+          ]
         },
         {
           "id": "s08b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "As displayed on screen, the comprehensive fair value of an uncollateralized derivative portfolio equals its OIS Risk-Free Value minus CVA plus DVA minus FVA."
+              "display": "Next, we deduct funding and initial margin expenses. Subtracting $0.2M FVA lowers the price to $11.8M, and subtracting $0.1M MVA brings the running valuation down to $11.7M."
             },
             "hi": {
-              "display": "Formula screen par dekhiye: Total Fair Value barabar OIS Discounted Risk-Free Value minus CVA plus DVA minus FVA."
+              "display": "इसके बाद फंडिंग और इनिशियल मार्जिन खर्च घटाते हैं। $0.2M एफवीए घटाने पर मूल्य $11.8M होता है, और $0.1M एमवीए घटाने पर चलित मूल्यांकन $11.7M पर आ जाता है।"
             }
           },
-          "onScreenIntent": "The Holistic XVA Architecture: Total Portfolio Valuation",
+          "onScreenIntent": "Show row 2: deduct $0.2M FVA and $0.1M MVA to reach $11.7M",
           "sourceFactIds": [
-            "F01"
+            "F07",
+            "F09"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "row1",
+              "row2"
+            ],
+            "focus": "row2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "row2",
+              "anchor": {
+                "en": "$11.7M",
+                "hi": "$11.7M"
+              }
+            }
+          ]
         },
         {
           "id": "s08b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "CVA reserves for counterparty default losses, DVA captures the bank's own credit spread asymmetry, and FVA incorporates the real funding costs of financing collateral, pricing real balance sheet and capital constraints directly into the trade."
+              "display": "Finally, deducting $0.15M KVA for regulatory capital cost yields an all-in derivative price of $11.55M. This guided six-part XVA stack shows how credit, funding, and capital reduce risk-free value."
             },
             "hi": {
-              "display": "CVA counterparty credit loss ko protect karta hai, DVA own default asymmetry ko reflect karta hai, aur FVA uncollateralized margin borrowing cost ko absorb karta hai. Ye framework ensure karta hai ki bank balance sheet par real capital aur liquidity cost accurately price ho."
+              "display": "अंत में, नियामक पूंजी लागत के लिए $0.15M केवीए घटाने पर डेरिवेटिव की कुल कीमत $11.55M निकलती है। यह छह-चरणीय एक्सवीए गणना दिखाती है कि क्रेडिट, फंडिंग और पूंजी जोखिम-मुक्त मूल्य को कैसे समायोजित करते हैं।"
             }
           },
-          "onScreenIntent": "The Holistic XVA Architecture: Total Portfolio Valuation",
+          "onScreenIntent": "Highlight row 3: deduct $0.15M KVA for $11.55M total XVA price",
           "sourceFactIds": [
-            "F01"
+            "F07",
+            "F09"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "row1",
+              "row2",
+              "row3"
+            ],
+            "focus": "row3"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "The Holistic XVA Architecture: Total Portfolio Valuation",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "Holistic derivative price equals Risk-Free PV minus CVA plus DVA minus FVA minus MVA minus KVA"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "MVA prices the lifetime financing cost of posting Initial Margin under regulatory rules"
+          "visualCues": [
+            {
+              "target": "row3",
+              "anchor": {
+                "en": "$11.55M",
+                "hi": "$11.55M"
               }
-            ]
-          }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s09",
       "index": 9,
-      "title": "Active Recall Scenario: Evaluating CVA and Multi-Curve Discounting",
-      "purpose": "Switching from LIBOR to OIS discounting increases the present value of positive floating cash flows",
+      "title": "Active Recall: Holistic XVA Swap Valuation",
+      "purpose": "Interactive 3-beat quiz calculating $7.45M total XVA price from an $8.0M 3-year swap",
       "takeaways": [
-        "Switching from LIBOR to OIS discounting increases the present value of positive floating cash flows",
-        "Given EPE of $10M, 60% LGD, 2% default prob, and 0.98 OIS DF: CVA equals $117,600",
-        "Uncollateralized derivatives trade at a discount to collateralized derivatives due to CVA + FVA"
+        "Subtract CVA, FVA, MVA, and KVA while adding DVA to OIS value",
+        "Total XVA price for the 3-year swap equals $7.45M",
+        "Sign errors or omitted charges explain $7.50M, $7.95M, and $8.45M"
       ],
       "pedagogicalContinuation": false,
+      "template": "interactive_quiz",
+      "data": {
+        "question": "A 3-year swap has risk-free OIS value $8.0M, CVA $0.5M, DVA $0.2M, FVA $0.1M, MVA $0.05M, and KVA $0.1M. What is the total XVA-adjusted price?",
+        "options": [
+          "$7.50M",
+          "$7.45M",
+          "$7.95M",
+          "$8.45M"
+        ],
+        "correctIndex": 1,
+        "explanation": "Total Price = $8.0M - $0.5M (CVA) + $0.2M (DVA) - $0.1M (FVA) - $0.05M (MVA) - $0.1M (KVA) = $7.45M."
+      },
       "beats": [
         {
           "id": "s09b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Let us now apply our knowledge to solve an institutional CVA pricing scenario. Carefully examine the parameters on screen."
+              "display": "Now apply the complete XVA equation independently. A 3-year swap carries an $8.0M risk-free OIS value, $0.5M CVA, $0.2M DVA, $0.1M FVA, $0.05M MVA, and $0.1M KVA. What is its total adjusted price?"
             },
             "hi": {
-              "display": "Chaliye ab ek practical institutional XVA scenario solve karte hain. Screen par diye gaye parameters ko evaluate kijiye."
+              "display": "अब स्वयं संपूर्ण एक्सवीए समीकरण हल करें। एक 3-वर्षीय स्वैप का जोखिम-मुक्त ओआईएस मूल्य $8.0M, सीवीए $0.5M, डीवीए $0.2M, एफवीए $0.1M, एमवीए $0.05M और केवीए $0.1M है। इसका कुल समायोजित मूल्य क्या होगा?"
             }
           },
-          "onScreenIntent": "Active Recall Scenario: Evaluating CVA and Multi-Curve Discounting",
+          "onScreenIntent": "Present 3-year swap XVA quiz scenario with $8.0M V0 and four options",
           "sourceFactIds": [
-            "F01"
+            "F07",
+            "F10"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [],
+            "phase": "question"
           },
           "visualCues": []
         },
@@ -1028,21 +1676,23 @@
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "A bank has an uncollateralized swap position with a corporate client. The risk-free OIS present value of the swap is positive five million dollars. The counterparty has an annual probability of default of four point zero percent, and the estimated recovery rate is forty percent. What is the Credit Valuation Adjustment and the net fair value of the position? Pause and consider."
+              "display": "Pause and verify every sign carefully: subtract CVA, add DVA, then subtract FVA, MVA, and KVA from $8.0M before choosing."
             },
             "hi": {
-              "display": "Ek corporate client ke sath uncollateralized swap ki risk-free OIS present value positive five million dollars hai. Bank calculate karta hai ki counterparty ka cumulative default probability four percent hai aur recovery rate forty percent hai yaani loss severity sixty percent hai. Is contract ka net CVA-adjusted value kitna hoga? Pause and consider."
+              "display": "रुकें और हर चिह्न ध्यान से जांचें: $8.0M में से सीवीए घटाएं, डीवीए जोड़ें, और फिर एफवीए, एमवीए व केवीए घटाकर सही विकल्प चुनें।"
             }
           },
-          "onScreenIntent": "Active Recall Scenario: Evaluating CVA and Multi-Curve Discounting",
+          "onScreenIntent": "Hold 3.5-second thinking pause for independent arithmetic",
           "sourceFactIds": [
-            "F01"
+            "F07",
+            "F10"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 3500,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [],
+            "phase": "thinking"
           },
           "visualCues": []
         },
@@ -1051,174 +1701,286 @@
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "The correct answer is Option B: Net Fair Value is four million eight hundred eighty thousand dollars. First, calculate Loss Given Default: one minus forty percent equals sixty percent. Next, compute CVA: five million dollars times four percent times sixty percent equals one hundred twenty thousand dollars. Subtracting CVA from the risk-free value: five million minus one hundred twenty thousand yields four million eight hundred eighty thousand dollars."
+              "display": "Option B is right: $7.45M. From $8.0M, subtracting $0.5M CVA, adding $0.2M DVA, and deducting $0.1M FVA, $0.05M MVA, and $0.1M KVA yields $7.45M. Distractors $7.50M, $7.95M, and $8.45M omit or mis-sign adjustments."
             },
             "hi": {
-              "display": "Correct answer hai Option B: Positive four point eight eight million dollars. Calculation dekhiye: CVA barabar positive exposure five million dollars guna four percent default probability guna sixty percent loss given default, jo banta hai one hundred twenty thousand dollars. Net value barabar five million minus one hundred twenty thousand equals $4,880,000."
+              "display": "विकल्प बी सही है: $7.45M। $8.0M से $0.5M सीवीए घटाने, $0.2M डीवीए जोड़ने और $0.1M एफवीए, $0.05M एमवीए तथा $0.1M केवीए घटाने पर $7.45M आता है, जबकि $7.50M, $7.95M और $8.45M गलत विकल्प हैं।"
             }
           },
-          "onScreenIntent": "Active Recall Scenario: Evaluating CVA and Multi-Curve Discounting",
+          "onScreenIntent": "Reveal Option B $7.45M and explain $7.50M, $7.95M, $8.45M distractors",
           "sourceFactIds": [
-            "F01"
+            "F07",
+            "F10"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [],
+            "phase": "reveal"
           },
           "visualCues": []
         }
-      ],
-      "template": "interactive_quiz",
-      "data": {
-        "question": "A bank holds an uncollateralized swap with 1-year Expected Positive Exposure of $10,000,000. Counterparty default probability is 2.0%, Recovery Rate is 40% (LGD = 60%), and 1-year OIS discount factor is 0.98. What is the CVA deduction?",
-        "options": [
-          "The equilibrium condition holds via continuous risk-neutral replication.",
-          "Expected asset drift determines contingent claim value directly.",
-          "Arbitrage bounds can be systematically violated in liquid markets.",
-          "Discrete binomial tree steps eliminate all underlying price variance."
-        ],
-        "correctIndex": 0,
-        "explanation": "CVA = (1 - R) * v_OIS * EPE * P = (1 - 0.40) * 0.98 * $10,000,000 * 0.02 = 0.60 * 0.98 * $200,000 = $117,600."
-      }
+      ]
     },
     {
       "id": "s10",
       "index": 10,
-      "title": "The Post-LIBOR Transition: SOFR, SONIA, and Fallback Spreads",
-      "purpose": "LIBOR manipulation and thin trading volume led global regulators to retire LIBOR globally",
+      "title": "Chapter 9 Synthesis & Bridge to Chapter 10",
+      "purpose": "Technical panel synthesizing Chapter 9 and bridging forward to Chapter 10 Option Types, Positions & Contract Specifications",
       "takeaways": [
-        "LIBOR manipulation and thin trading volume led global regulators to retire LIBOR globally",
-        "New risk-free rates (SOFR, SONIA, ESTR) are overnight transaction-backed repo/unsecured benchmarks",
-        "Legacy contracts converted using ISDA fallback spreads equal to 5-year historical median LIBOR-RFR spreads"
+        "ISDA CSAs mandate OIS discounting across a multi-curve framework",
+        "Holistic XVA integrates credit, debit, funding, margin, and capital",
+        "Next in Chapter 10: Option Types, Positions & Contract Specifications"
       ],
       "pedagogicalContinuation": false,
+      "template": "technical_panel",
+      "data": {
+        "presentation": "structured_cards",
+        "pillars": {
+          "primaryCard": {
+            "title": "Chapter 9 Synthesis & Chapter 10 Bridge",
+            "pillars": [
+              {
+                "id": "p1",
+                "title": "OIS & CSA Discounting",
+                "description": "Daily variation margin earns overnight rates, requiring OIS discounting."
+              },
+              {
+                "id": "p2",
+                "title": "Multi-Curve Separation",
+                "description": "Tenor forward curves project coupons; one OIS curve discounts."
+              },
+              {
+                "id": "p3",
+                "title": "XVA & Global RFRs",
+                "description": "XVA adjusts price for credit and funding as RFRs replace LIBOR."
+              },
+              {
+                "id": "p4",
+                "title": "Next: Chapter 10 — Option Types, Positions & Specs",
+                "description": "Explore call and put options, payoff profiles, and contract specifications."
+              }
+            ]
+          }
+        },
+        "whereWeAre": {
+          "label": "WHERE WE ARE",
+          "items": [
+            "OIS & CSA Discounting",
+            "Multi-Curve & CVA",
+            "XVA & Global RFRs",
+            "Next: Ch 10 Option Types, Positions & Specs"
+          ],
+          "current": 2
+        }
+      },
       "beats": [
         {
           "id": "s10b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Following the 2008 liquidity crisis and widespread investigations revealing that interbank panel banks manipulated LIBOR submissions, global regulators permanently mandated the phase-out of LIBOR."
+              "display": "Chapter 9 links collateral rules directly to curve design. Daily variation margin earning overnight interest under ISDA CSAs mandated OIS discounting, and multi-curve pricing split coupon projection from OIS discounting."
             },
             "hi": {
-              "display": "LIBOR manipulation scandals aur 2007 crisis ke baad global regulators ne decide kiya ki interbank survey rates ko permanently eradicate kiya jaye."
+              "display": "अध्याय 9 जमानत नियमों को सीधे वक्र संरचना से जोड़ता है: आइएसडीए सीएसए के तहत दैनिक वेरिएशन मार्जिन पर रातोंरात ब्याज ने ओआईएस डिस्काउंटिंग को अनिवार्य किया, और मल्टी-कर्व फ्रेमवर्क ने कूपन अनुमान व डिस्काउंटिंग को अलग किया।"
             }
           },
-          "onScreenIntent": "The Post-LIBOR Transition: SOFR, SONIA, and Fallback Spreads",
+          "onScreenIntent": "Synthesize OIS/CSA discounting and Multi-Curve separation pillars",
           "sourceFactIds": [
-            "F01"
+            "F04",
+            "F05"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "f_cva",
+              "p1",
+              "p2"
+            ],
+            "focus": "p2"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "p1",
+              "anchor": {
+                "en": "collateral",
+                "hi": "जमानत"
+              }
+            },
+            {
+              "target": "p2",
+              "anchor": {
+                "en": "projection",
+                "hi": "अनुमान"
+              }
+            }
+          ]
         },
         {
           "id": "s10b2",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Beginning in 2021, the world transitioned to Alternative Reference Rates, or ARRs: the Secured Overnight Financing Rate, or SOFR, in the United States; SONIA in the United Kingdom; and the Euro Short-Term Rate, or €STR, in Europe."
+              "display": "Together with OIS discounting and multi-curve pricing, holistic XVA adjusts price for credit, funding, margin, and capital costs. Globally, RFRs—SOFR, SONIA, ESTR, and TONA—replaced LIBOR across swap markets."
             },
             "hi": {
-              "display": "Two thousand twenty-one se global markets ne Alternative Reference Rates ya ARR adopt kiye. US mein Secured Overnight Financing Rate ya SOFR enforce hua, UK mein SONIA, aur Europe mein Euro Short-Term Rate enforce hui."
+              "display": "बिना जमानत वाले सौदों में संपूर्ण एक्सवीए ढांचा सीवीए, एफवीए, एमवीए व केवीए घटाकर डीवीए जोड़ता है, और नियामकों ने लिबोर से सोफर, सोनिया, एस्टर व टोना की ओर बदलाव पूरा किया।"
             }
           },
-          "onScreenIntent": "The Post-LIBOR Transition: SOFR, SONIA, and Fallback Spreads",
+          "onScreenIntent": "Synthesize holistic XVA pricing and post-LIBOR RFR transition",
           "sourceFactIds": [
-            "F01"
+            "F07",
+            "F08"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "f_cva",
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "focus": "p3"
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "p3",
+              "anchor": {
+                "en": "RFRs",
+                "hi": "सोफर"
+              }
+            }
+          ]
         },
         {
           "id": "s10b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Unlike LIBOR, which relied on hypothetical quotes, SOFR and SONIA are based on hundreds of billions of dollars in actual overnight repo transactions, eliminating manipulation risk and cementing OIS discounting as the permanent global standard."
+              "display": "Next in Chapter 10 Part 1, we enter options markets to examine option types, call and put positions, payoff profiles, margin rules, and standard contract specifications."
             },
             "hi": {
-              "display": "Ye naye rates purely transaction-based overnight repo aur interbank markets par base hain, jisse manipulation risk zero ho gaya hai aur OIS discounting pura global standard ban chuka hai."
+              "display": "आगे अध्याय 10 के भाग 1 में हम ऑप्शन बाजारों में प्रवेश करेंगे और ऑप्शन के प्रकार, कॉल व पुट पोजीशन, पेऑफ प्रोफाइल, मार्जिन नियम तथा कॉन्ट्रैक्ट विशिष्टताओं का अध्ययन करेंगे।"
             }
           },
-          "onScreenIntent": "The Post-LIBOR Transition: SOFR, SONIA, and Fallback Spreads",
+          "onScreenIntent": "Bridge forward to Chapter 10 Part 1 Option Types, Positions & Contract Specifications",
           "sourceFactIds": [
-            "F01"
+            "F01",
+            "F08"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 300,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "p1",
+              "p2",
+              "p3",
+              "p4"
+            ],
+            "focus": "p4"
           },
-          "visualCues": []
-        }
-      ],
-      "template": "technical_panel",
-      "data": {
-        "presentation": "single_concept",
-        "pillars": {
-          "primaryCard": {
-            "title": "The Post-LIBOR Transition: SOFR, SONIA, and Fallback Spreads",
-            "pillars": [
-              {
-                "id": "p1",
-                "title": "Institutional Structure",
-                "description": "LIBOR manipulation and thin trading volume led global regulators to retire LIBOR globally"
-              },
-              {
-                "id": "p2",
-                "title": "Pricing & Risk Mechanics",
-                "description": "New risk-free rates (SOFR, SONIA, ESTR) are overnight transaction-backed repo/unsecured benchmarks"
+          "visualCues": [
+            {
+              "target": "p4",
+              "anchor": {
+                "en": "specifications",
+                "hi": "विशिष्टताओं"
               }
-            ]
-          }
+            }
+          ]
         }
-      }
+      ]
     },
     {
       "id": "s11",
       "index": 11,
-      "title": "Summary Thread: Four Pillars of Modern Derivative Valuation",
-      "purpose": "OIS is the true risk-free discount rate mandated by CSA collateral interest mechanics",
+      "title": "Summary Thread: Eight OIS & XVA Rules",
+      "purpose": "Fixed 6-beat summary thread codifying all 8 rules of OIS discounting, Multi-Curve pricing, XVA, and RFRs",
       "takeaways": [
-        "OIS is the true risk-free discount rate mandated by CSA collateral interest mechanics",
-        "Multi-curve frameworks separate tenor forecasting from continuous OIS discounting",
-        "Holistic derivative pricing incorporates CVA, DVA, FVA, MVA, and KVA under modern SOFR regimes"
+        "ISDA CSAs and multi-curve pricing anchor discounting to OIS",
+        "CVA, DVA, FVA, MVA, and KVA adjust risk-free swap values",
+        "SOFR, SONIA, ESTR, and TONA replaced manipulated LIBOR rates"
       ],
       "pedagogicalContinuation": false,
+      "template": "summary_thread",
+      "data": {
+        "title": "Eight Core Rules of OIS Discounting & XVA",
+        "rules": [
+          {
+            "id": "r1",
+            "title": "Rule 1: LIBOR Credit Risk",
+            "text": "Unsecured LIBOR carries bank default and liquidity risk, breaking risk-free discounting."
+          },
+          {
+            "id": "r2",
+            "title": "Rule 2: OIS & Spread Gauge",
+            "text": "OIS tracks overnight central bank rates; the LIBOR-OIS spread spiked 36.4x in 2008."
+          },
+          {
+            "id": "r3",
+            "title": "Rule 3: CSA Collateral Rule",
+            "text": "ISDA CSAs pay overnight interest on daily variation margin, mandating OIS discounting."
+          },
+          {
+            "id": "r4",
+            "title": "Rule 4: Multi-Curve Pricing",
+            "text": "Project floating coupons on tenor IBOR curves; discount all cash flows on OIS."
+          },
+          {
+            "id": "r5",
+            "title": "Rule 5: CVA Default Pricing",
+            "text": "CVA prices counterparty default loss from LGD, OIS discount, EPE, and default probability."
+          },
+          {
+            "id": "r6",
+            "title": "Rule 6: DVA & FVA Asymmetry",
+            "text": "DVA books own-default relief while FVA deducts unsecured margin borrowing charges."
+          },
+          {
+            "id": "r7",
+            "title": "Rule 7: Holistic XVA Stack",
+            "text": "Total derivative price equals V0 minus CVA, FVA, MVA, KVA plus DVA."
+          },
+          {
+            "id": "r8",
+            "title": "Rule 8: Post-LIBOR RFRs",
+            "text": "Global regulators replaced LIBOR with SOFR, SONIA, ESTR, TONA and ISDA fallbacks."
+          }
+        ]
+      },
       "beats": [
         {
           "id": "s11b1",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Let us consolidate our mastery of Chapter Nine through the four structural pillars of modern derivative valuation."
+              "display": "Let us consolidate all 8 essential rules from Chapter 9 Part 1 on OIS discounting, multi-curve swap pricing, holistic XVA valuation, and post-LIBOR benchmark reform."
             },
             "hi": {
-              "display": "Aaiye Chapter Nine ke chaar foundational pricing pillars ko consolidate karte hain."
+              "display": "आइए अध्याय 9 भाग 1 से ओआईएस डिस्काउंटिंग, मल्टी-कर्व स्वैप मूल्य निर्धारण, संपूर्ण एक्सवीए मूल्यांकन और लिबोर के बाद के सुधारों के सभी 8 प्रमुख नियमों को संक्षेप में दोहराएं।"
             }
           },
-          "onScreenIntent": "Summary Thread: Four Pillars of Modern Derivative Valuation",
+          "onScreenIntent": "Introduce 8 rules summary thread for Chapter 9 Part 1",
           "sourceFactIds": [
             "F01"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [],
+            "range": [
+              0,
+              0
+            ],
+            "compact": false
           },
           "visualCues": []
         },
@@ -1227,163 +1989,231 @@
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Pillar One: OIS Discounting Supremacy. Because cash collateral earns overnight interest, the OIS zero curve is the mathematically required risk-free discount rate for collateralized contracts."
+              "display": "Rule 1 warns that unsecured LIBOR carries bank default and liquidity risk, breaking risk-free discounting. Rule 2 defines OIS tracking overnight central bank rates, with the LIBOR-OIS spread spiking 36.4x in 2008."
             },
             "hi": {
-              "display": "Pillar One: OIS Discounting Supremacy. Collateralized derivatives par cash interest overnight rate par milta hai, isliye OIS true risk-free discount rate hai."
+              "display": "नियम 1 बताता है कि असुरक्षित लिबोर में बैंक डिफ़ॉल्ट और तरलता जोखिम होता है। नियम 2 के अनुसार ओआईएस रातोंरात केंद्रीय बैंक दरों को मापता है, और 2008 में लिबोर-ओआईएस स्प्रेड 36.4 गुना उछला था।"
             }
           },
-          "onScreenIntent": "Summary Thread: Four Pillars of Modern Derivative Valuation",
+          "onScreenIntent": "Display Rules 1 and 2 covering LIBOR credit risk and OIS spread gauge",
           "sourceFactIds": [
-            "F01"
+            "F01",
+            "F02",
+            "F03"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "r1",
+              "r2"
+            ],
+            "range": [
+              1,
+              2
+            ],
+            "compact": false
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "r1",
+              "anchor": {
+                "en": "Rule 1",
+                "hi": "नियम 1"
+              }
+            },
+            {
+              "target": "r2",
+              "anchor": {
+                "en": "Rule 2",
+                "hi": "नियम 2"
+              }
+            }
+          ]
         },
         {
           "id": "s11b3",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Pillar Two: Multi-Curve Architecture. Modern quantitative systems permanently decouple forward floating cash flow projection from OIS present value discounting."
+              "display": "Rule 3 shows ISDA CSAs pay overnight interest on daily variation margin, mandating OIS discounting. Rule 4 applies Multi-Curve pricing, projecting floating coupons on tenor IBOR curves and discounting on OIS."
             },
             "hi": {
-              "display": "Pillar Two: Multi-Curve Architecture. Future floating payments forward projection curve se generate hoti hain aur OIS curve se independently discount hoti hain."
+              "display": "नियम 3 दिखाता है कि आइएसडीए सीएसए दैनिक वेरिएशन मार्जिन पर रातोंरात ब्याज देते हैं, जिससे ओआईएस डिस्काउंटिंग अनिवार्य होती है। नियम 4 मल्टी-कर्व मूल्य निर्धारण में कूपन अनुमान और ओआईएस डिस्काउंट को अलग रखता है।"
             }
           },
-          "onScreenIntent": "Summary Thread: Four Pillars of Modern Derivative Valuation",
+          "onScreenIntent": "Display Rules 3 and 4 covering CSA discounting and Multi-Curve separation",
           "sourceFactIds": [
-            "F01"
+            "F04",
+            "F05"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "r3",
+              "r4"
+            ],
+            "range": [
+              3,
+              4
+            ],
+            "compact": false
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "r3",
+              "anchor": {
+                "en": "Rule 3",
+                "hi": "नियम 3"
+              }
+            },
+            {
+              "target": "r4",
+              "anchor": {
+                "en": "Rule 4",
+                "hi": "नियम 4"
+              }
+            }
+          ]
         },
         {
           "id": "s11b4",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Pillar Three: The XVA Ecosystem. Uncollateralized trades require comprehensive valuation adjustments: deducting CVA for counterparty default risk and FVA for collateral funding costs."
+              "display": "Rule 5 computes CVA counterparty default loss from LGD, OIS discount factor, EPE, and default probability. Rule 6 contrasts DVA own-default accounting relief against FVA unsecured margin borrowing charges."
             },
             "hi": {
-              "display": "Pillar Three: The XVA Ecosystem. Uncollateralized trades par true fair value CVA counterparty risk, DVA own credit risk aur FVA margin funding cost se govern hoti hai."
+              "display": "नियम 5 एलजीडी, ओआईएस डिस्काउंट, ईपीई और डिफ़ॉल्ट संभावना से सीवीए हानि की गणना करता है। नियम 6 अपनी साख पर आधारित डीवीए लाभ और असुरक्षित मार्जिन उधार लागत एफवीए के अंतर को स्पष्ट करता है।"
             }
           },
-          "onScreenIntent": "Summary Thread: Four Pillars of Modern Derivative Valuation",
+          "onScreenIntent": "Display Rules 5 and 6 covering CVA default pricing and DVA/FVA asymmetry",
           "sourceFactIds": [
-            "F01"
+            "F06",
+            "F07"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "r5",
+              "r6"
+            ],
+            "range": [
+              5,
+              6
+            ],
+            "compact": false
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "r5",
+              "anchor": {
+                "en": "Rule 5",
+                "hi": "नियम 5"
+              }
+            },
+            {
+              "target": "r6",
+              "anchor": {
+                "en": "Rule 6",
+                "hi": "नियम 6"
+              }
+            }
+          ]
         },
         {
           "id": "s11b5",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "Pillar Four: Transaction-Based ARR Standard. The global elimination of LIBOR in favor of SOFR and SONIA established robust, manipulation-proof foundations across fixed income markets."
+              "display": "Rule 7 builds the holistic XVA stack, where total derivative price equals risk-free value minus CVA, FVA, MVA, and KVA plus DVA. Rule 8 summarizes post-LIBOR RFRs SOFR, SONIA, ESTR, TONA, and ISDA fallbacks."
             },
             "hi": {
-              "display": "Pillar Four: Transaction-Based ARR Standard. Post-LIBOR transition ne SOFR aur SONIA ko establish karke manipulation-proof global financial plumbing deliver ki."
+              "display": "नियम 7 संपूर्ण एक्सवीए समीकरण बनाता है, जहां कुल मूल्य जोखिम-मुक्त मूल्य में से सीवीए, एफवीए, एमवीए व केवीए घटाकर और डीवीए जोड़कर मिलता है। नियम 8 सोफर, सोनिया, एस्टर, टोना व आइएसडीए फॉलबैक बताता है।"
             }
           },
-          "onScreenIntent": "Summary Thread: Four Pillars of Modern Derivative Valuation",
+          "onScreenIntent": "Display Rules 7 and 8 covering holistic XVA stack and post-LIBOR RFRs",
           "sourceFactIds": [
-            "F01"
+            "F07",
+            "F08"
           ],
           "newTerms": [],
-          "pauseAfterMs": 400,
+          "pauseAfterMs": 260,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "r7",
+              "r8"
+            ],
+            "range": [
+              7,
+              8
+            ],
+            "compact": false
           },
-          "visualCues": []
+          "visualCues": [
+            {
+              "target": "r7",
+              "anchor": {
+                "en": "Rule 7",
+                "hi": "नियम 7"
+              }
+            },
+            {
+              "target": "r8",
+              "anchor": {
+                "en": "Rule 8",
+                "hi": "नियम 8"
+              }
+            }
+          ]
         },
         {
           "id": "s11b6",
           "speaker": "mentor",
           "narration": {
             "en": {
-              "display": "With our foundation in interest rates, swaps, and credit funding firmly established, we advance in Chapter Ten into Options Markets, contract specifications, and payoff mechanics."
+              "display": "Review all 8 core rules on OIS discounting, multi-curve swap pricing, and holistic XVA valuation carefully before entering Chapter 10 option markets and standard contract specifications."
             },
             "hi": {
-              "display": "Chapter Ten mein hum Options Contracts, specification rules aur moneyness dynamics ko explore karenge."
+              "display": "अध्याय 10 के ऑप्शन बाजारों और कॉन्ट्रैक्ट विशिष्टताओं में आगे बढ़ने से पहले ओआईएस डिस्काउंटिंग, मल्टी-कर्व और एक्सवीए के इन सभी 8 नियमों की अच्छी तरह समीक्षा करें।"
             }
           },
-          "onScreenIntent": "Summary Thread: Four Pillars of Modern Derivative Valuation",
+          "onScreenIntent": "Show compact 8-rule grid consolidating Chapter 9 Part 1",
           "sourceFactIds": [
-            "F01"
+            "F01",
+            "F04",
+            "F07",
+            "F08"
           ],
           "newTerms": [],
-          "pauseAfterMs": 600,
+          "pauseAfterMs": 400,
           "transition": false,
           "visual": {
-            "show": []
+            "show": [
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r6",
+              "r7",
+              "r8"
+            ],
+            "range": [
+              1,
+              8
+            ],
+            "compact": true
           },
           "visualCues": []
         }
-      ],
-      "template": "summary_thread",
-      "data": {
-        "title": "Core Principles: Summary Thread: Four Pillars of Modern Derivative Valuation",
-        "rules": [
-          {
-            "id": "r1",
-            "title": "1. Market Foundations",
-            "text": "Arbitrage-free markets enforce exact equilibrium pricing."
-          },
-          {
-            "id": "r2",
-            "title": "2. Replicating Portfolios",
-            "text": "Dynamic hedging eliminates stochastic asset price shocks."
-          },
-          {
-            "id": "r3",
-            "title": "3. Risk-Neutral Valuation",
-            "text": "Derivative values do not depend on subjective expected drift."
-          },
-          {
-            "id": "r4",
-            "title": "4. Boundary Conditions",
-            "text": "Terminal payoffs dictate exact call and put solution spaces."
-          },
-          {
-            "id": "r5",
-            "title": "5. Greeks & Risk Sensitivity",
-            "text": "Delta, Gamma, Vega, and Theta provide precise risk management."
-          },
-          {
-            "id": "r6",
-            "title": "6. Volatility Dynamics",
-            "text": "Implied volatility smiles and surfaces reveal tail risk realities."
-          },
-          {
-            "id": "r7",
-            "title": "7. Institutional Calibration",
-            "text": "Lattices and PDE finite differences solve complex early exercise."
-          },
-          {
-            "id": "r8",
-            "title": "8. Corporate Governance",
-            "text": "Disciplined quantitative models protect balance sheets against tail risk."
-          }
-        ]
-      }
+      ]
     }
   ]
 }

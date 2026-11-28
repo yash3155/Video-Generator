@@ -6,7 +6,7 @@
     {
       "id": "F01",
       "category": "definition",
-      "statement": "An Interest Rate Swap (IRS) is an over-the-counter agreement between two counterparties to exchange periodic interest rate cash flows based on a specified notional principal amount without principal exchange.",
+      "statement": "A Plain Vanilla Interest Rate Swap (IRS) is a bilateral over-the-counter (OTC) agreement between a Fixed Rate Payer and a Floating Rate Payer (referencing SOFR) to exchange periodic fixed-for-floating cash flows on a notional principal without exchanging principal at inception or maturity.",
       "citation": {
         "chapter": "7",
         "section": "7.1",
@@ -16,17 +16,65 @@
     {
       "id": "F02",
       "category": "formula",
-      "statement": "Net periodic payment exchanged on settlement date is: Net Cash Flow = Notional L * (Floating Rate - Fixed Rate) * tau, where tau is day count fraction.",
+      "statement": "The net periodic swap cash flow exchanged on each settlement date is NetFlow = L * (Rfloat - Rfix) * tau, where L is notional principal, Rfloat is the reset floating rate, Rfix is the fixed swap rate, and tau is the day count accrual fraction.",
       "citation": {
         "chapter": "7",
         "section": "7.1",
         "page": "154"
+      },
+      "formula": {
+        "id": "f_net_cf",
+        "latex": "\\text{Net Flow} = L (R_{\\text{float}} - R_{\\text{fix}}) \\tau",
+        "expression": "L * (Rfloat - Rfix) * tau",
+        "solvesFor": "NetFlow",
+        "variables": [
+          {
+            "symbol": "NetFlow",
+            "latex": "\\text{Net Flow}",
+            "meaning": "Net periodic cash payment on settlement date",
+            "unit": "dollars"
+          },
+          {
+            "symbol": "L",
+            "latex": "L",
+            "meaning": "Swap notional principal",
+            "unit": "dollars"
+          },
+          {
+            "symbol": "Rfloat",
+            "latex": "R_{\\text{float}}",
+            "meaning": "Floating reference rate set at start of period",
+            "unit": "per year"
+          },
+          {
+            "symbol": "Rfix",
+            "latex": "R_{\\text{fix}}",
+            "meaning": "Contractual fixed swap rate",
+            "unit": "per year"
+          },
+          {
+            "symbol": "tau",
+            "latex": "\\tau",
+            "meaning": "Accrual period day count fraction",
+            "unit": "years"
+          }
+        ]
       }
     },
     {
       "id": "F03",
       "category": "definition",
-      "statement": "The Comparative Advantage Argument exploits the Quality Spread Differential (QSD): the spread difference between fixed and floating borrowing rates across credit ratings (e.g. AAA vs. BBB).",
+      "statement": "Corporations avoid direct swaps due to search frictions and asymmetric counterparty credit risk. Swap Dealers at global investment banks enter offsetting bilateral swaps, warehouse temporary unmatched risk, neutralize net market exposure, and earn a 3 to 6 basis point (0.03% to 0.06%) bid-ask spread.",
+      "citation": {
+        "chapter": "7",
+        "section": "7.2",
+        "page": "156"
+      }
+    },
+    {
+      "id": "F04",
+      "category": "definition",
+      "statement": "The Comparative Advantage Argument relies on the Quality Spread Differential (QSD): the difference between fixed-rate borrowing spreads and floating-rate borrowing spreads across credit ratings such as AAA and BBB borrowers.",
       "citation": {
         "chapter": "7",
         "section": "7.3",
@@ -34,9 +82,9 @@
       }
     },
     {
-      "id": "F04",
+      "id": "F05",
       "category": "rule",
-      "statement": "Comparative advantage is often an illusion: synthetic fixed borrowing via short-term floating debt exposes the lower-rated borrower to rollover refinancing risk and spread widening.",
+      "statement": "Hull's Rollover Refinancing Risk Critique shows comparative advantage is largely an illusion because 5-year fixed bond investors lock credit spreads for the full maturity, whereas 6-month floating bank loans undergo periodic credit review and face spread widening or non-renewal if credit quality deteriorates.",
       "citation": {
         "chapter": "7",
         "section": "7.3",
@@ -44,51 +92,291 @@
       }
     },
     {
-      "id": "F05",
-      "category": "formula",
-      "statement": "Swap Valuation Method 1 (Bond Portfolio): To fixed payer, V_swap = B_floating - B_fixed. Immediately after a reset, B_floating = Notional L.",
-      "citation": {
-        "chapter": "7",
-        "section": "7.4",
-        "page": "162"
-      }
-    },
-    {
       "id": "F06",
-      "category": "formula",
-      "statement": "Swap Valuation Method 2 (FRA Strip): V_swap = sum of discounted cash flows L * (F_i - R_K) * tau * e^(-r_i * t_i), treating forward rates F_i as realized rates.",
-      "citation": {
-        "chapter": "7",
-        "section": "7.5",
-        "page": "164"
-      }
-    },
-    {
-      "id": "F07",
       "category": "definition",
-      "statement": "The Par Swap Rate is the fixed coupon rate that equates the initial value of the swap to zero (V_swap = 0), setting fixed bond value to par 100.",
-      "citation": {
-        "chapter": "7",
-        "section": "7.6",
-        "page": "166"
-      }
-    },
-    {
-      "id": "F08",
-      "category": "numerical_example",
-      "statement": "Active recall scenario: $100M notional swap, fixed rate = 4.50%, 6-month floating benchmark = 5.20%, tau = 0.50. Net payment = $100M * (0.0520 - 0.0450) * 0.50 = $100M * 0.0070 * 0.50 = $350,000 paid by floating payer.",
+      "statement": "Institutional OTC swaps rely on the standardized ISDA Master Agreement (International Swaps and Derivatives Association) governing default events and close-out bilateral netting, paired with Trade Confirmations specifying notional principal, fixed rate, floating benchmark, and reset calendar.",
       "citation": {
         "chapter": "7",
         "section": "7.1",
         "page": "155"
+      }
+    },
+    {
+      "id": "F07",
+      "category": "formula",
+      "statement": "Under Bond Portfolio Valuation, swap value to the fixed-rate payer equals floating bond value minus fixed bond value, Vswap = Bfloat - Bfix (and Bfix - Bfloat to the fixed receiver). Immediately after a coupon reset, Bfloat equals notional principal L.",
+      "citation": {
+        "chapter": "7",
+        "section": "7.4",
+        "page": "162"
+      },
+      "formula": {
+        "id": "f_swap_bond",
+        "latex": "V_{\\text{swap}} = B_{\\text{float}} - B_{\\text{fixed}}",
+        "expression": "Bfloat - Bfix",
+        "solvesFor": "Vswap",
+        "variables": [
+          {
+            "symbol": "Vswap",
+            "latex": "V_{\\text{swap}}",
+            "meaning": "Mark-to-market swap value to fixed-rate payer",
+            "unit": "dollars"
+          },
+          {
+            "symbol": "Bfloat",
+            "latex": "B_{\\text{float}}",
+            "meaning": "Present value of floating-rate bond leg",
+            "unit": "dollars"
+          },
+          {
+            "symbol": "Bfix",
+            "latex": "B_{\\text{fixed}}",
+            "meaning": "Present value of fixed-rate bond leg",
+            "unit": "dollars"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F08",
+      "category": "formula",
+      "statement": "Under FRA Strip Valuation, a swap decomposes into Forward Rate Agreements (FRAs) by treating zero-curve implied forward rates F as realized floating rates and discounting each period payoff via VFRA = L * (F - RK) * tau * exp(-r * t).",
+      "citation": {
+        "chapter": "7",
+        "section": "7.4",
+        "page": "164"
+      },
+      "formula": {
+        "id": "f_fra_pv",
+        "latex": "V_{\\text{FRA}} = L (F - R_K) \\tau e^{-r t}",
+        "expression": "L * (F - RK) * tau * exp(-r * t)",
+        "solvesFor": "VFRA",
+        "variables": [
+          {
+            "symbol": "VFRA",
+            "latex": "V_{\\text{FRA}}",
+            "meaning": "Present value of one FRA period in the swap strip",
+            "unit": "dollars"
+          },
+          {
+            "symbol": "L",
+            "latex": "L",
+            "meaning": "Swap notional principal",
+            "unit": "dollars"
+          },
+          {
+            "symbol": "F",
+            "latex": "F",
+            "meaning": "Implied forward interest rate for the period",
+            "unit": "per year"
+          },
+          {
+            "symbol": "RK",
+            "latex": "R_K",
+            "meaning": "Contractual fixed swap rate",
+            "unit": "per year"
+          },
+          {
+            "symbol": "tau",
+            "latex": "\\tau",
+            "meaning": "Accrual day count fraction",
+            "unit": "years"
+          },
+          {
+            "symbol": "r",
+            "latex": "r",
+            "meaning": "Continuous risk-free zero rate to payment date",
+            "unit": "per year"
+          },
+          {
+            "symbol": "t",
+            "latex": "t",
+            "meaning": "Time to cash flow settlement date",
+            "unit": "years"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F09",
+      "category": "definition",
+      "statement": "The Par Swap Rate Rswap is the unique fixed coupon rate that equates initial swap value to zero (Vswap = 0) and fixed bond value to par 100, enabling desks to bootstrap continuous risk-free zero curves from market par swap quotes.",
+      "citation": {
+        "chapter": "7",
+        "section": "7.4",
+        "page": "166"
+      }
+    },
+    {
+      "id": "F10",
+      "category": "numerical_example",
+      "statement": "Worked example: a $100,000,000 notional semi-annual swap has fixed rate 4.50% (0.045), 6-month SOFR floating reset 5.20% (0.052), and accrual fraction tau = 0.50 years. The rate spread is 0.0070 (0.70% or 70 bps), annualized differential is $700,000, and net cash flow is $350,000 paid by the floating payer to the fixed payer.",
+      "citation": {
+        "chapter": "7",
+        "section": "7.1",
+        "page": "155"
+      },
+      "numbers": {
+        "inputs": [
+          {
+            "symbol": "L",
+            "label": "Notional principal",
+            "value": 100000000,
+            "unit": "dollars"
+          },
+          {
+            "symbol": "Rfloat",
+            "label": "Floating SOFR reset",
+            "value": 0.052,
+            "unit": "per year"
+          },
+          {
+            "symbol": "Rfix",
+            "label": "Fixed swap rate",
+            "value": 0.045,
+            "unit": "per year"
+          },
+          {
+            "symbol": "tau",
+            "label": "Accrual fraction",
+            "value": 0.5,
+            "unit": "years"
+          }
+        ],
+        "steps": [
+          {
+            "label": "Rate spread",
+            "expr": "Rfloat - Rfix",
+            "value": 0.007
+          },
+          {
+            "label": "Annualized differential",
+            "expr": "L * (Rfloat - Rfix)",
+            "value": 700000
+          },
+          {
+            "label": "Semi-annual net flow",
+            "expr": "L * (Rfloat - Rfix) * tau",
+            "value": 350000
+          }
+        ],
+        "result": {
+          "symbol": "NetFlow",
+          "label": "Net cash flow",
+          "value": 350000,
+          "unit": "dollars"
+        },
+        "rounding": 2
+      }
+    },
+    {
+      "id": "F11",
+      "category": "numerical_example",
+      "statement": "QSD structuring example: Company A (AAA) borrows fixed at 4.00% or floating at SOFR + 0.10% (10 bps); Company B (BBB) borrows fixed at 5.20% or floating at SOFR + 0.60% (60 bps). Fixed spread is 1.20% (120 bps) and floating spread is 0.50% (50 bps), giving QSD = 0.70% (70 bps). Via a swap dealer, A borrows 4.00% fixed, receives 4.10% fixed, and pays SOFR for net SOFR minus 0.10% (saving 0.20% or 20 bps); B borrows SOFR + 0.60%, receives SOFR, and pays 4.30% fixed for net 4.90% fixed (saving 0.30% or 30 bps); the dealer receives 4.30% and pays 4.10%, keeping 0.20% (20 bps).",
+      "citation": {
+        "chapter": "7",
+        "section": "7.3",
+        "page": "158"
+      },
+      "numbers": {
+        "inputs": [
+          {
+            "symbol": "FixedA",
+            "label": "AAA fixed borrowing rate",
+            "value": 4.0,
+            "unit": "percent"
+          },
+          {
+            "symbol": "FloatA",
+            "label": "AAA floating spread",
+            "value": 0.1,
+            "unit": "percent"
+          },
+          {
+            "symbol": "FixedB",
+            "label": "BBB fixed borrowing rate",
+            "value": 5.2,
+            "unit": "percent"
+          },
+          {
+            "symbol": "FloatB",
+            "label": "BBB floating spread",
+            "value": 0.6,
+            "unit": "percent"
+          }
+        ],
+        "steps": [
+          {
+            "label": "Fixed credit spread",
+            "expr": "FixedB - FixedA",
+            "value": 1.2
+          },
+          {
+            "label": "Floating credit spread",
+            "expr": "FloatB - FloatA",
+            "value": 0.5
+          },
+          {
+            "label": "Quality Spread Differential",
+            "expr": "(FixedB - FixedA) - (FloatB - FloatA)",
+            "value": 0.7
+          }
+        ],
+        "result": {
+          "symbol": "QSD",
+          "label": "Quality Spread Differential",
+          "value": 0.7,
+          "unit": "percent"
+        },
+        "rounding": 2
+      }
+    },
+    {
+      "id": "F12",
+      "category": "numerical_example",
+      "statement": "Interactive quiz scenario: a fixed-rate payer holds an active $50,000,000 notional swap. Before settlement, the floating bond leg equals $50,800,000 and the fixed bond leg equals $49,500,000. Thus Vswap = $50,800,000 - $49,500,000 = +$1,300,000 (distractors: -$1,300,000 reverses fixed payer sign, +$800,000 assumes fixed bond equals $50,000,000 par, +$500,000 assumes floating bond equals $50,000,000 par).",
+      "citation": {
+        "chapter": "7",
+        "section": "7.4",
+        "page": "163"
+      },
+      "numbers": {
+        "inputs": [
+          {
+            "symbol": "Bfloat",
+            "label": "Floating bond value",
+            "value": 50800000,
+            "unit": "dollars"
+          },
+          {
+            "symbol": "Bfix",
+            "label": "Fixed bond value",
+            "value": 49500000,
+            "unit": "dollars"
+          }
+        ],
+        "steps": [
+          {
+            "label": "Swap value Vswap",
+            "expr": "Bfloat - Bfix",
+            "value": 1300000
+          }
+        ],
+        "result": {
+          "symbol": "Vswap",
+          "label": "Swap value to fixed payer",
+          "value": 1300000,
+          "unit": "dollars"
+        },
+        "rounding": 2
       }
     }
   ],
   "realWorldProblem": {
     "actors": "Corporate treasurers, swap dealers at global investment banks, and institutional asset managers",
     "situation": "Transforming corporate debt cash flow profiles between fixed and floating liabilities and bootstrapping benchmark swap zero curves",
-    "failure": "Misunderstanding rollover refinancing risk or miscalculating mark-to-market swap values leads to catastrophic balance sheet default",
-    "invention": "Plain Vanilla Interest Rate Swap, Quality Spread Differential structuring, and Dual Bond / FRA valuation models",
+    "failure": "Misunderstanding rollover refinancing risk or miscalculating mark-to-market swap values causes unexpected funding spikes and balance-sheet losses",
+    "invention": "Plain Vanilla Interest Rate Swap, Quality Spread Differential structuring, ISDA netting, and Dual Bond / FRA valuation models",
     "factIds": [
       "F01",
       "F02",
@@ -97,7 +385,110 @@
       "F05",
       "F06",
       "F07",
-      "F08"
+      "F08",
+      "F09"
     ]
-  }
+  },
+  "terms": [
+    {
+      "term": "Interest Rate Swap",
+      "fullForm": "IRS",
+      "definition": "Bilateral OTC contract exchanging periodic fixed-for-floating interest payments on a notional principal without exchanging principal.",
+      "factId": "F01"
+    },
+    {
+      "term": "notional principal",
+      "definition": "Reference principal amount used solely to compute periodic swap payments without physical exchange.",
+      "factId": "F01"
+    },
+    {
+      "term": "over-the-counter",
+      "fullForm": "OTC",
+      "definition": "Private bilateral trading off centralized exchanges through dealer networks.",
+      "factId": "F01"
+    },
+    {
+      "term": "SOFR",
+      "fullForm": "Secured Overnight Financing Rate",
+      "definition": "Treasury-backed overnight risk-free benchmark rate referencing floating swap legs.",
+      "factId": "F01"
+    },
+    {
+      "term": "Fixed Rate Payer",
+      "definition": "Swap counterparty paying a constant fixed rate and receiving a floating benchmark rate.",
+      "factId": "F01"
+    },
+    {
+      "term": "Floating Rate Payer",
+      "definition": "Swap counterparty paying a variable benchmark rate and receiving a fixed swap rate.",
+      "factId": "F01"
+    },
+    {
+      "term": "Swap Dealer",
+      "definition": "Global financial intermediary entering offsetting bilateral swaps and earning a bid-ask spread.",
+      "factId": "F03"
+    },
+    {
+      "term": "bid-ask spread",
+      "definition": "Small basis-point fee charged by swap dealers between fixed rates paid and received.",
+      "factId": "F03"
+    },
+    {
+      "term": "Quality Spread Differential",
+      "fullForm": "QSD",
+      "definition": "Gap between fixed-rate credit spreads and floating-rate credit spreads across borrower ratings.",
+      "factId": "F04"
+    },
+    {
+      "term": "AAA",
+      "fullForm": "Triple-A",
+      "definition": "Highest institutional credit rating carrying minimal default risk and lowest borrowing rates.",
+      "factId": "F04"
+    },
+    {
+      "term": "BBB",
+      "fullForm": "Triple-B",
+      "definition": "Lower investment-grade credit rating paying noticeably higher fixed credit spreads.",
+      "factId": "F04"
+    },
+    {
+      "term": "rollover refinancing risk",
+      "definition": "Danger that short-term floating loans face wider spreads or non-renewal when credit weakens.",
+      "factId": "F05"
+    },
+    {
+      "term": "ISDA",
+      "fullForm": "International Swaps and Derivatives Association",
+      "definition": "Global trade body providing standardized Master Agreements and bilateral netting for OTC swaps.",
+      "factId": "F06"
+    },
+    {
+      "term": "bilateral netting",
+      "definition": "Offsetting mutual payment obligations and close-out values into one single net amount.",
+      "factId": "F06"
+    },
+    {
+      "term": "Forward Rate Agreement",
+      "fullForm": "FRA",
+      "definition": "Single-period forward interest rate contract used to value a swap as a strip of forward cash flows.",
+      "factId": "F08"
+    },
+    {
+      "term": "Par Swap Rate",
+      "definition": "Unique fixed coupon rate setting an initial swap's mark-to-market value to zero.",
+      "factId": "F09"
+    },
+    {
+      "term": "zero curve",
+      "definition": "Term structure of continuous zero-coupon interest rates bootstrapped from market par swaps.",
+      "factId": "F09"
+    }
+  ],
+  "dependencies": {
+    "earlier": [
+      "ch06/p2"
+    ],
+    "later": []
+  },
+  "quotes": []
 }

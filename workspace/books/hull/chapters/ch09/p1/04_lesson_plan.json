@@ -1,0 +1,289 @@
+{
+  "outcomes": [
+    "Explain why the 2007-2008 LIBOR-OIS spread shock forced trading desks to replace LIBOR with OIS discounting under ISDA CSAs.",
+    "Apply the Multi-Curve Framework to project floating coupons on tenor curves and discount all cash flows on one OIS zero curve.",
+    "Calculate single-period Credit Valuation Adjustment (CVA) from recovery rate, OIS discount factor, Expected Positive Exposure, and default probability.",
+    "Combine CVA, DVA, FVA, MVA, and KVA into holistic XVA pricing and identify the post-LIBOR RFR transition benchmarks."
+  ],
+  "coreConcepts": [
+    {
+      "conceptId": "K02",
+      "term": "OIS",
+      "stages": {
+        "intuition": {
+          "sceneIndex": 0,
+          "note": "Banks realized unsecured interbank rates carry default risk unsuitable for discounting"
+        },
+        "why": {
+          "sceneIndex": 1,
+          "note": "LIBOR-OIS spread leaped 36.4x from 10 basis points to 364 basis points in October 2008"
+        },
+        "what": {
+          "sceneIndex": 2,
+          "note": "ISDA CSA daily variation margin earns overnight interest, requiring OIS discounting"
+        },
+        "how": {
+          "sceneIndex": 3,
+          "note": "Multi-Curve Framework splits tenor coupon projection from continuous OIS discounting"
+        },
+        "workedExample": {
+          "sceneIndex": 5,
+          "note": "Using OIS discount factor 0.98 inside the $117,600 CVA calculation"
+        },
+        "guided": {
+          "sceneIndex": 8,
+          "note": "Guided XVA adjustment starting from $12.5M risk-free OIS swap value"
+        },
+        "independent": {
+          "sceneIndex": 9,
+          "note": "Independent quiz solving total XVA price from $8.0M OIS risk-free value"
+        },
+        "limitations": {
+          "sceneIndex": 7,
+          "note": "LIBOR manipulation forced global transition to SOFR, SONIA, ESTR, and TONA"
+        }
+      }
+    },
+    {
+      "conceptId": "K10",
+      "term": "CVA",
+      "stages": {
+        "intuition": {
+          "sceneIndex": 0,
+          "note": "Uncollateralized trades require explicit pricing of counterparty default and funding costs"
+        },
+        "why": {
+          "sceneIndex": 4,
+          "note": "Positive mark-to-market swap exposure is lost if a counterparty defaults"
+        },
+        "what": {
+          "sceneIndex": 4,
+          "note": "CVA equals (1 - R) summed over v * EPE * q across time intervals"
+        },
+        "how": {
+          "sceneIndex": 4,
+          "note": "Multiplying Loss Given Default, OIS discount factor, Expected Positive Exposure, and default probability"
+        },
+        "workedExample": {
+          "sceneIndex": 5,
+          "note": "Step-by-step $117,600 CVA from $10,000,000 EPE, 40% recovery, 0.98 discount, 2.0% default"
+        },
+        "guided": {
+          "sceneIndex": 8,
+          "note": "Guided 6-input XVA stack deducting $0.8M CVA alongside FVA, MVA, KVA and adding DVA"
+        },
+        "independent": {
+          "sceneIndex": 9,
+          "note": "Independent quiz subtracting $0.5M CVA inside $7.45M total XVA valuation"
+        },
+        "limitations": {
+          "sceneIndex": 6,
+          "note": "Own-default DVA accounting paradox and asymmetric FVA, MVA, KVA funding charges"
+        }
+      }
+    }
+  ],
+  "misconception": {
+    "myth": "A single LIBOR curve can consistently project future floating coupons and discount derivative cash flows.",
+    "reality": "Multi-Curve pricing projects floating cash flows on tenor-specific IBOR curves while discounting all cash flows on the OIS zero curve.",
+    "factIds": [
+      "F01",
+      "F05"
+    ],
+    "sceneIndex": 3
+  },
+  "predictionQuestions": [
+    {
+      "question": "Before computing the final CVA deduction from $10,000,000 exposure with 0.60 Loss Given Default, 0.98 OIS discount factor, and 2.0% default probability, will CVA exceed $120,000 or stay slightly below $120,000?",
+      "sceneIndex": 5,
+      "revealBeat": "s05b3"
+    }
+  ],
+  "causalChain": {
+    "condition": "Two banks trade an OTC swap governed by a standard ISDA Credit Support Annex.",
+    "action": "Counterparties post daily cash variation margin to cover mark-to-market gains and losses.",
+    "mechanism": "Posted cash collateral strictly earns the overnight central bank policy rate.",
+    "result": "Arbitrage-free valuation ties swap funding directly to the overnight rate rather than LIBOR.",
+    "consequence": "Desks must discount collateralized derivative cash flows using the OIS zero curve.",
+    "factIds": [
+      "F04"
+    ],
+    "sceneIndex": 2
+  },
+  "sceneOutline": [
+    {
+      "index": 0,
+      "purpose": "Problem-first hook introducing pre-2007 LIBOR risk, OIS discounting, and the Chapter 9 roadmap",
+      "concepts": [
+        "K01",
+        "K02"
+      ],
+      "factIds": [
+        "F01",
+        "F02",
+        "F04"
+      ]
+    },
+    {
+      "index": 1,
+      "purpose": "Stat counter showing the LIBOR-OIS spread jumping from 10 bps to 364 bps (36.4x) in October 2008",
+      "concepts": [
+        "K03",
+        "K04"
+      ],
+      "factIds": [
+        "F02",
+        "F03"
+      ]
+    },
+    {
+      "index": 2,
+      "purpose": "Causal chain proving why ISDA CSA daily variation margin makes OIS discounting mandatory",
+      "concepts": [
+        "K05",
+        "K06",
+        "K07"
+      ],
+      "factIds": [
+        "F04"
+      ]
+    },
+    {
+      "index": 3,
+      "purpose": "Misconception split contrasting the single-curve LIBOR trap with the Multi-Curve Framework",
+      "concepts": [
+        "K08",
+        "K09"
+      ],
+      "factIds": [
+        "F01",
+        "F05"
+      ]
+    },
+    {
+      "index": 4,
+      "purpose": "Formula breakdown of CVA = (1 - R) sum v(ti) EPE(ti) qi with LGD, discount factor, and exposure",
+      "concepts": [
+        "K10",
+        "K11",
+        "K12"
+      ],
+      "factIds": [
+        "F06"
+      ]
+    },
+    {
+      "index": 5,
+      "purpose": "Worked example computing $117,600 single-period CVA from $10,000,000 EPE with prediction prompt",
+      "concepts": [
+        "K10",
+        "K11",
+        "K12"
+      ],
+      "factIds": [
+        "F06",
+        "F11"
+      ]
+    },
+    {
+      "index": 6,
+      "purpose": "Progressive cards explaining DVA own-default paradox, FVA margin funding, and MVA, KVA, XVA",
+      "concepts": [
+        "K13",
+        "K14",
+        "K15",
+        "K16",
+        "K17",
+        "K18"
+      ],
+      "factIds": [
+        "F07"
+      ]
+    },
+    {
+      "index": 7,
+      "purpose": "Diagram flow tracing LIBOR manipulation to global RFR transition (SOFR, SONIA, ESTR, TONA) and ISDA fallbacks",
+      "concepts": [
+        "K05",
+        "K19",
+        "K20",
+        "K21",
+        "K22",
+        "K23"
+      ],
+      "factIds": [
+        "F08"
+      ]
+    },
+    {
+      "index": 8,
+      "purpose": "Guided table walkthrough of holistic XVA pricing turning $12.5M risk-free value into $11.55M",
+      "concepts": [
+        "K10",
+        "K13",
+        "K14",
+        "K16",
+        "K17",
+        "K18"
+      ],
+      "factIds": [
+        "F07",
+        "F09"
+      ]
+    },
+    {
+      "index": 9,
+      "purpose": "Interactive 3-beat quiz calculating $7.45M total XVA price from an $8.0M 3-year swap",
+      "concepts": [
+        "K02",
+        "K10",
+        "K18"
+      ],
+      "factIds": [
+        "F07",
+        "F10"
+      ]
+    },
+    {
+      "index": 10,
+      "purpose": "Technical panel synthesizing Chapter 9 and bridging forward to Chapter 10 Option Types, Positions & Contract Specifications",
+      "concepts": [
+        "K02",
+        "K09",
+        "K18",
+        "K19"
+      ],
+      "factIds": [
+        "F04",
+        "F05",
+        "F07",
+        "F08"
+      ]
+    },
+    {
+      "index": 11,
+      "purpose": "Fixed 6-beat summary thread codifying all 8 rules of OIS discounting, Multi-Curve pricing, XVA, and RFRs",
+      "concepts": [
+        "K01",
+        "K02",
+        "K06",
+        "K09",
+        "K10",
+        "K13",
+        "K14",
+        "K18",
+        "K19"
+      ],
+      "factIds": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08"
+      ]
+    }
+  ]
+}

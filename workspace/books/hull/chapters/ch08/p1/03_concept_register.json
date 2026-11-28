@@ -1,0 +1,283 @@
+{
+  "concepts": [
+    {
+      "id": "K01",
+      "term": "securitization",
+      "kind": "term",
+      "plainMeaning": "Pooling contractual loans into tradeable bonds sold to outside investors through an isolated holding entity.",
+      "roleHere": "Core mechanism transforming illiquid mortgages into capital-market securities.",
+      "connectsTo": "ABS",
+      "analogy": "Bundling thousands of individual home loans into one standardized bond supermarket.",
+      "depth": "L1",
+      "familiarity": "new",
+      "aliases": [
+        "securitized"
+      ],
+      "factIds": [
+        "F01"
+      ]
+    },
+    {
+      "id": "K02",
+      "term": "ABS",
+      "fullForm": "Asset-Backed Security",
+      "kind": "acronym",
+      "plainMeaning": "Tradeable bond backed by pooled mortgage or loan cash flows divided into priority tiers.",
+      "roleHere": "Primary securitized instrument built in Hull's 80-15-5 waterfall.",
+      "connectsTo": "SPV",
+      "analogy": "A multi-story bond building paid from monthly homeowner mortgage checks.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "Asset-Backed Security",
+        "Asset-Backed Securities"
+      ],
+      "factIds": [
+        "F01",
+        "F03"
+      ]
+    },
+    {
+      "id": "K03",
+      "term": "SPV",
+      "fullForm": "Special Purpose Vehicle",
+      "kind": "acronym",
+      "plainMeaning": "Bankruptcy-remote legal holding entity that buys the loans and issues securitized bonds.",
+      "roleHere": "Separates underlying mortgage collateral from the originating bank's balance sheet.",
+      "connectsTo": "ABS",
+      "analogy": "A locked legal vault holding loans safely apart from the originating bank.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "Special Purpose Vehicle"
+      ],
+      "factIds": [
+        "F01"
+      ]
+    },
+    {
+      "id": "K04",
+      "term": "originate-to-distribute",
+      "kind": "concept",
+      "plainMeaning": "Lending model where banks originate mortgages for fees and sell default risk off balance sheet.",
+      "roleHere": "Replaced originate-to-hold discipline and created moral hazard in subprime screening.",
+      "connectsTo": "NINJA",
+      "analogy": "Baking loaves for instant resale without tasting whether the flour is spoiled.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "Originate-to-Distribute",
+        "Originate-to-Hold"
+      ],
+      "factIds": [
+        "F02"
+      ]
+    },
+    {
+      "id": "K05",
+      "term": "NINJA",
+      "fullForm": "No Income, No Job, and No Assets",
+      "kind": "acronym",
+      "plainMeaning": "High-risk subprime mortgage issued to borrowers without verified income, employment, or assets.",
+      "roleHere": "Illustrates extreme underwriting decay during the pre-2007 teaser-rate boom.",
+      "connectsTo": "originate-to-distribute",
+      "analogy": "Approving a large loan solely on rising house prices rather than repayment capacity.",
+      "depth": "L1",
+      "familiarity": "new",
+      "aliases": [
+        "NINJA loan",
+        "NINJA loans",
+        "No Income, No Job, and No Assets"
+      ],
+      "factIds": [
+        "F02"
+      ]
+    },
+    {
+      "id": "K06",
+      "term": "tranche",
+      "kind": "term",
+      "plainMeaning": "Priority slice of a securitized loan pool with its own credit rating and loss seniority.",
+      "roleHere": "Separates safe senior cash flows from risky junior first-loss layers.",
+      "connectsTo": "subordination",
+      "analogy": "Stacked champagne glasses where cash pours from top down while defaults shatter from bottom up.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "tranches",
+        "tranching"
+      ],
+      "factIds": [
+        "F03",
+        "F04"
+      ]
+    },
+    {
+      "id": "K07",
+      "term": "subordination",
+      "kind": "concept",
+      "plainMeaning": "Junior buffer sitting underneath a senior slice to absorb early pool defaults first.",
+      "roleHere": "Sets the attachment point A protecting mezzanine and senior tranches.",
+      "connectsTo": "tranche",
+      "analogy": "A crumple zone at the front of a train absorbing impact before passengers feel a jolt.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "attachment point"
+      ],
+      "factIds": [
+        "F03",
+        "F04",
+        "F05"
+      ]
+    },
+    {
+      "id": "K08",
+      "term": "AAA",
+      "kind": "term",
+      "plainMeaning": "Top credit rating awarded to senior slices shielded by maximum junior subordination.",
+      "roleHere": "Explains why institutions treated senior ABS and CDO slices as nearly risk-free.",
+      "connectsTo": "BBB",
+      "analogy": "The penthouse floor shielded below by twenty-five percent of shock-absorbing floors.",
+      "depth": "L1",
+      "familiarity": "new",
+      "aliases": [
+        "Senior AAA",
+        "Triple-A"
+      ],
+      "factIds": [
+        "F03",
+        "F05",
+        "F06"
+      ]
+    },
+    {
+      "id": "K09",
+      "term": "BBB",
+      "kind": "term",
+      "plainMeaning": "Middle mezzanine investment-grade rating sitting just above the first-loss equity buffer.",
+      "roleHere": "Hard-to-sell 15% ABS layer that banks repackaged into ABS CDOs.",
+      "connectsTo": "CDO",
+      "analogy": "The middle floor whose safety depends entirely on a thin 5% basement cushion.",
+      "depth": "L1",
+      "familiarity": "new",
+      "aliases": [
+        "Mezzanine BBB",
+        "Triple-B"
+      ],
+      "factIds": [
+        "F03",
+        "F06",
+        "F07",
+        "F11"
+      ]
+    },
+    {
+      "id": "K10",
+      "term": "CDO",
+      "fullForm": "Collateralized Debt Obligation",
+      "kind": "acronym",
+      "plainMeaning": "Second-stage structured vehicle re-tranching mezzanine ABS slices into new senior and junior tiers.",
+      "roleHere": "Amplifies moderate 10% mortgage defaults into 11.1% losses on top-rated senior paper.",
+      "connectsTo": "BBB",
+      "analogy": "Slicing thin middle layers a second time and calling the top slice ultra-safe.",
+      "depth": "L3",
+      "familiarity": "new",
+      "aliases": [
+        "Collateralized Debt Obligation",
+        "ABS CDO",
+        "CDOs"
+      ],
+      "factIds": [
+        "F05",
+        "F06"
+      ]
+    },
+    {
+      "id": "K11",
+      "term": "Gaussian Copula",
+      "kind": "concept",
+      "plainMeaning": "Statistical correlation model linking default timing across mortgages with pairwise correlation.",
+      "roleHere": "Assumed 0.0 to 0.2 regional independence that collapsed when correlation neared 1.0.",
+      "connectsTo": "CDO",
+      "analogy": "Assuming rainy days in neighboring cities never strike during the same national storm.",
+      "depth": "L3",
+      "familiarity": "new",
+      "aliases": [
+        "copula"
+      ],
+      "factIds": [
+        "F08"
+      ]
+    },
+    {
+      "id": "K12",
+      "term": "ratings shopping",
+      "kind": "concept",
+      "plainMeaning": "Issuer practice of soliciting rival agencies under issuer-pays fees to secure generous AAA grades.",
+      "roleHere": "Explains why fragile CDO structures passed agency screening before 2007.",
+      "connectsTo": "OTC",
+      "analogy": "Hiring only the restaurant inspector who promises a five-star sticker.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "issuer-pays"
+      ],
+      "factIds": [
+        "F09"
+      ]
+    },
+    {
+      "id": "K13",
+      "term": "OTC",
+      "fullForm": "over-the-counter",
+      "kind": "acronym",
+      "plainMeaning": "Bilateral private off-exchange trading without public clearing visibility.",
+      "roleHere": "Hid counterparty CDO exposure and froze interbank repo markets in 2007 and 2008.",
+      "connectsTo": "Dodd-Frank Act",
+      "analogy": "Private side-room bets where no lender knows who holds hidden toxic IOUs.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "over-the-counter"
+      ],
+      "factIds": [
+        "F09",
+        "F10"
+      ]
+    },
+    {
+      "id": "K14",
+      "term": "Dodd-Frank Act",
+      "kind": "term",
+      "plainMeaning": "US post-crisis reform law requiring 5% risk retention, the Volcker Rule, and central clearing.",
+      "roleHere": "Rebuilds underwriting alignment and OTC transparency after 2008.",
+      "connectsTo": "Basel III",
+      "analogy": "Forcing chefs to eat five percent of every dish they serve to customers.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "Dodd-Frank",
+        "Volcker Rule"
+      ],
+      "factIds": [
+        "F10"
+      ]
+    },
+    {
+      "id": "K15",
+      "term": "Basel III",
+      "kind": "term",
+      "plainMeaning": "Global banking standard enforcing higher capital risk weights and liquidity buffers on structured debt.",
+      "roleHere": "Prevents banks from holding thin capital against correlated securitized tranches.",
+      "connectsTo": "Dodd-Frank Act",
+      "analogy": "Requiring wider storm drains and thicker cash reserves before another flood hits.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [],
+      "factIds": [
+        "F10"
+      ]
+    }
+  ]
+}

@@ -25,17 +25,47 @@
     },
     {
       "id": "F03",
-      "category": "market_rule",
+      "category": "numerical_example",
       "statement": "The LIBOR-OIS spread serves as a barometer of interbank credit and liquidity risk. In normal tranquil conditions it is 10 to 15 basis points; during the October 2008 Lehman collapse it spiked to 364 basis points.",
       "citation": {
         "chapter": "9",
         "section": "9.1",
         "page": "219"
+      },
+      "numbers": {
+        "inputs": [
+          {
+            "symbol": "NormalSpread",
+            "label": "Normal LIBOR-OIS spread",
+            "value": 10,
+            "unit": "basis points"
+          },
+          {
+            "symbol": "CrisisSpread",
+            "label": "October 2008 crisis spread",
+            "value": 364,
+            "unit": "basis points"
+          }
+        ],
+        "steps": [
+          {
+            "label": "Spread increase factor",
+            "expr": "364 / 10",
+            "value": 36.4
+          }
+        ],
+        "result": {
+          "symbol": "SpreadMultiple",
+          "label": "Crisis spread as multiple of normal",
+          "value": 36.4,
+          "unit": "times"
+        },
+        "rounding": 1
       }
     },
     {
       "id": "F04",
-      "category": "market_rule",
+      "category": "rule",
       "statement": "Under standard ISDA Credit Support Annexes (CSAs), derivative cash flows must be discounted at the interest rate paid on posted cash collateral, which is strictly the overnight rate, making OIS discounting mathematically mandatory.",
       "citation": {
         "chapter": "9",
@@ -45,7 +75,7 @@
     },
     {
       "id": "F05",
-      "category": "market_rule",
+      "category": "rule",
       "statement": "The Multi-Curve Framework decouples forward curve projections from discount curves: forward LIBOR/IBOR floating cash flows are projected using tenor-specific forward curves, but all cash flows are discounted back using the single continuous OIS zero curve.",
       "citation": {
         "chapter": "9",
@@ -56,11 +86,49 @@
     {
       "id": "F06",
       "category": "formula",
-      "statement": "Credit Valuation Adjustment: CVA = (1 - R) sum [ v(t_i) * EPE(t_i) * P(t_{i-1} < tau <= t_i) ], where R is recovery rate, v(t_i) is OIS discount factor, EPE is Expected Positive Exposure, and P is marginal default probability.",
+      "statement": "Credit Valuation Adjustment: CVA = (1 - R) sum [ v(ti) * EPE(ti) * qi ], where R is recovery rate, v(ti) is the OIS discount factor to time ti, EPE(ti) is Expected Positive Exposure at time ti, and qi is marginal default probability in interval i (between t(i-1) and ti).",
       "citation": {
         "chapter": "9",
         "section": "9.4",
         "page": "226"
+      },
+      "formula": {
+        "id": "f_cva",
+        "latex": "\\text{CVA} = (1 - R) \\sum_{i=1}^{N} v(t_i) \\cdot \\text{EPE}(t_i) \\cdot q_i",
+        "expression": "(1 - R) * v * EPE * q",
+        "solvesFor": "CVA",
+        "variables": [
+          {
+            "symbol": "CVA",
+            "latex": "\\text{CVA}",
+            "meaning": "Credit Valuation Adjustment deducted from risk-free value",
+            "unit": "dollars"
+          },
+          {
+            "symbol": "R",
+            "latex": "R",
+            "meaning": "Recovery rate on counterparty default",
+            "unit": "dimensionless"
+          },
+          {
+            "symbol": "v",
+            "latex": "v(t_i)",
+            "meaning": "OIS discount factor to time ti",
+            "unit": "dimensionless"
+          },
+          {
+            "symbol": "EPE",
+            "latex": "\\text{EPE}(t_i)",
+            "meaning": "Expected Positive Exposure at time ti",
+            "unit": "dollars"
+          },
+          {
+            "symbol": "q",
+            "latex": "q_i",
+            "meaning": "Marginal default probability in interval i",
+            "unit": "dimensionless"
+          }
+        ]
       }
     },
     {
@@ -71,17 +139,460 @@
         "chapter": "9",
         "section": "9.5",
         "page": "230"
+      },
+      "formula": {
+        "id": "f_xva",
+        "latex": "\\text{Price} = V_0 - \\text{CVA} + \\text{DVA} - \\text{FVA} - \\text{MVA} - \\text{KVA}",
+        "expression": "V0 - CVA + DVA - FVA - MVA - KVA",
+        "solvesFor": "Price",
+        "variables": [
+          {
+            "symbol": "Price",
+            "latex": "\\text{Price}",
+            "meaning": "Total derivative price including all valuation adjustments",
+            "unit": "dollars"
+          },
+          {
+            "symbol": "V0",
+            "latex": "V_0",
+            "meaning": "Risk-free derivative value",
+            "unit": "dollars"
+          },
+          {
+            "symbol": "CVA",
+            "latex": "\\text{CVA}",
+            "meaning": "Credit Valuation Adjustment for counterparty default",
+            "unit": "dollars"
+          },
+          {
+            "symbol": "DVA",
+            "latex": "\\text{DVA}",
+            "meaning": "Debit Valuation Adjustment for own default",
+            "unit": "dollars"
+          },
+          {
+            "symbol": "FVA",
+            "latex": "\\text{FVA}",
+            "meaning": "Funding Valuation Adjustment for uncollateralized funding cost",
+            "unit": "dollars"
+          },
+          {
+            "symbol": "MVA",
+            "latex": "\\text{MVA}",
+            "meaning": "Margin Valuation Adjustment for initial margin cost",
+            "unit": "dollars"
+          },
+          {
+            "symbol": "KVA",
+            "latex": "\\text{KVA}",
+            "meaning": "Capital Valuation Adjustment for regulatory capital cost",
+            "unit": "dollars"
+          }
+        ]
       }
     },
     {
       "id": "F08",
-      "category": "regulation",
-      "statement": "Following the LIBOR manipulation scandal and market illiquidity, global regulators mandated the transition to Nearly Risk-Free Rates (RFRs): SOFR for USD, SONIA for GBP, ESTR for EUR, and TONOR for JPY, utilizing ISDA fallback spreads.",
+      "category": "historical_event",
+      "statement": "Following the LIBOR manipulation scandal and market illiquidity, global regulators mandated the transition to Nearly Risk-Free Rates (RFRs): SOFR for USD, SONIA for GBP, ESTR for EUR, and TONA for JPY, utilizing ISDA fallback spreads.",
       "citation": {
         "chapter": "9",
         "section": "9.6",
         "page": "234"
       }
+    },
+    {
+      "id": "F09",
+      "category": "numerical_example",
+      "statement": "Active recall: A 5-year swap has risk-free value V0 = $12.5M, CVA = $0.8M, DVA = $0.3M, FVA = $0.2M, MVA = $0.1M, KVA = $0.15M. Total Price = $12.5M - $0.8M + $0.3M - $0.2M - $0.1M - $0.15M = $11.55M.",
+      "citation": {
+        "chapter": "9",
+        "section": "9.5",
+        "page": "230"
+      },
+      "numbers": {
+        "inputs": [
+          {
+            "symbol": "V0",
+            "label": "Risk-free derivative value",
+            "value": 12.5,
+            "unit": "million dollars"
+          },
+          {
+            "symbol": "CVA",
+            "label": "Credit Valuation Adjustment",
+            "value": 0.8,
+            "unit": "million dollars"
+          },
+          {
+            "symbol": "DVA",
+            "label": "Debit Valuation Adjustment",
+            "value": 0.3,
+            "unit": "million dollars"
+          },
+          {
+            "symbol": "FVA",
+            "label": "Funding Valuation Adjustment",
+            "value": 0.2,
+            "unit": "million dollars"
+          },
+          {
+            "symbol": "MVA",
+            "label": "Margin Valuation Adjustment",
+            "value": 0.1,
+            "unit": "million dollars"
+          },
+          {
+            "symbol": "KVA",
+            "label": "Capital Valuation Adjustment",
+            "value": 0.15,
+            "unit": "million dollars"
+          }
+        ],
+        "steps": [
+          {
+            "label": "Subtract CVA from risk-free value",
+            "expr": "12.5 - 0.8",
+            "value": 11.7
+          },
+          {
+            "label": "Add DVA credit for own default",
+            "expr": "11.7 + 0.3",
+            "value": 12
+          },
+          {
+            "label": "Subtract FVA funding cost",
+            "expr": "12 - 0.2",
+            "value": 11.8
+          },
+          {
+            "label": "Subtract MVA margin cost",
+            "expr": "11.8 - 0.1",
+            "value": 11.7
+          },
+          {
+            "label": "Subtract KVA capital cost",
+            "expr": "11.7 - 0.15",
+            "value": 11.55
+          }
+        ],
+        "result": {
+          "symbol": "Price",
+          "label": "Total derivative price with XVA",
+          "value": 11.55,
+          "unit": "million dollars"
+        },
+        "rounding": 2
+      }
+    },
+    {
+      "id": "F10",
+      "category": "numerical_example",
+      "statement": "Independent quiz: A 3-year swap has V0 = $8.0M, CVA = $0.5M, DVA = $0.2M, FVA = $0.1M, MVA = $0.05M, KVA = $0.1M. Total Price = $8.0M - $0.5M + $0.2M - $0.1M - $0.05M - $0.1M = $7.45M. Distractors: $7.50M omits MVA, $7.95M omits CVA, $8.45M adds CVA instead of subtracting.",
+      "citation": {
+        "chapter": "9",
+        "section": "9.5",
+        "page": "230"
+      },
+      "numbers": {
+        "inputs": [
+          {
+            "symbol": "V0",
+            "label": "Risk-free value",
+            "value": 8.0,
+            "unit": "million dollars"
+          },
+          {
+            "symbol": "CVA",
+            "label": "CVA",
+            "value": 0.5,
+            "unit": "million dollars"
+          },
+          {
+            "symbol": "DVA",
+            "label": "DVA",
+            "value": 0.2,
+            "unit": "million dollars"
+          },
+          {
+            "symbol": "FVA",
+            "label": "FVA",
+            "value": 0.1,
+            "unit": "million dollars"
+          },
+          {
+            "symbol": "MVA",
+            "label": "MVA",
+            "value": 0.05,
+            "unit": "million dollars"
+          },
+          {
+            "symbol": "KVA",
+            "label": "KVA",
+            "value": 0.1,
+            "unit": "million dollars"
+          }
+        ],
+        "steps": [
+          {
+            "label": "Subtract CVA",
+            "expr": "8.0 - 0.5",
+            "value": 7.5
+          },
+          {
+            "label": "Add DVA",
+            "expr": "7.5 + 0.2",
+            "value": 7.7
+          },
+          {
+            "label": "Subtract FVA",
+            "expr": "7.7 - 0.1",
+            "value": 7.6
+          },
+          {
+            "label": "Subtract MVA",
+            "expr": "7.6 - 0.05",
+            "value": 7.55
+          },
+          {
+            "label": "Subtract KVA",
+            "expr": "7.55 - 0.1",
+            "value": 7.45
+          }
+        ],
+        "result": {
+          "symbol": "Price",
+          "label": "Total XVA-adjusted price",
+          "value": 7.45,
+          "unit": "million dollars"
+        },
+        "rounding": 2
+      }
+    },
+    {
+      "id": "F11",
+      "category": "numerical_example",
+      "statement": "Worked example (single-period CVA): An uncollateralized swap has 1-year Expected Positive Exposure EPE = $10,000,000, counterparty recovery rate R = 40% (0.40, so Loss Given Default LGD = 1 - R = 0.60), 1-year OIS discount factor v = 0.98, and marginal default probability q = 2.0% (0.02). Discounted expected exposure is 0.98 * $10,000,000 * 0.02 = $196,000, and CVA = 0.60 * $196,000 = $117,600.",
+      "citation": {
+        "chapter": "9",
+        "section": "9.4",
+        "page": "226"
+      },
+      "numbers": {
+        "inputs": [
+          {
+            "symbol": "EPE",
+            "label": "Expected Positive Exposure",
+            "value": 10000000,
+            "unit": "dollars"
+          },
+          {
+            "symbol": "R",
+            "label": "Recovery rate",
+            "value": 0.4,
+            "unit": "dimensionless"
+          },
+          {
+            "symbol": "v",
+            "label": "OIS discount factor",
+            "value": 0.98,
+            "unit": "dimensionless"
+          },
+          {
+            "symbol": "q",
+            "label": "Marginal default probability",
+            "value": 0.02,
+            "unit": "dimensionless"
+          }
+        ],
+        "steps": [
+          {
+            "label": "Loss Given Default (1 - R)",
+            "expr": "1 - R",
+            "value": 0.6
+          },
+          {
+            "label": "Discounted expected exposure (v * EPE * q)",
+            "expr": "v * EPE * q",
+            "value": 196000
+          },
+          {
+            "label": "Credit Valuation Adjustment ((1 - R) * v * EPE * q)",
+            "expr": "(1 - R) * v * EPE * q",
+            "value": 117600
+          }
+        ],
+        "result": {
+          "symbol": "CVA",
+          "label": "Credit Valuation Adjustment",
+          "value": 117600,
+          "unit": "dollars"
+        },
+        "rounding": 0
+      }
     }
-  ]
+  ],
+  "realWorldProblem": {
+    "actors": "Derivatives trading desks, risk managers, regulators, and quantitative analysts at global banks",
+    "situation": "Pricing and risk-managing OTC derivatives portfolios when LIBOR is no longer a reliable risk-free rate",
+    "failure": "Using LIBOR as risk-free discount rate misprices collateralized swaps and ignores counterparty credit, funding, and capital costs worth billions in aggregate XVA",
+    "invention": "OIS discounting under CSA, Multi-Curve Framework separating projection from discounting, and XVA stack (CVA, DVA, FVA, MVA, KVA) for holistic derivative pricing",
+    "factIds": [
+      "F01",
+      "F02",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08"
+    ]
+  },
+  "terms": [
+    {
+      "term": "LIBOR",
+      "fullForm": "London Interbank Offered Rate",
+      "definition": "Unsecured interbank borrowing rate formerly used as the benchmark risk-free proxy for derivatives discounting.",
+      "factId": "F01"
+    },
+    {
+      "term": "Overnight Indexed Swap",
+      "fullForm": "OIS",
+      "definition": "Swap exchanging a fixed rate for the geometric average of overnight central bank reference rates.",
+      "factId": "F02"
+    },
+    {
+      "term": "LIBOR-OIS spread",
+      "definition": "Difference between LIBOR and OIS rates, measuring interbank credit and liquidity stress.",
+      "factId": "F03"
+    },
+    {
+      "term": "ISDA",
+      "fullForm": "International Swaps and Derivatives Association",
+      "definition": "Global trade body establishing standard legal master agreements and collateral protocols for over-the-counter derivatives.",
+      "factId": "F04"
+    },
+    {
+      "term": "CSA",
+      "fullForm": "Credit Support Annex",
+      "definition": "Legal annex to an ISDA master agreement governing daily cash collateral transfers and overnight interest paid on posted margin.",
+      "factId": "F04"
+    },
+    {
+      "term": "IBOR",
+      "fullForm": "Interbank Offered Rate",
+      "definition": "Family of unsecured interbank benchmark rates across major currencies used to project floating swap coupons.",
+      "factId": "F05"
+    },
+    {
+      "term": "Multi-Curve Framework",
+      "definition": "Methodology using tenor-specific forward curves for projection and a single OIS curve for discounting.",
+      "factId": "F05"
+    },
+    {
+      "term": "Credit Valuation Adjustment",
+      "fullForm": "CVA",
+      "definition": "Reduction in derivative value reflecting expected loss from counterparty default risk.",
+      "factId": "F06"
+    },
+    {
+      "term": "Expected Positive Exposure",
+      "fullForm": "EPE",
+      "definition": "Probability-weighted average positive mark-to-market value a counterparty owes if it defaults at a future date.",
+      "factId": "F06"
+    },
+    {
+      "term": "Loss Given Default",
+      "fullForm": "LGD",
+      "definition": "Fraction of exposure lost when a counterparty defaults, equal to one minus the recovery rate.",
+      "factId": "F11"
+    },
+    {
+      "term": "Debit Valuation Adjustment",
+      "fullForm": "DVA",
+      "definition": "Value increase reflecting the institution's own default probability on its derivative liabilities.",
+      "factId": "F07"
+    },
+    {
+      "term": "Funding Valuation Adjustment",
+      "fullForm": "FVA",
+      "definition": "Cost of funding uncollateralized derivative positions and variation margin above the risk-free overnight rate.",
+      "factId": "F07"
+    },
+    {
+      "term": "Margin Valuation Adjustment",
+      "fullForm": "MVA",
+      "definition": "Lifetime funding cost of posting initial margin over the life of a derivative.",
+      "factId": "F07"
+    },
+    {
+      "term": "Capital Valuation Adjustment",
+      "fullForm": "KVA",
+      "definition": "Cost of holding regulatory capital required against derivative counterparty and market risk.",
+      "factId": "F07"
+    },
+    {
+      "term": "Valuation Adjustments",
+      "fullForm": "XVA",
+      "definition": "Umbrella term for credit, debit, funding, margin, and capital valuation adjustments added to risk-free derivative value.",
+      "factId": "F07"
+    },
+    {
+      "term": "Risk-Free Rate",
+      "fullForm": "RFR",
+      "definition": "Nearly risk-free overnight benchmark rate selected by regulators to replace LIBOR.",
+      "factId": "F08"
+    },
+    {
+      "term": "SOFR",
+      "fullForm": "Secured Overnight Financing Rate",
+      "definition": "US dollar nearly risk-free rate based on overnight Treasury repo transactions, replacing LIBOR.",
+      "factId": "F08"
+    },
+    {
+      "term": "SONIA",
+      "fullForm": "Sterling Overnight Index Average",
+      "definition": "British pound overnight nearly risk-free interest rate benchmark administered by the Bank of England.",
+      "factId": "F08"
+    },
+    {
+      "term": "ESTR",
+      "fullForm": "Euro Short-Term Rate",
+      "definition": "Euro overnight nearly risk-free interest rate benchmark published by the European Central Bank.",
+      "factId": "F08"
+    },
+    {
+      "term": "TONA",
+      "fullForm": "Tokyo Overnight Average Rate",
+      "definition": "Japanese yen overnight nearly risk-free interest rate benchmark published by the Bank of Japan.",
+      "factId": "F08"
+    },
+    {
+      "term": "OTC",
+      "fullForm": "over-the-counter",
+      "definition": "Bilateral private off-exchange derivatives trading between institutions without a central exchange.",
+      "factId": "F04"
+    },
+    {
+      "term": "variation margin",
+      "definition": "Daily cash collateral transferred between counterparties to cover mark-to-market value changes.",
+      "factId": "F04"
+    },
+    {
+      "term": "initial margin",
+      "definition": "Upfront collateral buffer posted to protect against potential future exposure before a defaulting counterparty is replaced.",
+      "factId": "F07"
+    },
+    {
+      "term": "basis points",
+      "definition": "Hundredths of one percent, where 100 basis points equals one percentage point.",
+      "factId": "F03"
+    }
+  ],
+  "dependencies": {
+    "earlier": [
+      "ch08/p1"
+    ],
+    "later": []
+  },
+  "quotes": []
 }

@@ -1,0 +1,279 @@
+{
+  "outcomes": [
+    "Trace how securitization via SPVs shifted banks from Originate-to-Hold to Originate-to-Distribute.",
+    "Compute single-tranche ABS and two-stage ABS CDO losses across Senior AAA, Mezzanine BBB, and Equity layers.",
+    "Diagnose how Gaussian Copula correlation breakdown, ratings shopping, and OTC opacity triggered the 2007-2008 freeze.",
+    "Connect post-crisis Dodd-Frank 5% risk retention and Basel III rules to structural derivatives reform."
+  ],
+  "coreConcepts": [
+    {
+      "conceptId": "K06",
+      "term": "tranche",
+      "stages": {
+        "intuition": {
+          "sceneIndex": 0,
+          "note": "Layered bond structures turned risky mortgages into high-rated paper"
+        },
+        "why": {
+          "sceneIndex": 1,
+          "note": "Originate-to-distribute shifted risk off bank balance sheets into ABS tranches"
+        },
+        "what": {
+          "sceneIndex": 2,
+          "note": "80% Senior AAA, 15% Mezzanine BBB, and 5% Equity waterfall"
+        },
+        "how": {
+          "sceneIndex": 4,
+          "note": "Ltranche = min(100, max(0, (Lp - A) / T * 100))"
+        },
+        "workedExample": {
+          "sceneIndex": 5,
+          "note": "10% pool loss -> 33.3% BBB loss -> 11.1% CDO Senior AAA loss"
+        },
+        "guided": {
+          "sceneIndex": 8,
+          "note": "Comparing 7% pool loss (13.3% BBB) against 10% pool loss (33.3% BBB)"
+        },
+        "independent": {
+          "sceneIndex": 9,
+          "note": "Quiz solving 8% pool loss on 80-15-5 ABS -> 20.0% BBB loss"
+        },
+        "limitations": {
+          "sceneIndex": 6,
+          "note": "Correlation spike toward 1.0 wipes out assumed diversification"
+        }
+      }
+    },
+    {
+      "conceptId": "K10",
+      "term": "CDO",
+      "stages": {
+        "intuition": {
+          "sceneIndex": 3,
+          "note": "Banks re-tranched hard-to-sell 15% BBB slices into fresh AAA securities"
+        },
+        "why": {
+          "sceneIndex": 3,
+          "note": "Demand for top-rated yield drove two-stage securitization"
+        },
+        "what": {
+          "sceneIndex": 3,
+          "note": "ABS CDO structure: 75% AAA, 20% Mezzanine, 5% Equity (25% buffer)"
+        },
+        "how": {
+          "sceneIndex": 4,
+          "note": "Applying single-tranche loss formula sequentially across two waterfalls"
+        },
+        "workedExample": {
+          "sceneIndex": 5,
+          "note": "10% pool loss breaches 25% CDO buffer by 8.3% -> 11.1% AAA CDO loss"
+        },
+        "guided": {
+          "sceneIndex": 8,
+          "note": "Contrasting 0% AAA CDO loss at 7% pool defaults vs 11.1% at 10%"
+        },
+        "independent": {
+          "sceneIndex": 9,
+          "note": "Independent ABS waterfall loss calculation on 8% pool defaults"
+        },
+        "limitations": {
+          "sceneIndex": 6,
+          "note": "Thin effective mortgage subordination explodes once defaults correlate"
+        }
+      }
+    }
+  ],
+  "misconception": {
+    "myth": "A Senior AAA CDO tranche carries virtually zero default risk because historical mortgage correlations sit near 0.0 to 0.2.",
+    "reality": "During nationwide housing busts, correlation spikes toward 1.0 and re-tranching turns a 10% mortgage loss into an 11.1% loss on AAA CDO paper.",
+    "factIds": [
+      "F06",
+      "F08"
+    ],
+    "sceneIndex": 6
+  },
+  "predictionQuestions": [
+    {
+      "question": "If the ABS Mezzanine BBB tranche loses 33.3% and CDO subordination is 25%, does the CDO Senior AAA tranche take 0% loss, a partial loss, or a full wipeout?",
+      "sceneIndex": 5,
+      "revealBeat": "s05b3"
+    }
+  ],
+  "causalChain": {
+    "condition": "Banks hold unsold 15% Mezzanine BBB tranches created inside baseline ABS pools.",
+    "action": "Desks pool those BBB slices into an ABS CDO with 75% AAA, 20% Mezzanine, and 5% Equity.",
+    "mechanism": "Nationwide subprime defaults push BBB losses to 33.3%, breaching the 25% CDO buffer.",
+    "result": "Excess 8.3% loss strikes the 75% AAA CDO layer directly for an 11.1% principal loss.",
+    "consequence": "Supposedly safe AAA CDO holdings trigger systemic write-downs across global banks.",
+    "factIds": [
+      "F03",
+      "F06"
+    ],
+    "sceneIndex": 3
+  },
+  "sceneOutline": [
+    {
+      "index": 0,
+      "purpose": "Problem-first hook on 2007 subprime crisis, securitization, ABS, and SPV",
+      "concepts": [
+        "K01",
+        "K02",
+        "K03"
+      ],
+      "factIds": [
+        "F01",
+        "F02"
+      ]
+    },
+    {
+      "index": 1,
+      "purpose": "Tug-of-war contrasting Originate-to-Hold discipline vs Originate-to-Distribute NINJA hazard",
+      "concepts": [
+        "K04",
+        "K05"
+      ],
+      "factIds": [
+        "F02"
+      ]
+    },
+    {
+      "index": 2,
+      "purpose": "Progressive cards detailing the 80% Senior AAA, 15% Mezzanine BBB, and 5% Equity ABS waterfall",
+      "concepts": [
+        "K06",
+        "K07",
+        "K08",
+        "K09"
+      ],
+      "factIds": [
+        "F03"
+      ]
+    },
+    {
+      "index": 3,
+      "purpose": "Causal chain showing how re-tranching BBB slices into ABS CDOs transmits defaults to AAA",
+      "concepts": [
+        "K09",
+        "K10"
+      ],
+      "factIds": [
+        "F03",
+        "F06"
+      ]
+    },
+    {
+      "index": 4,
+      "purpose": "Formula breakdown of Single-Tranche Loss Ltranche = min(100, max(0, (Lp - A) / T * 100))",
+      "concepts": [
+        "K06",
+        "K07"
+      ],
+      "factIds": [
+        "F04"
+      ]
+    },
+    {
+      "index": 5,
+      "purpose": "Worked example computing two-stage CDO Senior AAA loss of 11.1% from 10% pool defaults",
+      "concepts": [
+        "K08",
+        "K10"
+      ],
+      "factIds": [
+        "F05",
+        "F06"
+      ]
+    },
+    {
+      "index": 6,
+      "purpose": "Misconception split contrasting 0.0-0.2 Gaussian Copula illusion vs correlation 1.0 bust",
+      "concepts": [
+        "K08",
+        "K11"
+      ],
+      "factIds": [
+        "F08"
+      ]
+    },
+    {
+      "index": 7,
+      "purpose": "Diagram flow tracing issuer-pays ratings shopping and OTC opacity to the 2007-2008 repo freeze",
+      "concepts": [
+        "K12",
+        "K13"
+      ],
+      "factIds": [
+        "F09"
+      ]
+    },
+    {
+      "index": 8,
+      "purpose": "Guided table comparison (7% vs 10% loss scenarios) plus Dodd-Frank and Basel III reforms",
+      "concepts": [
+        "K09",
+        "K10",
+        "K14",
+        "K15"
+      ],
+      "factIds": [
+        "F06",
+        "F07",
+        "F10"
+      ]
+    },
+    {
+      "index": 9,
+      "purpose": "Interactive 3-beat quiz calculating Mezzanine BBB loss from an 8% mortgage pool loss",
+      "concepts": [
+        "K06",
+        "K09"
+      ],
+      "factIds": [
+        "F03",
+        "F04",
+        "F11"
+      ]
+    },
+    {
+      "index": 10,
+      "purpose": "Synthesis panel and forward bridge to Chapter 9 OIS Discounting, CVA, DVA, and FVA",
+      "concepts": [
+        "K01",
+        "K11",
+        "K13",
+        "K14",
+        "K15"
+      ],
+      "factIds": [
+        "F01",
+        "F08",
+        "F09",
+        "F10"
+      ]
+    },
+    {
+      "index": 11,
+      "purpose": "Fixed 6-beat summary thread codifying all 8 rules of securitization and subprime mechanics",
+      "concepts": [
+        "K01",
+        "K04",
+        "K06",
+        "K10",
+        "K11",
+        "K12",
+        "K13",
+        "K14",
+        "K15"
+      ],
+      "factIds": [
+        "F01",
+        "F02",
+        "F03",
+        "F06",
+        "F08",
+        "F09",
+        "F10"
+      ]
+    }
+  ]
+}

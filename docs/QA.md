@@ -45,14 +45,26 @@ OpenLectern enforces an uncompromising release gate before any video can be pack
 - **R-08**: Quiz animation validation: options visible during pause; single answer highlighted on reveal.
 
 ### L6 - Expert Instructional Review
-- Evaluates full contact sheet and narration on 6 axes (1 to 5):
-  - Accuracy
-  - Clarity
-  - Vividness
-  - Narration-visual sync
-  - Visual quality
-  - Freshness (absence of boilerplate)
-- All scores must be >= 4 for release.
+
+This layer is governed by [docs/standards/INSTRUCTIONAL_METHODOLOGY.md](docs/standards/INSTRUCTIONAL_METHODOLOGY.md) Section 8.
+
+The reviewer evaluates:
+
+**Part A — Production quality axes (1 to 5, all must be ≥ 4):**
+- Accuracy (every claim, number, and formula matches source facts)
+- Clarity (a beginner follows every step without external help)
+- Vividness (concrete scenes, fresh analogies, genuine tension)
+- Narration-visual sync (each visual shows what is being said at that moment)
+- Visual quality (legible, uncluttered, nothing overflows, consistent theme)
+- Freshness (no stale or generic content, nothing inherited from another lesson)
+
+**Part B — Instructional quality audit (nine techniques, scored /18):**
+Each of the nine techniques is scored 0 (missing), 1 (partial), or 2 (proper). Specific beat IDs must be cited as evidence for each score. See INSTRUCTIONAL_METHODOLOGY.md Section 8 for the full rubric and scoring thresholds.
+
+**Part C — Mandatory rejection conditions:**
+Eight conditions trigger an automatic BLOCKER regardless of Part A scores. See INSTRUCTIONAL_METHODOLOGY.md Section 8 and the `review.md` task prompt.
+
+A lesson that passes all L1–L5 technical checks but scores below 13/18 on the instructional audit, or triggers any Part C rejection condition, **must be returned for revision** before release.
 
 ## Severity Policy
 

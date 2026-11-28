@@ -6,7 +6,7 @@
     {
       "id": "F01",
       "category": "definition",
-      "statement": "Securitization is the pooling of contractual debt obligations—such as residential mortgages or auto loans—into marketable Asset-Backed Securities (ABS) sold via an offshore Special Purpose Vehicle (SPV) to institutional investors.",
+      "statement": "Securitization is the pooling of contractual debt obligations such as residential mortgages or auto loans into marketable Asset-Backed Security (ABS) bonds issued through a bankruptcy-remote Special Purpose Vehicle (SPV) to global investors.",
       "citation": {
         "chapter": "8",
         "section": "8.1",
@@ -15,8 +15,8 @@
     },
     {
       "id": "F02",
-      "category": "market_rule",
-      "statement": "The transition from Originate-to-Hold to Originate-to-Distribute separated loan origination from default risk, eliminating bank incentives to enforce strict underwriting discipline and fueling subprime NINJA lending.",
+      "category": "claim",
+      "statement": "Shifting from Originate-to-Hold (100% risk retention and 20% down-payment discipline) to Originate-to-Distribute transferred default risk away from banks, fueling subprime NINJA (No Income, No Job, and No Assets) loans with 2% to 3% teaser rates before the 2007 housing bust.",
       "citation": {
         "chapter": "8",
         "section": "8.1",
@@ -25,8 +25,8 @@
     },
     {
       "id": "F03",
-      "category": "market_rule",
-      "statement": "Tranching waterfall: In Hull's canonical baseline ABS model, a mortgage pool is carved into an 80% Senior AAA tranche, a 15% Mezzanine BBB tranche, and a 5% Equity tranche. Cash flows cascade top-down, but credit default losses burn strictly bottom-up.",
+      "category": "rule",
+      "statement": "ABS tranching waterfall: Hull's baseline ABS splits a mortgage pool into 80% Senior AAA, 15% Mezzanine BBB, and 5% Equity tranches. Interest cash flows cascade top-down, whereas credit default losses burn bottom-up: 0% to 5% hits Equity, 5% to 20% hits Mezzanine, and above 20% hits Senior AAA (0% loss below 20% pool default).",
       "citation": {
         "chapter": "8",
         "section": "8.2",
@@ -36,52 +36,407 @@
     {
       "id": "F04",
       "category": "formula",
-      "statement": "ABS CDO Tranche Loss: An ABS CDO re-tranches BBB mezzanine tranches into 75% AAA, 20% Mezzanine, and 5% Equity. A 10% underlying mortgage loss causes a 33.3% loss on the BBB tranches (5% absorbed by Equity, remaining 5% / 15% = 33.3%). Because CDO subordination is 25%, the 33.3% loss entirely wipes out the AAA CDO tranche.",
+      "statement": "Single-Tranche Loss Formula: For a tranche with attachment subordination A and thickness T, percentage tranche loss under pool default loss Lp equals min(100, max(0, (Lp - A) / T * 100)).",
       "citation": {
         "chapter": "8",
-        "section": "8.3",
-        "page": "203"
+        "section": "8.2",
+        "page": "200"
+      },
+      "formula": {
+        "id": "f_tranche_loss",
+        "latex": "L_{\\text{tranche}} = \\min\\left(100, \\max\\left(0, \\frac{L_p - A}{T} \\times 100\\right)\\right)",
+        "expression": "min(100, max(0, (Lp - A) / T * 100))",
+        "solvesFor": "Ltranche",
+        "variables": [
+          {
+            "symbol": "Ltranche",
+            "latex": "L_{\\text{tranche}}",
+            "meaning": "Percentage loss suffered by the tranche",
+            "unit": "percent"
+          },
+          {
+            "symbol": "Lp",
+            "latex": "L_p",
+            "meaning": "Underlying pool cumulative default loss",
+            "unit": "percent"
+          },
+          {
+            "symbol": "A",
+            "latex": "A",
+            "meaning": "Subordination attachment point below tranche",
+            "unit": "percent"
+          },
+          {
+            "symbol": "T",
+            "latex": "T",
+            "meaning": "Tranche thickness",
+            "unit": "percent"
+          }
+        ]
       }
     },
     {
       "id": "F05",
-      "category": "market_rule",
-      "statement": "Gaussian Copula models assumed pairwise correlation of 0.0 to 0.2 across geographic housing markets based on historical data. During the nationwide housing downturn, defaults became systemic and correlations spiked toward 1.0, destroying assumed diversification.",
+      "category": "formula",
+      "statement": "Two-Stage ABS CDO Senior AAA Loss Formula: Re-tranching ABS Mezzanine BBB tranches into an ABS CDO with subordination Scdo and Senior AAA thickness Acdo yields LAAA = min(100, max(0, (min(100, max(0, (Lp - Eabs) / Mabs * 100)) - Scdo) / Acdo * 100)).",
       "citation": {
         "chapter": "8",
-        "section": "8.4",
-        "page": "206"
+        "section": "8.2",
+        "page": "203"
+      },
+      "formula": {
+        "id": "f_cdo_aaa_loss",
+        "latex": "L_{\\text{AAA}} = \\min\\left(100, \\max\\left(0, \\frac{\\min\\left(100, \\max\\left(0, \\frac{L_p - E_{\\text{abs}}}{M_{\\text{abs}}} \\times 100\\right)\\right) - S_{\\text{cdo}}}{A_{\\text{cdo}}} \\times 100\\right)\\right)",
+        "expression": "min(100, max(0, (min(100, max(0, (Lp - Eabs) / Mabs * 100)) - Scdo) / Acdo * 100))",
+        "solvesFor": "LAAA",
+        "variables": [
+          {
+            "symbol": "LAAA",
+            "latex": "L_{\\text{AAA}}",
+            "meaning": "Percentage loss suffered by the CDO Senior AAA tranche",
+            "unit": "percent"
+          },
+          {
+            "symbol": "Lp",
+            "latex": "L_p",
+            "meaning": "Underlying mortgage pool cumulative default loss",
+            "unit": "percent"
+          },
+          {
+            "symbol": "Eabs",
+            "latex": "E_{\\text{abs}}",
+            "meaning": "ABS Equity tranche thickness",
+            "unit": "percent"
+          },
+          {
+            "symbol": "Mabs",
+            "latex": "M_{\\text{abs}}",
+            "meaning": "ABS Mezzanine BBB tranche thickness",
+            "unit": "percent"
+          },
+          {
+            "symbol": "Scdo",
+            "latex": "S_{\\text{cdo}}",
+            "meaning": "CDO subordination below Senior AAA",
+            "unit": "percent"
+          },
+          {
+            "symbol": "Acdo",
+            "latex": "A_{\\text{cdo}}",
+            "meaning": "CDO Senior AAA tranche thickness",
+            "unit": "percent"
+          }
+        ]
       }
     },
     {
       "id": "F06",
-      "category": "market_rule",
-      "statement": "The issuer-pays compensation model created perverse incentives for credit rating agencies (Moody's, S&P, Fitch) to award AAA ratings to fragile structured CDOs to prevent investment banks from fee-shopping across competitors.",
+      "category": "numerical_example",
+      "statement": "Worked example (10% pool loss -> 11.1% CDO AAA loss): An ABS CDO re-tranches 15% BBB mezzanine slices into 75% AAA, 20% Mezzanine, and 5% Equity (25% total CDO subordination). A 10% underlying mortgage pool loss wipes the 5% ABS Equity tranche, hits the 15% BBB tranche for 33.3% loss (5 / 15 * 100), breaches the 25% CDO buffer by 8.3% excess, and inflicts an 11.1% loss (8.33 / 75 * 100) on the CDO Senior AAA tranche rather than a 100% wipeout.",
       "citation": {
         "chapter": "8",
-        "section": "8.5",
-        "page": "208"
+        "section": "8.2",
+        "page": "203"
+      },
+      "numbers": {
+        "inputs": [
+          {
+            "symbol": "Lp",
+            "label": "Mortgage pool default loss",
+            "value": 10,
+            "unit": "percent"
+          },
+          {
+            "symbol": "Eabs",
+            "label": "ABS Equity thickness",
+            "value": 5,
+            "unit": "percent"
+          },
+          {
+            "symbol": "Mabs",
+            "label": "ABS Mezzanine BBB thickness",
+            "value": 15,
+            "unit": "percent"
+          },
+          {
+            "symbol": "Scdo",
+            "label": "CDO subordination cushion",
+            "value": 25,
+            "unit": "percent"
+          },
+          {
+            "symbol": "Acdo",
+            "label": "CDO Senior AAA thickness",
+            "value": 75,
+            "unit": "percent"
+          }
+        ],
+        "steps": [
+          {
+            "label": "Pool loss past ABS Equity",
+            "expr": "Lp - Eabs",
+            "value": 5
+          },
+          {
+            "label": "ABS Mezzanine BBB loss rate",
+            "expr": "(Lp - Eabs) / Mabs * 100",
+            "value": 33.3
+          },
+          {
+            "label": "Excess past 25% CDO buffer",
+            "expr": "((Lp - Eabs) / Mabs * 100) - Scdo",
+            "value": 8.3
+          },
+          {
+            "label": "CDO Senior AAA loss rate",
+            "expr": "min(100, max(0, (min(100, max(0, (Lp - Eabs) / Mabs * 100)) - Scdo) / Acdo * 100))",
+            "value": 11.1
+          }
+        ],
+        "result": {
+          "symbol": "LAAA",
+          "label": "CDO Senior AAA tranche loss",
+          "value": 11.1,
+          "unit": "percent"
+        },
+        "rounding": 1
       }
     },
     {
       "id": "F07",
-      "category": "market_rule",
-      "statement": "The 2007-2008 liquidity run resulted from OTC opacity: banks could not ascertain counterparty toxic CDO exposure, causing the interbank repo and lending markets to freeze completely.",
+      "category": "numerical_example",
+      "statement": "Guided application (7% pool loss -> 13.3% Mezzanine BBB loss): On Hull's 80% Senior AAA, 15% Mezzanine BBB, and 5% Equity ABS, a 7% pool loss wipes the 5% Equity tranche and leaves 2% hitting the 15% Mezzanine BBB tranche for 13.3% loss, while Senior AAA suffers 0% loss.",
       "citation": {
         "chapter": "8",
-        "section": "8.6",
-        "page": "210"
+        "section": "8.2",
+        "page": "201"
+      },
+      "numbers": {
+        "inputs": [
+          {
+            "symbol": "Lp",
+            "label": "Mortgage pool default loss",
+            "value": 7,
+            "unit": "percent"
+          },
+          {
+            "symbol": "A",
+            "label": "Equity attachment cushion",
+            "value": 5,
+            "unit": "percent"
+          },
+          {
+            "symbol": "T",
+            "label": "Mezzanine BBB thickness",
+            "value": 15,
+            "unit": "percent"
+          }
+        ],
+        "steps": [
+          {
+            "label": "Loss exceeding Equity cushion",
+            "expr": "Lp - A",
+            "value": 2
+          },
+          {
+            "label": "Mezzanine BBB loss rate",
+            "expr": "min(100, max(0, (Lp - A) / T * 100))",
+            "value": 13.3
+          }
+        ],
+        "result": {
+          "symbol": "Ltranche",
+          "label": "Mezzanine BBB tranche loss",
+          "value": 13.3,
+          "unit": "percent"
+        },
+        "rounding": 1
       }
     },
     {
       "id": "F08",
-      "category": "regulation",
-      "statement": "The US Dodd-Frank Wall Street Reform Act and international Basel III framework mandated the Skin-in-the-Game rule (5% risk retention), the Volcker Rule, punitive capital weights on securitized tranches, and mandatory central clearing for standardized OTC derivatives.",
+      "category": "limitation",
+      "statement": "Correlation breakdown in Gaussian Copula models: Calibrated to calm regional housing periods, Gaussian Copula pricing assumed low pairwise default correlation between 0.0 and 0.2. During the 2007 nationwide housing slump, defaults clustered and correlation spiked toward 1.0, destroying assumed diversification.",
       "citation": {
         "chapter": "8",
-        "section": "8.7",
+        "section": "8.3",
+        "page": "206"
+      }
+    },
+    {
+      "id": "F09",
+      "category": "claim",
+      "statement": "Issuer-pays conflict and OTC opacity: Issuer-pays agency fees spurred ratings shopping across Moody's, S&P, and Fitch, assigning AAA grades to fragile CDOs. Combined with opaque over-the-counter (OTC) exposures, counterparty distrust froze interbank repo lending in 2007 and 2008.",
+      "citation": {
+        "chapter": "8",
+        "section": "8.3",
+        "page": "208"
+      }
+    },
+    {
+      "id": "F10",
+      "category": "rule",
+      "statement": "Post-crisis Dodd-Frank Act and Basel III reforms: The US Dodd-Frank Act mandated 5% skin-in-the-game risk retention, the Volcker Rule, and central clearing for standardized OTC derivatives, while Basel III raised capital risk weights and liquidity buffers on securitized tranches.",
+      "citation": {
+        "chapter": "8",
+        "section": "8.3",
         "page": "212"
       }
+    },
+    {
+      "id": "F11",
+      "category": "numerical_example",
+      "statement": "Independent quiz scenario (8% pool loss -> 20.0% Mezzanine BBB loss): On the 80% Senior AAA, 15% Mezzanine BBB, and 5% Equity ABS, an 8% pool loss wipes the 5% Equity tranche and leaves 3% hitting the 15% Mezzanine tranche for a 20.0% Mezzanine loss and 0% Senior loss. Distractors: 8.0% ignores the Equity cushion, 53.3% divides the full 8% by 15%, and 3.0% confuses excess pool percentage points with tranche loss rate.",
+      "citation": {
+        "chapter": "8",
+        "section": "8.2",
+        "page": "201"
+      },
+      "numbers": {
+        "inputs": [
+          {
+            "symbol": "Lp",
+            "label": "Mortgage pool default loss",
+            "value": 8,
+            "unit": "percent"
+          },
+          {
+            "symbol": "A",
+            "label": "Equity attachment cushion",
+            "value": 5,
+            "unit": "percent"
+          },
+          {
+            "symbol": "T",
+            "label": "Mezzanine BBB thickness",
+            "value": 15,
+            "unit": "percent"
+          }
+        ],
+        "steps": [
+          {
+            "label": "Loss exceeding Equity cushion",
+            "expr": "Lp - A",
+            "value": 3
+          },
+          {
+            "label": "Mezzanine BBB loss rate",
+            "expr": "min(100, max(0, (Lp - A) / T * 100))",
+            "value": 20
+          }
+        ],
+        "result": {
+          "symbol": "Ltranche",
+          "label": "Mezzanine BBB tranche loss",
+          "value": 20,
+          "unit": "percent"
+        },
+        "rounding": 1
+      }
     }
-  ]
+  ],
+  "realWorldProblem": {
+    "actors": "Mortgage originators, structured finance desks, credit rating agencies, and banking regulators",
+    "situation": "Converting subprime mortgage pools into layered ABS and CDO tranches sold globally for yield",
+    "failure": "Weak origination incentives, correlated housing defaults, ratings shopping, and OTC opacity froze interbank funding in 2007 and 2008",
+    "invention": "SPV tranching waterfalls, CDO re-tranching loss formulas, and post-crisis Dodd-Frank and Basel III reforms",
+    "factIds": [
+      "F01",
+      "F02",
+      "F03",
+      "F06",
+      "F08",
+      "F09",
+      "F10"
+    ]
+  },
+  "terms": [
+    {
+      "term": "securitization",
+      "definition": "Pooling contractual debt into tradeable Asset-Backed Security bonds issued through an SPV.",
+      "factId": "F01"
+    },
+    {
+      "term": "ABS",
+      "fullForm": "Asset-Backed Security",
+      "definition": "Tradeable bond backed by a pool of underlying loan cash flows structured into credit tranches.",
+      "factId": "F01"
+    },
+    {
+      "term": "SPV",
+      "fullForm": "Special Purpose Vehicle",
+      "definition": "Bankruptcy-remote legal entity holding the loan pool and issuing tranched securities.",
+      "factId": "F01"
+    },
+    {
+      "term": "originate-to-distribute",
+      "definition": "Banking model where lenders originate loans and sell default risk off balance sheet to investors.",
+      "factId": "F02"
+    },
+    {
+      "term": "NINJA",
+      "fullForm": "No Income, No Job, and No Assets",
+      "definition": "Subprime mortgage extended to borrowers lacking verified income, employment, or assets.",
+      "factId": "F02"
+    },
+    {
+      "term": "tranche",
+      "definition": "Priority slice of a securitized pool carrying a distinct seniority rank and credit rating.",
+      "factId": "F03"
+    },
+    {
+      "term": "subordination",
+      "definition": "Junior tranche thickness absorbing first credit losses before senior investors lose principal.",
+      "factId": "F03"
+    },
+    {
+      "term": "AAA",
+      "definition": "Highest investment-grade credit rating assigned to senior tranches with maximum subordination protection.",
+      "factId": "F03"
+    },
+    {
+      "term": "BBB",
+      "definition": "Mezzanine investment-grade credit rating sitting between junior equity and senior tranches.",
+      "factId": "F03"
+    },
+    {
+      "term": "CDO",
+      "fullForm": "Collateralized Debt Obligation",
+      "definition": "Structured vehicle that re-tranches mezzanine ABS slices into fresh senior, mezzanine, and equity layers.",
+      "factId": "F05"
+    },
+    {
+      "term": "Gaussian Copula",
+      "definition": "Statistical model mapping correlated defaults across loan portfolios using pairwise correlation.",
+      "factId": "F08"
+    },
+    {
+      "term": "ratings shopping",
+      "definition": "Issuers pitting rating agencies against one another under issuer-pays fees for higher grades.",
+      "factId": "F09"
+    },
+    {
+      "term": "OTC",
+      "fullForm": "over-the-counter",
+      "definition": "Bilateral off-exchange trading where counterparty exposures remain opaque to outside markets.",
+      "factId": "F09"
+    },
+    {
+      "term": "Dodd-Frank Act",
+      "definition": "US post-crisis statute requiring 5% risk retention, the Volcker Rule, and central OTC clearing.",
+      "factId": "F10"
+    },
+    {
+      "term": "Basel III",
+      "definition": "Global banking accord raising capital risk weights and liquidity buffers on securitized tranches.",
+      "factId": "F10"
+    }
+  ],
+  "dependencies": {
+    "earlier": [
+      "ch07/p2"
+    ],
+    "later": []
+  },
+  "quotes": []
 }

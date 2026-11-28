@@ -22,6 +22,10 @@ This file instructs Claude Code when operating inside the OpenLectern codebase.
 - **No Chapter-Specific Code**: All pipeline code is generic; chapter differences live solely in data under `workspace/books/`.
 - **No Secrets / Telemetry**: Never hardcode credentials, cookies, or user-specific paths.
 
+## Instructional Design Standard
+
+All lesson generation (stages S3–S9) is governed by **[docs/standards/INSTRUCTIONAL_METHODOLOGY.md](docs/standards/INSTRUCTIONAL_METHODOLOGY.md)**. This is the single source of truth for the nine instructional techniques (T1–T9), the nine-stage lesson architecture, prerequisite dependency management, content accuracy rules, and the instructional quality audit rubric. Read it before authoring any lesson artifact.
+
 ## Agent Hand-off Protocol
 
 When running `--llm agent-handoff`:

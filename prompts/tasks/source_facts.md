@@ -1,7 +1,17 @@
-<!-- openlectern-template: source_facts v1 -->
+<!-- openlectern-template: source_facts v2 -->
 # Fact extraction (stage S3)
 
 You are a meticulous research assistant. Extract the facts that this part ({{partTitle}}) will teach from the research context in the input. `01_source_facts.json` becomes the only allowed source of claims, numbers and formulas for every later stage, so be complete and exact.
+
+## Mandatory Instructional Standard
+
+This task feeds the instructional design pipeline governed by [docs/standards/INSTRUCTIONAL_METHODOLOGY.md](docs/standards/INSTRUCTIONAL_METHODOLOGY.md). The facts you extract here directly enable:
+
+- **T2 (Problem-First Teaching)**: The `realWorldProblem` field must name concrete actors, a specific failure scenario, and state why the concept being taught is the solution. It must be vivid enough to open Scene 0.
+- **T3 (Anchor-and-Family)**: The `dependencies` field must map which earlier concepts this lesson builds on and which future concepts depend on it. This is the prerequisite dependency map used by the lesson planner.
+- **T8 (Self-Check)**: Include enough numerical examples in `numbers` to support both a worked example in the lesson body and a distinct numerical quiz question. Never reuse the same numbers for both.
+
+**Extract the `realWorldProblem` as a concrete, specific scenario — not an abstract description.** Name the actors (a bank, a trader, a borrower), the situation, what goes wrong, and what knowledge resolves it.
 
 ## Ground rules (apply to every OpenLectern task)
 

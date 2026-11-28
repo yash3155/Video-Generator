@@ -1,7 +1,40 @@
-<!-- openlectern-template: teaching_script v1 -->
+<!-- openlectern-template: teaching_script v2 -->
 # Teaching script (stage S7)
 
 You are writing the narration every learner will hear: an authoritative collegiate single-instructor masterclass narration speaking directly to the learner. Zero two-person dialogues, zero alternating voices, and no artificial junior-vs-mentor banter. It must sound like an authoritative masterclass professor: calm, articulate, measured, vivid, informative and clear, never like a textbook read aloud. Languages: {{languages}}.
+
+## Mandatory Instructional Standard
+
+This task is governed by [docs/standards/INSTRUCTIONAL_METHODOLOGY.md](docs/standards/INSTRUCTIONAL_METHODOLOGY.md). Read Sections 2 and 7 before authoring. The script must implement all nine instructional techniques as specified in the lesson plan.
+
+### Nine-Technique Narration Requirements
+
+**T1 — Progressive Disclosure:** Never introduce two new terms in the same sentence. Never use a concept in narration before it has been explained in an earlier beat. Formulas must be preceded by a plain-language statement of what the formula computes and why it matters.
+
+**T2 — Problem-First:** Scene 0 narration must open with a concrete real-world scenario (who, what, where, what goes wrong) before any definition or concept is introduced. Every scene that introduces a new major concept must begin with the problem or limitation that makes the concept necessary.
+
+**T3 — Anchor-and-Family:** When introducing a concept that extends the anchor, narration must explicitly connect it: "This is similar to [anchor] except...", "Now let us generalise [anchor] to...".
+
+**T4 — Visual Mental Modelling:** Every beat's `onScreenIntent` must name the specific mechanism, quantity, or relationship that beat explains — not a generic description. The narration and the visual must be describing the same thing at the same time.
+
+**T5 — Comparative Teaching:** The misconception scene must explicitly state the wrong belief, explain why it is wrong using the mechanism, and state the correct professional practice. Do not merely juxtapose two definitions.
+
+**T6 — Persistent Key-Takeaway Panel:** Each scene's takeaways (up to 3) must be short, complete sentences that the learner can remember independently. They reinforce the most important mechanistic insight from the scene, not restate the scene title.
+
+**T7 — Numbered Conceptual Chunking:** When presenting a multi-part concept (e.g., four pillars, three steps), the narration must introduce the count first ("There are four pillars..."), then reveal each one, then connect them.
+
+**T8 — Self-Check and Deliberate Pause:** Prediction questions in narration must clearly invite the learner to think before the reveal: "Before I show you the answer, pause and calculate...". The quiz thinking beat must include an explicit invitation to commit to an answer independently.
+
+**T9 — Whole-Picture Reconstruction:** Scene 10 narration must explicitly name each concept taught in this lesson and show how they connect to solve the original problem from Scene 0. The connection must be stated, not implied.
+
+### Scene-Level Narration Checklist
+
+For every scene, verify before submitting:
+- [ ] The scene opens by establishing why this concept matters at this point in the lesson (T2).
+- [ ] Every new term is defined at first mention with a plain meaning and a brief analogy (T1).
+- [ ] Every formula is preceded by a sentence explaining what it computes (T1, T4).
+- [ ] The narration in each beat matches what the `onScreenIntent` says will be shown (T4).
+- [ ] No beat introduces more than one new concept without explaining the relationship (T1, T7).
 
 ## Ground rules (apply to every OpenLectern task)
 

@@ -1,0 +1,314 @@
+{
+  "concepts": [
+    {
+      "id": "K01",
+      "term": "Interest Rate Swap",
+      "fullForm": "IRS",
+      "kind": "acronym",
+      "plainMeaning": "Private agreement where two parties exchange fixed interest payments for floating interest payments on a reference notional amount.",
+      "roleHere": "Core derivative transforming floating-rate corporate loans into predictable fixed debt.",
+      "connectsTo": "notional principal",
+      "analogy": "Trading variable rent payments for a locked monthly mortgage fee without swapping the building.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "IRS",
+        "Plain Vanilla IRS",
+        "plain vanilla interest rate swap",
+        "interest rate swaps"
+      ],
+      "factIds": [
+        "F01",
+        "F02"
+      ]
+    },
+    {
+      "id": "K02",
+      "term": "over-the-counter",
+      "fullForm": "OTC",
+      "kind": "acronym",
+      "plainMeaning": "Private bilateral trading directly between institutions or dealers rather than through a public exchange.",
+      "roleHere": "Legal and trading venue where interest rate swaps are customized and cleared.",
+      "connectsTo": "ISDA",
+      "analogy": "Negotiating a custom wholesale supply contract directly rather than buying at a public auction.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "OTC"
+      ],
+      "factIds": [
+        "F01",
+        "F06"
+      ]
+    },
+    {
+      "id": "K03",
+      "term": "notional principal",
+      "kind": "term",
+      "plainMeaning": "Reference dollar amount used to calculate periodic swap interest payments without ever changing hands.",
+      "roleHere": "Scaling factor L inside net swap cash flow formulas.",
+      "connectsTo": "Interest Rate Swap",
+      "analogy": "An insured house valuation used to compute premiums without transferring the house.",
+      "depth": "L2",
+      "familiarity": "introduced_earlier",
+      "aliases": [
+        "notional"
+      ],
+      "factIds": [
+        "F01",
+        "F02"
+      ]
+    },
+    {
+      "id": "K04",
+      "term": "SOFR",
+      "fullForm": "Secured Overnight Financing Rate",
+      "kind": "acronym",
+      "plainMeaning": "Treasury-backed overnight risk-free interest rate benchmark used for floating swap payments.",
+      "roleHere": "Reference floating benchmark resetting every period in modern plain vanilla swaps.",
+      "connectsTo": "Floating Rate Payer",
+      "analogy": "A live overnight thermometer setting the variable rate on corporate debt.",
+      "depth": "L2",
+      "familiarity": "introduced_earlier",
+      "aliases": [],
+      "factIds": [
+        "F01",
+        "F10"
+      ]
+    },
+    {
+      "id": "K05",
+      "term": "Fixed Rate Payer",
+      "kind": "term",
+      "plainMeaning": "Swap counterparty paying a constant contractual fixed coupon while receiving floating benchmark interest.",
+      "roleHere": "Party hedging against rising interest rates by locking a fixed rate.",
+      "connectsTo": "Floating Rate Payer",
+      "analogy": "A homeowner locking a fixed rate and passing variable market shifts to a dealer.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "fixed-rate payer",
+        "fixed payer"
+      ],
+      "factIds": [
+        "F01",
+        "F02",
+        "F07"
+      ]
+    },
+    {
+      "id": "K06",
+      "term": "Floating Rate Payer",
+      "kind": "term",
+      "plainMeaning": "Swap counterparty paying a resetting variable benchmark rate while receiving a constant fixed swap rate.",
+      "roleHere": "Opposite leg in a bilateral swap whose net payout flips sign when floating exceeds fixed.",
+      "connectsTo": "Fixed Rate Payer",
+      "analogy": "An investor trading away a fixed coupon in exchange for variable market yields.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "floating-rate payer",
+        "floating payer"
+      ],
+      "factIds": [
+        "F01",
+        "F02"
+      ]
+    },
+    {
+      "id": "K07",
+      "term": "Swap Dealer",
+      "kind": "term",
+      "plainMeaning": "Global bank intermediary entering offsetting bilateral swaps with corporations and warehousing temporary unmatched exposure.",
+      "roleHere": "Market maker solving counterparty search friction and asymmetric credit risk.",
+      "connectsTo": "bid-ask spread",
+      "analogy": "A wholesale clearing bridge matching buyers and sellers who never meet directly.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "swap dealers"
+      ],
+      "factIds": [
+        "F03"
+      ]
+    },
+    {
+      "id": "K08",
+      "term": "bid-ask spread",
+      "kind": "term",
+      "plainMeaning": "Small basis-point margin earned by a swap dealer between fixed rates paid out and fixed rates received.",
+      "roleHere": "3 to 6 basis point dealer compensation for intermediating offsetting swaps.",
+      "connectsTo": "Swap Dealer",
+      "analogy": "A currency booth's small fee between its buying and selling exchange quotes.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [],
+      "factIds": [
+        "F03"
+      ]
+    },
+    {
+      "id": "K09",
+      "term": "Quality Spread Differential",
+      "fullForm": "QSD",
+      "kind": "acronym",
+      "plainMeaning": "Difference between fixed-rate credit spreads and floating-rate credit spreads across two borrowers of different credit quality.",
+      "roleHere": "Apparent financing surplus shared between two borrowers and a swap dealer.",
+      "connectsTo": "rollover refinancing risk",
+      "analogy": "Splitting savings when one borrower gets cheaper fixed loans and another prefers floating.",
+      "depth": "L3",
+      "familiarity": "new",
+      "aliases": [
+        "QSD",
+        "Comparative Advantage Argument",
+        "comparative advantage"
+      ],
+      "factIds": [
+        "F04",
+        "F11"
+      ]
+    },
+    {
+      "id": "K10",
+      "term": "AAA",
+      "fullForm": "Triple-A",
+      "kind": "acronym",
+      "plainMeaning": "Highest credit rating with minimal default risk and lowest borrowing spreads.",
+      "roleHere": "Prime borrower enjoying a wide fixed-market borrowing advantage in QSD examples.",
+      "connectsTo": "BBB",
+      "analogy": "A top-tier borrower qualifying for prime institutional rates.",
+      "depth": "L1",
+      "familiarity": "new",
+      "aliases": [],
+      "factIds": [
+        "F04",
+        "F11"
+      ]
+    },
+    {
+      "id": "K11",
+      "term": "BBB",
+      "fullForm": "Triple-B",
+      "kind": "acronym",
+      "plainMeaning": "Lower investment-grade credit rating facing steeper fixed-rate borrowing spreads.",
+      "roleHere": "Lower-rated firm borrowing floating and swapping into synthetic fixed debt.",
+      "connectsTo": "AAA",
+      "analogy": "A mid-tier firm paying a larger fixed premium for five-year credit protection.",
+      "depth": "L1",
+      "familiarity": "new",
+      "aliases": [],
+      "factIds": [
+        "F04",
+        "F11"
+      ]
+    },
+    {
+      "id": "K12",
+      "term": "rollover refinancing risk",
+      "kind": "term",
+      "plainMeaning": "Risk that rolling six-month floating loans face higher credit spreads or refusal to renew if borrower credit worsens.",
+      "roleHere": "Hull's critique proving comparative advantage savings compensate real credit risk.",
+      "connectsTo": "Quality Spread Differential",
+      "analogy": "Renewing a short lease every six months without knowing if the landlord will double the rent.",
+      "depth": "L3",
+      "familiarity": "new",
+      "aliases": [
+        "rollover risk"
+      ],
+      "factIds": [
+        "F05"
+      ]
+    },
+    {
+      "id": "K13",
+      "term": "ISDA",
+      "fullForm": "International Swaps and Derivatives Association",
+      "kind": "acronym",
+      "plainMeaning": "Global industry organization establishing standardized Master Agreements and legal rules for OTC derivatives.",
+      "roleHere": "Institutional legal framework governing swap defaults and confirmations.",
+      "connectsTo": "bilateral netting",
+      "analogy": "Universal legal rulebook allowing global banks to sign new trades in minutes.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "ISDA Master Agreement"
+      ],
+      "factIds": [
+        "F06"
+      ]
+    },
+    {
+      "id": "K14",
+      "term": "bilateral netting",
+      "kind": "term",
+      "plainMeaning": "Offsetting mutual cash flows and default close-out values into a single net transfer between two parties.",
+      "roleHere": "Core legal and settlement risk reducer embedded in ISDA agreements.",
+      "connectsTo": "ISDA",
+      "analogy": "Paying only the net restaurant bill difference instead of handing cash back and forth.",
+      "depth": "L2",
+      "familiarity": "new",
+      "aliases": [
+        "close-out netting",
+        "close-out bilateral netting"
+      ],
+      "factIds": [
+        "F02",
+        "F06"
+      ]
+    },
+    {
+      "id": "K15",
+      "term": "Forward Rate Agreement",
+      "fullForm": "FRA",
+      "kind": "acronym",
+      "plainMeaning": "Single-period forward interest contract locking one future borrowing rate on notional principal.",
+      "roleHere": "Building block decomposing a multi-period swap into discounted forward cash flows.",
+      "connectsTo": "Par Swap Rate",
+      "analogy": "One single link in a multi-year chain of forward interest rate locks.",
+      "depth": "L2",
+      "familiarity": "introduced_earlier",
+      "aliases": [
+        "FRA",
+        "FRAs"
+      ],
+      "factIds": [
+        "F08"
+      ]
+    },
+    {
+      "id": "K16",
+      "term": "Par Swap Rate",
+      "kind": "term",
+      "plainMeaning": "Unique fixed coupon rate making a newly issued swap worth zero and its fixed bond equal par 100.",
+      "roleHere": "Market quote used to bootstrap continuous risk-free zero curves.",
+      "connectsTo": "zero curve",
+      "analogy": "The exact balance point coupon where a new swap starts with zero advantage to either side.",
+      "depth": "L3",
+      "familiarity": "new",
+      "aliases": [
+        "par swap rates"
+      ],
+      "factIds": [
+        "F09"
+      ]
+    },
+    {
+      "id": "K17",
+      "term": "zero curve",
+      "kind": "term",
+      "plainMeaning": "Term structure curve of zero-coupon risk-free interest rates across maturities.",
+      "roleHere": "Discount curve bootstrapped from par swap quotes to price swap cash flows.",
+      "connectsTo": "Par Swap Rate",
+      "analogy": "A master interest rate ruler measuring present value across every maturity.",
+      "depth": "L2",
+      "familiarity": "introduced_earlier",
+      "aliases": [
+        "zero-coupon curve"
+      ],
+      "factIds": [
+        "F08",
+        "F09"
+      ]
+    }
+  ]
+}

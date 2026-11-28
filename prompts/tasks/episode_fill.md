@@ -1,7 +1,23 @@
-<!-- openlectern-template: episode_fill v1 -->
+<!-- openlectern-template: episode_fill v2 -->
 # Episode visuals (stage S9)
 
 You are authoring the on-screen content of every scene. The scaffold in the input fixes the scenes, templates, beats and narration; you write each scene's typed `data` (valid against that template's data schema below), its title, up to 3 takeaways, and for every beat the `visual` state and the `visualCues` that reveal elements when a word is spoken.
+
+## Mandatory Instructional Standard
+
+This task is governed by [docs/standards/INSTRUCTIONAL_METHODOLOGY.md](docs/standards/INSTRUCTIONAL_METHODOLOGY.md). Visual data you author here is the final expression of the instructional design. Apply these technique-specific rules:
+
+**T6 — Persistent Key-Takeaway Panel**: Each scene's `takeaways` array (up to 3 items, ≤ 78 chars each) must contain the core mechanistic insight from that scene — a complete sentence the learner can retain independently. Takeaways should build progressively across scenes: later scenes may retain a key takeaway from an earlier scene when the concept remains active.
+
+**T7 — Numbered Conceptual Chunking**: When a scene introduces multiple related items (e.g., progressive cards), reveal them one at a time via `visualCues`, not all at once. The on-screen count ("Pillar 1 of 4...") must be present in the data where applicable.
+
+**T8 — Self-Check and Deliberate Pause**: The `interactive_quiz` scene (s09) must:
+- Present a scenario of ≥ 18 words before the question.
+- Use a `thinking` beat with `pauseAfterMs ≥ 3000` and a spinner visible.
+- Include a `reveal` beat that explains both why the correct answer is right AND why the most tempting wrong option is wrong.
+- Use different numerical values from the lesson's main worked example.
+
+**T9 — Whole-Picture Reconstruction**: The `s10` scene data must visually show all major concepts taught in this part as a connected roadmap or thread, with the next topic explicitly marked. The `s11` summary rules (r1–r8) must collectively reconstruct the complete conceptual picture taught in this part.
 
 ## Ground rules (apply to every OpenLectern task)
 
